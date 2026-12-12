@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
 """
-Build collection/index.json from the markdown files in collection/  (records → collection).
+Build collection/index.json from the items in collection/  (records → collection).
 
-  collection/1_mug-photo.md          ← <number>_<any name>.md
-  collection/2_english-presentation.md
+The items are written by scripts/notion_sync.py from the Notion Collection DB (Status = "Sended");
+don't add or edit files here by hand. Each file looks like:
 
-Inside a file:
-
+  collection/2_mug-photo-434945c9.md
   ---
-  link: https://youtu.be/…        ← youtube / drive / instagram link, or images/x.jpg; leave out for a plain note
-  date: 2019-06-17                ← newest date shows first
-  type: video                     ← optional, only needed for drive videos
-  cover: images/x.jpg             ← optional own thumbnail
+  link: https://drive.google.com/file/d/…    ← Link: youtube / drive / instagram (or a direct image link)
+  date: 2023-05-10                           ← Date: newest shows first
+  type: video                                ← Type: only for drive videos
+  cover: https://…                           ← Cover: optional thumbnail link
+  notion: <page id>
   ---
-  # english presentation          ← header = caption
-  the good old days …             ← note shown in the pop-up
+  # mug photo                                ← Name = caption
+  from my application for …                  ← page text = note in the pop-up
 
-Files starting with "_" (like _template.md) are skipped.
 The deploy workflow runs this before every publish. Run locally:  python3 scripts/build_collection_index.py
 """
 import json
@@ -26,18 +25,16 @@ from pathlib import Path
 from build_til_index import parse   # same front matter + header format as today i learned
 
 COL = Path(__file__).resolve().parent.parent / "collection"
-NAME = re.compile(r"^#?(\d+)[_\- ]?(.*)\.md$", re.IGNORECASE)
+NAME = re.compile(r"^(\d+)_(.*)\.md$")
 
 
 def main():
     COL.mkdir(exist_ok=True)
     entries = []
     for path in COL.glob("*.md"):
-        if path.name.startswith("_"):
-            continue
         m = NAME.match(path.name)
         if not m:
-            print(f"  skipped {path.name} (name should start with a number, like 3_MyThing.md)")
+            print(f"  skipped {path.name} (not written by notion_sync.py)")
             continue
         meta, header, body = parse(path.read_text(encoding="utf-8"))
         body = re.sub(r"<!--.*?-->", "", body, flags=re.S).strip()

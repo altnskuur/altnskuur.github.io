@@ -1,6 +1,7 @@
 // records → collection: eski sayfadaki (portfolio.html) mantığın aynısı, iki yerde kullanılıyor:
 // build sırasında ilk kartları çizmek için (sayfa boş gelmesin) ve tarayıcıda filtre / shuffle / pop-up için.
-// Medya dosyaları repoya girmez: link medyanın kendisidir (YouTube, Drive, Instagram) ya da collection/images/.
+// Kayıtlar Notion'daki Collection DB'den gelir (scripts/notion_sync.py). Medya repoya girmez:
+// link medyanın kendisidir (YouTube, Drive, Instagram ya da doğrudan bir resim linki).
 
 export const COL_ICON = {
   drive: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 21 19H3z"/></svg>',
@@ -20,13 +21,10 @@ export function prettyDate(iso) {
   const d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
   return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase();
 }
-// kendi dosyalarımız sitenin kökündeki collection/ klasöründe
-const own = (p) => '/collection/' + p.replace(/^\/+/, '');
-
 // link neyi gösteriyor → { source, kind: photo|video|note, thumb, full, embed, open, ratio }
 export function mediaOf(e) {
   const link = (e.link || '').trim();
-  const cover = e.cover ? (/^[a-z]+:/i.test(e.cover) ? e.cover : own(e.cover)) : '';
+  const cover = /^https?:/i.test(e.cover || '') ? e.cover : '';
   let m;
   if (!link) return { kind: 'note' };
   if ((m = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))) {
@@ -49,9 +47,8 @@ export function mediaOf(e) {
       embed: `https://www.instagram.com/${m[1]}/${m[2]}/embed/`,
       open: `https://www.instagram.com/${m[1]}/${m[2]}/` };
   }
-  if (!/^[a-z]+:/i.test(link) || /\.(jpe?g|png|gif|webp|avif)(\?|$)/i.test(link)) {     // kendi fotoğrafım: collection/images/
-    const src = /^[a-z]+:/i.test(link) ? link : own(link);
-    return { source: 'local', kind: 'photo', thumb: cover || src, full: src, open: src };
+  if (/^https?:/i.test(link) && /\.(jpe?g|png|gif|webp|avif)(\?|$)/i.test(link)) {         // doğrudan bir resim linki
+    return { source: 'local', kind: 'photo', thumb: cover || link, full: link, open: link };
   }
   return { source: 'link', kind: 'note', open: link };                                    // başka bir link: not + "open ↗"
 }

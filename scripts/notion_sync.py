@@ -7,12 +7,13 @@ Sync two Notion databases into this repo.
 3) Collection DB → collection/ (pages with Status = "Sended"; records → collection)
      Name = caption, Link = youtube / drive / instagram link (nothing is uploaded to the repo),
      Date = when it happened, Type = "video" for drive videos, Cover = optional thumbnail link,
-     page text = the note in the pop-up. Hand-written collection files are left alone.
+     page text = the note in the pop-up.
      Topic "Engineering"                          → stl → today i learned   (technical: true)
      Topic "Log" / "Cultural" / "Life/Ops" / "Social" → records → today i learned (personal: true)
      a page with both kinds of topic shows in both places; no matching topic → not synced.
      notes are numbered by creation time (oldest = 1). Images → til/assets/<page-id>/.
-     Only files this script wrote (front matter "notion: <id>") are ever replaced or removed.
+     knowledge/, til/ and collection/ are written only by this script (Notion is the editor):
+     a page that is no longer Published / Sended is removed from its folder on the next run.
 
 Knowledge DB details:
 
@@ -386,22 +387,6 @@ def sync_knowledge(n):
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def notion_id_of(path):
-    """The "notion:" value in a til file's front matter (None = written by hand)."""
-    try:
-        lines = path.read_text(encoding="utf-8").splitlines()
-    except OSError:
-        return None
-    if not lines or lines[0].strip() != "---":
-        return None
-    for line in lines[1:20]:
-        if line.strip() == "---":
-            return None
-        if line.lower().startswith("notion:"):
-            return line.split(":", 1)[1].strip()
-    return None
-
-
 def sync_til(n):
     db = os.environ.get("NOTION_TIL_DB", DEFAULT_TIL_DB).replace("-", "")
     pages = n.query_published(db, TIL_STATUS)
@@ -444,8 +429,8 @@ def sync_til(n):
         keep.add(name)
         print(f"  ✓ #{number} {title}")
 
-    for f in TIL_OUT.glob("*.md"):             # only touch notes that came from Notion
-        if f.name not in keep and notion_id_of(f):
+    for f in TIL_OUT.glob("*.md"):             # drop notes that are no longer sended
+        if f.name not in keep:
             f.unlink()
             print(f"  ✗ removed {f.name}")
 
@@ -472,8 +457,8 @@ def sync_collection(n):
         (COL_OUT / name).write_text("\n".join(head) + body, encoding="utf-8")
         keep.add(name)
         print(f"  ✓ {title}")
-    for f in COL_OUT.glob("*.md"):             # only touch items that came from Notion
-        if f.name not in keep and notion_id_of(f):
+    for f in COL_OUT.glob("*.md"):             # drop items that are no longer sended
+        if f.name not in keep:
             f.unlink()
             print(f"  ✗ removed {f.name}")
 
