@@ -1,0 +1,15 @@
+---
+// Sol menü. Etiketler ve linkler src/data/site.json'da, burada değil.
+import site from '../data/site.json';
+interface Props { active: string }
+const { active } = Astro.props;
+---
+<nav class="nav" aria-label="Sections">
+  {site.nav.map((item) => (
+    <a
+      href={item.href}
+      class:list={[{ active: item.id === active }]}
+      aria-current={item.id === active ? 'page' : undefined}
+    >{item.label}</a>
+  ))}
+</nav>

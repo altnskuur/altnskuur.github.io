@@ -13,10 +13,10 @@
 
     <!-- Open Graph / social previews -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://altnskuur.github.io/">
+    <meta property="og:url" content="https://altnskuur.com/">
     <meta property="og:title" content="Uğur Altınışık — Software Engineer">
     <meta property="og:description" content="Embedded Linux & firmware engineer. Portfolio, experience and projects.">
-    <meta property="og:image" content="https://altnskuur.github.io/profile.jpg">
+    <meta property="og:image" content="https://altnskuur.com/profile.jpg">
     <meta name="twitter:card" content="summary">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +98,7 @@
     <main class="terminal" id="terminal" aria-label="Interactive terminal">
         <div id="output" aria-live="polite"></div>
         <div class="input-line">
-            <span class="prompt" id="prompt"><span class="user">visitor</span><span class="muted">@</span><span class="host">altnskuur.github.io</span><span class="muted">:~$</span></span>
+            <span class="prompt" id="prompt"><span class="user">visitor</span><span class="muted">@</span><span class="host">altnskuur.com</span><span class="muted">:~$</span></span>
             <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
                 aria-label="Type a command" autofocus>
         </div>
@@ -248,7 +248,7 @@
             }
             function promptHtml() {
                 const path = cwd === '~' ? '~' : '~/' + cwd;
-                return '<span class="user">visitor</span><span class="muted">@</span><span class="host">altnskuur.github.io</span><span class="muted">:' + esc(path) + '$</span>';
+                return '<span class="user">visitor</span><span class="muted">@</span><span class="host">altnskuur.com</span><span class="muted">:' + esc(path) + '$</span>';
             }
             function echoPrompt(raw) {
                 print(promptHtml() + ' <span class="bright">' + esc(raw) + '</span>');
@@ -396,7 +396,7 @@
 
             // ---------- banner ----------
             function banner() {
-                print('<span class="bright">altnskuur.github.io</span>');
+                print('<span class="bright">altnskuur.com</span>');
                 print('<span class="muted">---o---</span>');
                 blank();
                 print('selam, hello, hallo!');

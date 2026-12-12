@@ -1,0 +1,14 @@
+---
+// Sekmeler: eskiden JavaScript ile değişen butonlardı, artık her sekme gerçek bir adres.
+import site from '../data/site.json';
+interface Props { page: 'hello' | 'stl' | 'records'; current: string }
+const { page, current } = Astro.props;
+const tabs = site.tabs[page] as [string, string, string][];
+---
+<div class="subnav">
+  <div class="tabs">
+    {tabs.map(([id, label, href]) => (
+      <a href={href} aria-current={id === current ? 'page' : undefined}>{label}</a>
+    ))}
+  </div>
+</div>

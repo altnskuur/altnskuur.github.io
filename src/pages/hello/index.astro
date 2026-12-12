@@ -1,0 +1,19 @@
+---
+// altnskuur.com/hello  →  hello world! · brief (ana sayfa terminal: public/index.html)
+// Metinler kodda değil: src/data/brief.md, next.md ve site.json'da.
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import NowList from '../../components/NowList.astro';
+import { Content as Brief } from '../../data/brief.md';
+import { Content as Next } from '../../data/next.md';
+---
+<Base active="hello">
+  <h1 class="handle">selam, hello, hallo!</h1>
+  <Tabs page="hello" current="brief" />
+  <div class="brief">
+    <Brief />
+    <h2>what i'm doing</h2>
+    <NowList />
+    <Next />
+  </div>
+</Base>

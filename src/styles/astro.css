@@ -1,0 +1,38 @@
+/* Astro denemesine özel küçük eklemeler. Geri kalan her şey mevcut style.css. */
+
+/* sağ panel yok: iki sütun (menü + içerik) */
+.app.app--two {
+  grid-template-columns: var(--nav-w) minmax(0, var(--mid-w));
+  max-width: calc(var(--nav-w) + var(--mid-w) + 3.5rem + 4rem);
+}
+
+/* markdown'dan gelen brief: mevcut .block h2 görünümü */
+.brief h2 { font-size: 1.05rem; font-weight: 600; color: var(--text-strong); margin: 2.25rem 0 .55rem; letter-spacing: -.005em; }
+.brief > h2:first-child { margin-top: 0; }
+.brief p { margin-bottom: .75rem; }
+
+/* sekmeler artık link: eski buton görünümünün aynısı */
+.tabs a {
+  color: var(--muted); text-decoration: none;
+  padding-bottom: .65rem; margin-bottom: -1px; border-bottom: 1px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.tabs a:hover { color: var(--text-strong); }
+.tabs a[aria-current="page"] { color: var(--text-strong); border-bottom-color: var(--text-strong); }
+
+/* Notion senkronu her notun başına "# Başlık" yazıyor; başlık zaten satırda yazdığı için gizliyoruz */
+.til-text > h1:first-child, .til-text > .til-edited + h1 { display: none; }
+
+/* til listesi: numara sütunu, başlık, tarih; üzerine gelince arka plan */
+.til-links { list-style: none; margin: 0 -.75rem; }
+.til-link {
+  display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0 .6rem; align-items: baseline;
+  padding: .45rem .75rem; border-radius: 10px; text-decoration: none; transition: background-color .15s;
+}
+.til-link:hover, .til-link:focus-visible { background: var(--bg-hover); outline: none; }
+.til-link.open { background: var(--bg-soft); }
+.til-n { color: var(--faint); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.til-t { color: var(--text-strong); font-weight: 500; }
+.til-d { color: var(--faint); font-size: .85rem; white-space: nowrap; }
+.til-links .til-text { margin: .5rem .75rem 1.4rem 3.75rem; }
+@media (max-width: 720px) { .til-links .til-text { margin-left: 1rem; } }

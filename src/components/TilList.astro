@@ -1,0 +1,126 @@
+---
+// Notların listesi.
+// Her satır gerçek bir link (/til/<slug>). O adres, bu listenin o not açık halidir.
+// Script varsa: tıklayınca sayfa yenilenmeden not satırın altında açılır, adres çubuğu güncellenir.
+// Script yoksa: link normal çalışır, sonuç yine "liste + açık not".
+import type { Til } from '../lib/til';
+import { prettyDate } from '../lib/til';
+interface Props {
+  items: Til[];
+  listUrl: string;    // listenin kendi adresi (/stl/til veya /records)
+  listTitle: string;  // listenin sayfa başlığı (not kapanınca geri dönülür)
+  openId?: string;    // açık gelecek not (sadece /til/<slug> sayfalarında)
+}
+const { items, listUrl, listTitle, openId } = Astro.props;
+---
+{items.length === 0
+  ? <p class="note">coming soon.</p>
+  : (
+    <ul class="til-links" data-list={listUrl} data-title={listTitle}>
+      {items.map((t) => {
+        const open = t.id === openId;
+        return (
+          <li>
+            <a
+              class:list={['til-link', { open }]}
+              href={open ? listUrl : `/til/${t.id}`}
+              data-href={`/til/${t.id}`}
+              aria-expanded={open ? 'true' : 'false'}
+            >
+              <span class="til-n">#{t.n}</span>
+              <span class="til-t">{t.title}</span>
+              <span class="til-d">{prettyDate(t.data.date)}</span>
+            </a>
+            {open && <slot />}
+          </li>
+        );
+      })}
+    </ul>
+  )}
+
+<script is:inline>
+  {
+    const list = document.querySelector('.til-links');
+    if (list) {
+      // adresleri en başta tam adrese çevir: adres çubuğu değişince göreli linkler kaymasın
+      const abs = (u) => new URL(u, location.href).href;
+      const clean = (u) => new URL(u, location.href).pathname.replace(/\/(index\.html)?$/, '');
+      const listUrl = abs(list.dataset.list);
+      list.querySelectorAll('a.til-link').forEach((a) => { a.dataset.href = abs(a.dataset.href); });
+      const listTitle = list.dataset.title;
+      const cache = new Map();
+      const push = (url) => { try { history.pushState({}, '', url); } catch (e) {} };
+
+      // notun sayfasını bir kere indir, içinden sadece not metnini al
+      function getNote(href) {
+        if (!cache.has(href)) {
+          cache.set(href, fetch(href).then((r) => {
+            if (!r.ok) throw new Error(r.status);
+            return r.text().then((html) => {
+              const doc = new DOMParser().parseFromString(html, 'text/html');
+              const body = doc.querySelector('.til-text');
+              if (!body) throw new Error('no note');
+              // resim yolları notun kendi adresine göre yazılmış: tam adrese çevir
+              body.querySelectorAll('[src]').forEach((el) => el.setAttribute('src', new URL(el.getAttribute('src'), r.url).href));
+              body.querySelectorAll('[srcset]').forEach((el) => el.setAttribute('srcset',
+                el.getAttribute('srcset').split(',').map((part) => {
+                  const [u, w] = part.trim().split(/\s+/);
+                  return new URL(u, r.url).href + (w ? ' ' + w : '');
+                }).join(', ')));
+              return { html: body.outerHTML, title: doc.title };
+            });
+          }));
+        }
+        return cache.get(href);
+      }
+
+      function closeAll() {
+        list.querySelectorAll('.til-text').forEach((el) => el.remove());
+        list.querySelectorAll('a.til-link.open').forEach((a) => {
+          a.classList.remove('open');
+          a.setAttribute('aria-expanded', 'false');
+          a.setAttribute('href', a.dataset.href);
+        });
+      }
+
+      async function open(a, addToHistory) {
+        const note = await getNote(a.dataset.href);
+        closeAll();
+        a.insertAdjacentHTML('afterend', note.html);
+        a.classList.add('open');
+        a.setAttribute('aria-expanded', 'true');
+        a.setAttribute('href', listUrl);
+        document.title = note.title;
+        if (addToHistory) push(a.dataset.href);
+      }
+
+      function close(addToHistory) {
+        closeAll();
+        document.title = listTitle;
+        if (addToHistory) push(listUrl);
+      }
+
+      list.addEventListener('click', (e) => {
+        const a = e.target.closest('a.til-link');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // yeni sekmede açmak serbest
+        e.preventDefault();
+        if (a.classList.contains('open')) close(true);
+        else open(a, true).catch(() => { location.href = a.dataset.href; }); // bir sorun olursa normal link gibi git
+      });
+
+      // fare üzerine gelince notu önceden indir: tıklayınca anında açılsın
+      list.addEventListener('pointerover', (e) => {
+        const a = e.target.closest('a.til-link');
+        if (a && !a.classList.contains('open')) getNote(a.dataset.href).catch(() => {});
+      });
+
+      // tarayıcının geri / ileri tuşları
+      addEventListener('popstate', () => {
+        const path = clean(location.href);
+        const a = [...list.querySelectorAll('a.til-link')].find((x) => clean(x.dataset.href) === path);
+        if (a) open(a, false).catch(() => location.reload());
+        else close(false);
+      });
+    }
+  }
+</script>

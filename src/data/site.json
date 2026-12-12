@@ -1,0 +1,113 @@
+{
+  "nav": [
+    {
+      "id": "hello",
+      "label": "hello world!",
+      "href": "/hello"
+    },
+    {
+      "id": "stl",
+      "label": "stl",
+      "href": "/stl"
+    },
+    {
+      "id": "records",
+      "label": "records",
+      "href": "/records"
+    },
+    {
+      "id": "pickups",
+      "label": "pickups",
+      "href": "/portfolio.html#pickups"
+    },
+    {
+      "id": "cv",
+      "label": "cv",
+      "href": "/portfolio.html#cv"
+    },
+    {
+      "id": "say-hello",
+      "label": "say 'hello altnskuur!'",
+      "href": "/portfolio.html#say-hello"
+    }
+  ],
+  "tabs": {
+    "hello": [
+      [
+        "brief",
+        "brief",
+        "/hello"
+      ],
+      [
+        "autobiography",
+        "autobiography",
+        "/hello/autobiography"
+      ]
+    ],
+    "stl": [
+      [
+        "core",
+        "core",
+        "/stl"
+      ],
+      [
+        "knowledge",
+        "knowledge",
+        "/portfolio.html#knowledge"
+      ],
+      [
+        "til",
+        "today i learned",
+        "/stl/til"
+      ]
+    ],
+    "records": [
+      [
+        "collection",
+        "collection",
+        "/portfolio.html#collection"
+      ],
+      [
+        "til",
+        "today i learned",
+        "/records"
+      ]
+    ]
+  },
+  "now": [
+    [
+      "studying",
+      [
+        "toefl ibt",
+        "c++"
+      ]
+    ],
+    [
+      "building",
+      [
+        "altnskuur.com",
+        "cpp-hashlib"
+      ]
+    ],
+    [
+      "listening",
+      [
+        "2026"
+      ]
+    ],
+    [
+      "watching",
+      [
+        "supernatural",
+        "true detective"
+      ]
+    ],
+    [
+      "reading",
+      [
+        "Bozkurt Mustafa Kemal",
+        "Zamanın Kısa Tarihi"
+      ]
+    ]
+  ]
+}

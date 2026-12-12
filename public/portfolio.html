@@ -11,11 +11,35 @@
     <link rel="apple-touch-icon" href="profile.jpg">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://altnskuur.github.io/portfolio.html">
+    <meta property="og:url" content="https://altnskuur.com/portfolio.html">
     <meta property="og:title" content="Uğur Altınışık">
     <meta property="og:description" content="Software engineer in Ankara. Projects, notes, videos and travel.">
-    <meta property="og:image" content="https://altnskuur.github.io/profile.jpg">
+    <meta property="og:image" content="https://altnskuur.com/profile.jpg">
     <meta name="twitter:card" content="summary">
+
+    <!-- Astro'ya taşınan bölümler artık kendi adreslerinde (ADR 0004/0005).
+         Eski linkler (#stl, #til, #records ...) ve buradaki sekmeler oraya gider.
+         Taşınmayanlar (#knowledge, #collection, #pickups, #cv, #say-hello) bu sayfada kalır. -->
+    <script>
+        (function () {
+            var NEW = { '': '/hello', hello: '/hello', stl: '/stl', core: '/stl', til: '/stl/til', records: '/records' };
+            var TAB_NEW = { stl: { core: '/stl', til: '/stl/til' }, records: { til: '/records' } };
+            var VIEW_OF = { knowledge: 'stl', collection: 'records' };
+            function go() {
+                var h = location.hash.replace(/^#/, '');
+                if (Object.prototype.hasOwnProperty.call(NEW, h)) location.replace(NEW[h]);
+            }
+            go();
+            addEventListener('hashchange', go);
+            document.addEventListener('click', function (e) {
+                var t = e.target.closest && e.target.closest('[data-tab]');
+                if (!t) return;
+                var h = location.hash.replace(/^#/, '');
+                var url = (TAB_NEW[VIEW_OF[h] || h] || {})[t.dataset.tab];
+                if (url) { e.preventDefault(); e.stopPropagation(); location.href = url; }
+            }, true);
+        })();
+    </script>
 
     <!-- apply saved theme before paint (no flash) -->
     <script>
@@ -591,7 +615,7 @@
                 }
             } catch (e) {
                 box.innerHTML = location.protocol === 'file:'
-                    ? '<p class="note">the library opens on the live site (altnskuur.github.io).</p>'
+                    ? '<p class="note">the library opens on the live site (altnskuur.com).</p>'
                     : '<p class="note">coming soon.</p>';
                 return;
             }
@@ -813,7 +837,7 @@
                     catch (e2) {
                         document.querySelectorAll('.til-box').forEach(box => {
                             box.innerHTML = location.protocol === 'file:'
-                                ? '<p class="note">today i learned opens on the live site (altnskuur.github.io).</p>'
+                                ? '<p class="note">today i learned opens on the live site (altnskuur.com).</p>'
                                 : '<p class="note">couldn\'t load the notes right now. try again in a bit.</p>';
                         });
                         return;
@@ -964,7 +988,7 @@
                     catch (e2) {
                         const g = document.getElementById('col-grid');
                         if (g) g.innerHTML = location.protocol === 'file:'
-                            ? '<p class="note">the collection opens on the live site (altnskuur.github.io).</p>'
+                            ? '<p class="note">the collection opens on the live site (altnskuur.com).</p>'
                             : '<p class="note">couldn\'t load the collection right now. try again in a bit.</p>';
                         return;
                     }
