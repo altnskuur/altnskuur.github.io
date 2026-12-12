@@ -34,4 +34,4 @@ export function prettyDateTime(d?: Date) {
 
 // iki liste: adresleri ve sayfa başlıkları
 export const STL_TIL = { url: '/stl/til', title: 'today i learned · Uğur Altınışık' };
-export const RECORDS_TIL = { url: '/records', title: 'bits of my life · Uğur Altınışık' };
+export const RECORDS_TIL = { url: '/records/til', title: 'bits of my life · Uğur Altınışık' };

@@ -104,7 +104,7 @@
                 aria-label="Type a command" autofocus>
         </div>
         <noscript>
-            <p>javascript is off, so the terminal is asleep. <a href="/hello">go straight to the portfolio →</a></p>
+            <p>javascript is off, so the terminal is asleep. <a href="/hello/brief">go straight to the portfolio →</a></p>
         </noscript>
     </main>
 
@@ -157,10 +157,10 @@
             });
             // what 'open' shows in the ui for each folder
             const UI_OF = {
-                '': '/hello', 'hello-world': '/hello',
-                stl: '/stl', 'stl/core': '/stl', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
-                records: '/records', 'records/collection': '/records/collection', 'records/til': '/records',
-                pickups: '/pickups', cv: '/cv', 'say-hello': '/say-hello'
+                '': '/hello/brief', 'hello-world': '/hello/brief',
+                stl: '/stl/core', 'stl/core': '/stl/core', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
+                records: '/records/collection', 'records/collection': '/records/collection', 'records/til': '/records/til',
+                pickups: '/pickups/follow', cv: '/cv/short', 'say-hello': '/say-hello'
             };
             let cwd = '~';   // '~' or a folder path from FS, like 'stl/knowledge'
             const UI_FIRST = ['stl', 'records', 'pickups'];   // folders that look better in the ui
@@ -433,13 +433,13 @@
                     print('<span class="muted">tip: ↑/↓ for history, tab to autocomplete.</span>');
                     blank();
                 },
-                ui() { go('/hello', 'the ui'); },
-                stl() { go('/stl', 'standard technical library'); },
-                core() { go('/stl', 'stl → core'); },
+                ui() { go('/hello/brief', 'the ui'); },
+                stl() { go('/stl/core', 'standard technical library'); },
+                core() { go('/stl/core', 'stl → core'); },
                 knowledge() { go('/stl/knowledge', 'stl → knowledge'); },
                 til() { go('/stl/til', 'stl → today i learned'); },
-                records() { go('/records', 'records'); },
-                pickups() { go('/pickups', 'pickups'); },
+                records() { go('/records/collection', 'records'); },
+                pickups() { go('/pickups/follow', 'pickups'); },
                 'say-hello'() { go('/say-hello', "say 'hello altnskuur!'"); },
                 links() { go('/pickups/links', 'pickups → links i liked'); },
                 about() {
@@ -501,7 +501,7 @@
             };
             // aliases
             [UI_CMD, './altnskuur.ui', 'altnskuur.ui', 'portfolio'].forEach(a => commands[a] = commands.ui);
-            commands.cv = () => go('/cv', 'cv');
+            commands.cv = () => go('/cv/short', 'cv');
             commands['?'] = commands.help;
             commands['man'] = commands.help;
             commands['mail'] = commands.email;
@@ -611,7 +611,7 @@
             // ---------- 404 ----------
             // dist/404.html is this same page with data-page="404" (src/lib/terminal.ts builds both).
             // github pages shows it for every unknown address, so location.pathname is what the visitor asked for.
-            const OLD_PAGES = { '/cv.html': '/cv' };   // old links that still have a home
+            const OLD_PAGES = { '/cv.html': '/cv/short' };   // old links that still have a home
             function notFound() {
                 let path = location.pathname;
                 try { path = decodeURIComponent(path); } catch (e) { }

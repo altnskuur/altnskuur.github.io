@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <title>Uğur Altınışık</title>
     <meta name="robots" content="noindex">
-    <link rel="canonical" href="https://altnskuur.com/hello">
+    <link rel="canonical" href="https://altnskuur.com/hello/brief">
     <!-- The old single-page UI lived here (portfolio.html#cv, #stl, …).
          Every section has its own address now (ADR 0005); old links land on the right page. -->
     <script>
         (function () {
             var NEW = {
-                '': '/hello', hello: '/hello',
-                stl: '/stl', core: '/stl', knowledge: '/stl/knowledge', til: '/stl/til',
-                records: '/records', collection: '/records/collection',
-                pickups: '/pickups', links: '/pickups/links',
-                cv: '/cv', 'say-hello': '/say-hello'
+                '': '/hello/brief', hello: '/hello/brief',
+                stl: '/stl/core', core: '/stl/core', knowledge: '/stl/knowledge', til: '/stl/til',
+                records: '/records/collection', collection: '/records/collection',
+                pickups: '/pickups/follow', links: '/pickups/links',
+                cv: '/cv/short', 'say-hello': '/say-hello'
             };
             var h = location.hash.replace(/^#/, '');
-            location.replace(Object.prototype.hasOwnProperty.call(NEW, h) ? NEW[h] : '/hello');
+            location.replace(Object.prototype.hasOwnProperty.call(NEW, h) ? NEW[h] : '/hello/brief');
         })();
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=/hello"></noscript>
+    <noscript><meta http-equiv="refresh" content="0; url=/hello/brief"></noscript>
 </head>
 <body>
-    <p><a href="/hello">altnskuur.com</a></p>
+    <p><a href="/hello/brief">altnskuur.com</a></p>
 </body>
 </html>
