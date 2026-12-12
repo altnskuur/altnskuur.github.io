@@ -1,0 +1,52 @@
+name: Release
+
+# A pushed version tag (vX.Y.Z) becomes a GitHub Release:
+#   title = the tag, notes = the tag message + "What's Changed" from the merged PRs.
+# Each run fills in every newer tag that has no release yet, oldest first,
+# so pushing several tags at once (or re-running by hand) gives the right order.
+# Tags older than the newest existing release are left alone.
+#
+# Cut a release (on your own computer):
+#   git tag -a v1.9.0 <commit> -m "v1.9.0: what changed, in a few words"
+#   git push origin v1.9.0
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create missing releases (oldest first)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --tags --force
+          released=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          prev=""
+          seen=0
+          for tag in $(git tag --list 'v*' --sort=v:refname); do
+            if grep -qx "$tag" <<< "$released"; then
+              seen=1; prev=$tag; continue
+            fi
+            if [ "$seen" = 1 ]; then
+              subject=$(git tag --list "$tag" --format='%(contents:subject)')
+              gh release create "$tag" --verify-tag --title "$tag" \
+                --notes "${subject#*: }" --generate-notes --notes-start-tag "$prev"
+              echo "::notice::created release $tag (changes since $prev)"
+            fi
+            prev=$tag
+          done
