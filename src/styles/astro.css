@@ -1,11 +1,5 @@
 /* Astro denemesine özel küçük eklemeler. Geri kalan her şey mevcut style.css. */
 
-/* sağ panel yok: iki sütun (menü + içerik) */
-.app.app--two {
-  grid-template-columns: var(--nav-w) minmax(0, var(--mid-w));
-  max-width: calc(var(--nav-w) + var(--mid-w) + 3.5rem + 4rem);
-}
-
 /* markdown'dan gelen brief: mevcut .block h2 görünümü */
 .brief h2 { font-size: 1.05rem; font-weight: 600; color: var(--text-strong); margin: 2.25rem 0 .55rem; letter-spacing: -.005em; }
 .brief > h2:first-child { margin-top: 0; }

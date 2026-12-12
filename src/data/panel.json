@@ -1,0 +1,78 @@
+{
+  "now-toefl": {
+    "kicker": "hello world! · studying",
+    "title": "toefl ibt",
+    "body": "<p>studying for the toefl ibt, to go next to my german telc a2 certificate.</p>"
+  },
+  "now-cpp": {
+    "kicker": "hello world! · studying",
+    "title": "c++",
+    "tags": [
+      "modern c++",
+      "low-level",
+      "clean architecture"
+    ],
+    "body": "<p>going deeper into modern and low-level c++: data types, memory management and clean architecture.</p>\n<p>where i practice it: cpp-hashlib.</p>"
+  },
+  "now-hashlib": {
+    "kicker": "hello world! · building",
+    "title": "cpp-hashlib",
+    "tags": [
+      "c++",
+      "md5",
+      "cryptographic hashing"
+    ],
+    "body": "<p>a clean-architecture cryptographic hash library, built from scratch with modern and low-level c++.</p>\n<p>it starts with md5, documented step by step, plus engineering notes on why each choice was made: data types, memory management and modern c++ practices.</p>",
+    "link": {
+      "href": "https://github.com/altnskuur/cpp-hashlib",
+      "label": "view on github"
+    }
+  },
+  "now-site": {
+    "kicker": "hello world! · building",
+    "title": "altnskuur.com",
+    "body": "<p>turning a static cv into a cozy home on the internet. roadmap: notion sync for notes, videos, travel, then my own admin panel and a guestbook.</p>",
+    "link": {
+      "href": "https://github.com/altnskuur/altnskuur.github.io",
+      "label": "source on github"
+    }
+  },
+  "now-2026": {
+    "kicker": "hello world! · listening",
+    "title": "2026",
+    "body": "<p>i loved 2026 with these songs.</p>\n<div class=\"embed\" data-fallback=\"loading the spotify player…\"><iframe src=\"https://open.spotify.com/embed/playlist/3UV2SqEPoeGye1VK2vGbEZ?utm_source=generator\" height=\"352\"\nallow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" title=\"2026 · spotify playlist\"></iframe></div>"
+  },
+  "now-supernatural": {
+    "kicker": "hello world! · watching",
+    "title": "supernatural",
+    "tags": [
+      "tv series"
+    ],
+    "body": "<p>15 seasons is a really tough challenge for me, but i've managed to finish 8 so far. i'll finish it in the original audio, without subtitles.</p>"
+  },
+  "now-true-detective": {
+    "kicker": "hello world! · watching",
+    "title": "true detective",
+    "tags": [
+      "tv series"
+    ],
+    "body": "<p>one of Matthew McConaughey's speeches made him my role model. because of Matthew, i'm watching this legendary series.<br>\nalso, in my opinion, Matthew and Woody are brothers.<br>\n<a class=\"inline-open\" href=\"https://youtube.com/shorts/hhaReQ4LNZw?si=cQksuMgYItC9aHku\" target=\"_blank\" rel=\"noopener noreferrer\">who's your hero?</a></p>"
+  },
+  "now-bozkurt": {
+    "kicker": "hello world! · reading",
+    "title": "Bozkurt Mustafa Kemal",
+    "tags": [
+      "h. c. armstrong",
+      "1932"
+    ],
+    "body": "<p>he wrote Atatürk from a different angle: some of it is true, and some of it can't be proven. but i want to learn about my ancestor from every point of view.</p>"
+  },
+  "now-zaman": {
+    "kicker": "hello world! · reading",
+    "title": "Zamanın Kısa Tarihi",
+    "tags": [
+      "stephen hawking"
+    ],
+    "body": "<p>what did the world start with? i like thinking about it and trying to understand it.</p>"
+  }
+}

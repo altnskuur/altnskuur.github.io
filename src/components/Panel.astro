@@ -1,0 +1,61 @@
+---
+// Sağ detay paneli: eski sayfadaki (portfolio.html) ile aynı davranış.
+// Bekleme modunda boş durur ama yerini korur. data-open="<id>" olan bir şeye tıklanınca
+// src/data/panel.json'daki kayıt burada açılır. ×, Esc ya da aynı şeye tekrar tıklamak kapatır.
+// ≤1180px: panel sağdan kayan çekmece olur, arka plana tıklayınca kapanır (style.css).
+import items from '../data/panel.json';
+---
+<aside class="panel is-default" id="panel" aria-label="Details"></aside>
+<div class="backdrop" id="backdrop"></div>
+<script type="application/json" id="panel-items" set:html={JSON.stringify(items)}></script>
+
+<script is:inline>
+  {
+    const ITEMS = JSON.parse(document.getElementById('panel-items').textContent);
+    const $panel = document.getElementById('panel');
+    const $backdrop = document.getElementById('backdrop');
+    const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    let selected = null;
+
+    function openPanel(id) {
+      const it = ITEMS[id];
+      if (!it) return;
+      selected = id;
+      $panel.classList.remove('is-default');
+      // body: panel.json'daki HTML, eski sayfadaki gibi (içerik site sahibinin kendi metni)
+      $panel.innerHTML = `
+        <article class="panel-card">
+          <header class="panel-head">
+            <div class="titles">
+              <div class="panel-kicker">${it.kicker || ''}</div>
+              <h2 class="panel-title">${it.title}</h2>
+            </div>
+            <button class="panel-close" id="panel-close" aria-label="close">${CLOSE_ICON}</button>
+          </header>
+          ${it.tags ? `<div class="tags">${it.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
+          <div class="panel-body">${it.body}</div>
+          ${it.link ? `<a class="btn" href="${it.link.href}" target="_blank" rel="noopener noreferrer">${it.link.label} ↗</a>` : ''}
+        </article>`;
+      $panel.classList.add('open');
+      $backdrop.classList.add('show');
+      document.getElementById('panel-close').focus({ preventScroll: true });
+    }
+
+    function closePanel() {
+      selected = null;
+      $panel.classList.remove('open');
+      $backdrop.classList.remove('show');
+      $panel.classList.add('is-default');
+      $panel.innerHTML = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#panel-close')) return closePanel();
+      const b = e.target.closest('[data-open]');
+      if (!b) return;
+      if (selected === b.dataset.open) closePanel(); else openPanel(b.dataset.open);
+    });
+    $backdrop.addEventListener('click', closePanel);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+  }
+</script>
