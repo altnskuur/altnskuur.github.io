@@ -312,7 +312,8 @@ def parent_id(page):
 
 def ancestors(n, page, published):
     """Parents from nearest to the top, as (id, title, domain). Unpublished parents
-    are fetched from Notion too, so a published child still knows where it belongs."""
+    are fetched from Notion too, so a published child still knows where it belongs.
+    Only the published ones are written out (see sync_knowledge)."""
     chain, seen = [], {page["id"].replace("-", "")}
     pid = parent_id(page)
     while pid and pid not in seen and len(chain) < 8:
@@ -362,11 +363,12 @@ def sync_knowledge(n):
             "slug": slug,
             "title": title,
             # parent = nearest PUBLISHED ancestor (the site nests the page under it);
-            # path = every ancestor title from the top, published or not (shown as a breadcrumb)
+            # path = titles of the PUBLISHED ancestors only, from the top (shown as a breadcrumb).
+            # Unpublished parents are still read above (to find published grandparents and the
+            # Domain), but their titles never reach the public repo.
             "parent": next((a for a, _, _ in chain if a in published), None),
-            "path": [t for _, t, _ in reversed(chain)],
+            "path": [t for a, t, _ in reversed(chain) if a in published],
             "domain": domain,
-            "confidence": prop(page, "Confidence Level"),
             "summary": prop(page, "Summary"),
             "updated": (page.get("last_edited_time") or "")[:10],
             "edited": page.get("last_edited_time"),     # full timestamp, the site sorts by it
