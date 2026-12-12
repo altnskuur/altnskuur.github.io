@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uğur Altınışık — Software Engineer</title>
     <meta name="description" content="Uğur Altınışık — Software Engineer working on embedded Linux and firmware. Portfolio, experience and projects.">
@@ -221,7 +222,7 @@
             async function loadCollectionDir() {
                 const dir = {};
                 ((await getJson('collection/index.json')).entries || []).forEach(e => {
-                    const link = /^https?:/.test(e.link || '') ? e.link : (e.link ? new URL('collection/' + e.link, location.href).href : '');
+                    const link = /^https?:/.test(e.link || '') ? e.link : (e.link ? new URL('collection/' + e.link, document.baseURI).href : '');
                     dir[uniqueName(dir, e.n + '_' + slug(e.title) + '.md')] =
                         '# ' + e.title + (e.date ? '\n' + prettyWhen(e.date) : '') + (e.note ? '\n\n' + e.note : '') + (link ? '\n\n' + link : '');
                 });
@@ -606,7 +607,27 @@
                 if (!window.getSelection().toString()) input.focus();
             });
 
-            banner();
+            // ---------- 404 ----------
+            // dist/404.html is this same page with data-page="404" (built by src/pages/404.html.ts).
+            // github pages shows it for every unknown address, so location.pathname is what the visitor asked for.
+            const OLD_PAGES = { '/cv.html': '/cv' };   // old links that still have a home
+            function notFound() {
+                let path = location.pathname;
+                try { path = decodeURIComponent(path); } catch (e) { }
+                if (OLD_PAGES[path]) { location.replace(OLD_PAGES[path] + location.search + location.hash); return; }
+                document.title = '404 — altnskuur.com';
+                print('<span class="bright">altnskuur.com</span>');
+                print('<span class="muted">---o---</span>');
+                blank();
+                echoPrompt('cd ' + path);
+                print('ups, developer! ' + esc(path) + " doesn't exist.", 'err');
+                blank();
+                print("if you don't know where you're going, type '" + cmdLink(UI_CMD) + "'.");
+                print("if you want to see the files, type '" + cmdLink('ls') + "'.");
+                blank();
+            }
+
+            if (document.documentElement.dataset.page === '404') notFound(); else banner();
             input.focus();
         })();
     </script>
