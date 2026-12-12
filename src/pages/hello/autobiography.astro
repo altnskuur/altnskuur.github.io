@@ -1,9 +1,11 @@
 ---
+// altnskuur.com/hello/autobiography. Metin: src/data/autobiography.md (terminaldeki autobiography.md de buradan gelir)
 import Base from '../../layouts/Base.astro';
 import Tabs from '../../components/Tabs.astro';
+import { Content as Autobiography } from '../../data/autobiography.md';
 ---
 <Base active="hello" title="autobiography · Uğur Altınışık">
   <h1 class="handle">selam, hello, hallo!</h1>
   <Tabs page="hello" current="autobiography" />
-  <section class="block"><p class="note">coming soon.</p></section>
+  <section class="block"><div class="note"><Autobiography /></div></section>
 </Base>
