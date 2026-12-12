@@ -3,27 +3,27 @@
     {
       "id": "hello",
       "label": "hello world!",
-      "href": "/hello"
+      "href": "/hello/brief"
     },
     {
       "id": "stl",
       "label": "stl",
-      "href": "/stl"
+      "href": "/stl/core"
     },
     {
       "id": "records",
       "label": "records",
-      "href": "/records"
+      "href": "/records/collection"
     },
     {
       "id": "pickups",
       "label": "pickups",
-      "href": "/pickups"
+      "href": "/pickups/follow"
     },
     {
       "id": "cv",
       "label": "cv",
-      "href": "/cv"
+      "href": "/cv/short"
     },
     {
       "id": "say-hello",
@@ -36,7 +36,7 @@
       [
         "brief",
         "brief",
-        "/hello"
+        "/hello/brief"
       ],
       [
         "autobiography",
@@ -48,7 +48,7 @@
       [
         "core",
         "core",
-        "/stl"
+        "/stl/core"
       ],
       [
         "knowledge",
@@ -70,14 +70,14 @@
       [
         "til",
         "today i learned",
-        "/records"
+        "/records/til"
       ]
     ],
     "cv": [
       [
         "short",
         "short",
-        "/cv"
+        "/cv/short"
       ],
       [
         "detailed",
@@ -89,7 +89,7 @@
       [
         "follow",
         "things i follow",
-        "/pickups"
+        "/pickups/follow"
       ],
       [
         "links",
