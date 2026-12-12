@@ -7,11 +7,34 @@
       "parent": null,
       "path": [],
       "domain": "Software",
-      "confidence": null,
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T18:59:00.000Z",
       "file": "knowledge/c-flash-cards-3d5945c9.md"
+    },
+    {
+      "id": "3dd945c9dc43808283a1dfc8038a272b",
+      "slug": "message-digest-algorithm-md5-3dd945c9",
+      "title": "Message Digest Algorithm - MD5",
+      "parent": null,
+      "path": [],
+      "domain": "Software",
+      "summary": null,
+      "updated": "2026-10-18",
+      "edited": "2026-10-18T15:49:00.000Z",
+      "file": "knowledge/message-digest-algorithm-md5-3dd945c9.md"
+    },
+    {
+      "id": "3e4945c9dc43801dade6ca3a315b2ff4",
+      "slug": "uart-usart-3e4945c9",
+      "title": "UART / USART",
+      "parent": null,
+      "path": [],
+      "domain": "Software",
+      "summary": null,
+      "updated": "2026-10-18",
+      "edited": "2026-10-18T15:49:00.000Z",
+      "file": "knowledge/uart-usart-3e4945c9.md"
     },
     {
       "id": "3f1945c9dc43802989fbec241af5a0d4",
@@ -22,7 +45,6 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "confidence": "Novice",
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
@@ -37,7 +59,6 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "confidence": "Novice",
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
@@ -52,7 +73,6 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "confidence": "Intermediate",
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
@@ -67,7 +87,6 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "confidence": "Novice",
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
@@ -83,7 +102,6 @@
         "Standard Template Library"
       ],
       "domain": "Software",
-      "confidence": "Novice",
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
@@ -99,41 +117,10 @@
         "Standard Template Library"
       ],
       "domain": "Software",
-      "confidence": "Novice",
       "summary": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/std-vector-3f3945c9.md"
-    },
-    {
-      "id": "3e4945c9dc43801dade6ca3a315b2ff4",
-      "slug": "uart-usart-3e4945c9",
-      "title": "UART / USART",
-      "parent": null,
-      "path": [
-        "Communication Protocols"
-      ],
-      "domain": "Software",
-      "confidence": "Intermediate",
-      "summary": null,
-      "updated": "2026-10-18",
-      "edited": "2026-10-18T15:49:00.000Z",
-      "file": "knowledge/uart-usart-3e4945c9.md"
-    },
-    {
-      "id": "3dd945c9dc43808283a1dfc8038a272b",
-      "slug": "message-digest-algorithm-md5-3dd945c9",
-      "title": "Message Digest Algorithm - MD5",
-      "parent": null,
-      "path": [
-        "cpp-hashlib"
-      ],
-      "domain": "Software",
-      "confidence": "Intermediate",
-      "summary": null,
-      "updated": "2026-10-18",
-      "edited": "2026-10-18T15:49:00.000Z",
-      "file": "knowledge/message-digest-algorithm-md5-3dd945c9.md"
     }
   ]
 }
