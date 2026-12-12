@@ -78,35 +78,62 @@
     [
       "studying",
       [
-        "toefl ibt",
-        "c++"
+        [
+          "toefl ibt",
+          "now-toefl"
+        ],
+        [
+          "c++",
+          "now-cpp"
+        ]
       ]
     ],
     [
       "building",
       [
-        "altnskuur.com",
-        "cpp-hashlib"
+        [
+          "altnskuur.com",
+          "now-site"
+        ],
+        [
+          "cpp-hashlib",
+          "now-hashlib"
+        ]
       ]
     ],
     [
       "listening",
       [
-        "2026"
+        [
+          "2026",
+          "now-2026"
+        ]
       ]
     ],
     [
       "watching",
       [
-        "supernatural",
-        "true detective"
+        [
+          "supernatural",
+          "now-supernatural"
+        ],
+        [
+          "true detective",
+          "now-true-detective"
+        ]
       ]
     ],
     [
       "reading",
       [
-        "Bozkurt Mustafa Kemal",
-        "Zamanın Kısa Tarihi"
+        [
+          "Bozkurt Mustafa Kemal",
+          "now-bozkurt"
+        ],
+        [
+          "Zamanın Kısa Tarihi",
+          "now-zaman"
+        ]
       ]
     ]
   ]

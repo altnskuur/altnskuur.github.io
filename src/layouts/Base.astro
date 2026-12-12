@@ -5,6 +5,7 @@ import '../../public/style.css';   // eski sitenin stil dosyası: tek kaynak, ko
 import '../styles/astro.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Panel from '../components/Panel.astro';
 
 interface Props {
   active: string;
@@ -48,12 +49,14 @@ const ogImage = new URL('/profile.jpg', Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="app app--two">
+    <!-- üç panel: sol menü · orta içerik · sağ detay paneli (eski sayfayla aynı) -->
+    <div class="app">
       <Nav active={active} />
       <main class="main">
         <slot />
         <Footer />
       </main>
+      <Panel />
     </div>
   </body>
 </html>

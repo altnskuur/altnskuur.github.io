@@ -1,20 +1,31 @@
 ---
-// "what i'm doing" listesi. Kelimeler src/data/site.json'da.
-// Sayfa düz HTML olarak geliyor (ilk kelimeler görünür); script sadece kelimeleri döndürüyor.
+// "what i'm doing" listesi. Kelimeler src/data/site.json'da: [etiket, [[kelime, panel id], ...]].
+// Panel id'si olan kelimeye tıklayınca sağ panelde açılır (içerik src/data/panel.json'da).
+// Sayfa düz HTML olarak gelir (ilk kelimeler görünür); script sadece kelimeleri döndürür.
 import site from '../data/site.json';
-const rows = site.now as [string, string[]][];
+const rows = site.now as [string, [string, string | null][]][];
 ---
 <dl class="kv">
   {rows.map(([label, words]) => (
     <>
       <dt>{label}</dt>
-      <dd><span class="rotator plain" data-words={JSON.stringify(words)}>{words[0]}</span></dd>
+      <dd>
+        <span class="rotator" data-words={JSON.stringify(words)}>
+          {words[0][1]
+            ? <button class="inline-open" data-open={words[0][1]}>{words[0][0]}</button>
+            : <span class="plain">{words[0][0]}</span>}
+        </span>
+      </dd>
     </>
   ))}
 </dl>
 
 <script is:inline>
   {
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const word = ([text, id]) => id
+      ? `<button class="inline-open" data-open="${esc(id)}">${esc(text)}</button>`
+      : `<span class="plain">${esc(text)}</span>`;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('.rotator').forEach((el) => {
         const words = JSON.parse(el.dataset.words);
@@ -24,7 +35,7 @@ const rows = site.now as [string, string[]][];
           el.classList.add('out');
           setTimeout(() => {
             i = (i + 1) % words.length;
-            el.textContent = words[i];
+            el.innerHTML = word(words[i]);
             el.classList.remove('out');
           }, 250);
         }, 2000);
