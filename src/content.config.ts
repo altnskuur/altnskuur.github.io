@@ -12,8 +12,7 @@ const slugOf = (file: string) =>
 const til = defineCollection({
   loader: glob({
     base: './til',
-    // şablonlar ve eski demo not hariç
-    pattern: ['*.md', '!_template.md', '!1_template_TILfile.md'],
+    pattern: '*.md',
     generateId: ({ entry }) => slugOf(entry),
   }),
   schema: z.object({
