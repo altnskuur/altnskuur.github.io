@@ -55,6 +55,20 @@ jobs:
       - name: Add content folders for the old pages
         run: cp -r knowledge til collection dist/
 
+      # GitHub Pages answers /cv with cv.html before cv/index.html, so a file in public/
+      # named like a generated page would hide that page (issue #22). Stop instead.
+      - name: Check that no file hides a page
+        run: |
+          clash=0
+          for f in dist/*.html; do
+            name=$(basename "$f" .html)
+            if [ "$name" != "index" ] && [ -d "dist/$name" ]; then
+              echo "::error::dist/$name.html hides the page /$name/ on GitHub Pages"
+              clash=1
+            fi
+          done
+          exit $clash
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
