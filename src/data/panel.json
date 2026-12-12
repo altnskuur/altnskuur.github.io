@@ -74,5 +74,32 @@
       "stephen hawking"
     ],
     "body": "<p>what did the world start with? i like thinking about it and trying to understand it.</p>"
+  },
+  "co-meva": {
+    "kicker": "cv · company",
+    "title": "Meva Avionics",
+    "tags": [
+      "avionics",
+      "founded 2023"
+    ],
+    "body": "<p>A company that produces domestic and national avionics by combining critical electronic hardware and software components with high technology and innovation. Founded in 2023, its founding partners include Selçuk Bayraktar and Haluk Bayraktar. It has many local and foreign partners, such as Baykar, ASELSAN and TAI.</p>",
+    "link": {
+      "href": "https://www.mevaavionics.com",
+      "label": "official website"
+    }
+  },
+  "co-specson": {
+    "kicker": "cv · company",
+    "title": "SPECSON Design",
+    "tags": [
+      "start-up",
+      "flow reactors",
+      "spectroscopy"
+    ],
+    "body": "<p>Specson Instruments was founded as a start-up at a technology and innovation center. It designs project-specific flow reactors for catalyst testing and CO<sub>2</sub> capture, as well as batch, in-situ and operando analysis cells for various spectroscopy applications.</p>",
+    "link": {
+      "href": "https://specsoninstruments.com/index.php",
+      "label": "official website"
+    }
   }
 }

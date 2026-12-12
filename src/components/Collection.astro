@@ -1,0 +1,120 @@
+---
+// records → collection: filtre (all · photos · videos · notes), shuffle, masonry grid, tam ekran pop-up.
+// Liste collection/index.json'dan (deploy'da scripts/build_collection_index.py üretir) build sırasında okunur;
+// kartlar sayfayla birlikte gelir, filtre / shuffle / pop-up tarayıcıda çalışır.
+import fs from 'node:fs';
+import path from 'node:path';
+import { mediaOf, grid, SHUFFLE_ICON } from '../lib/collection.js';
+
+let entries: any[] = [];
+try {
+  entries = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'collection/index.json'), 'utf8')).entries || [];
+} catch { entries = []; }
+const withMedia = entries.map((e) => ({ ...e, media: mediaOf(e) }));
+const filters = ['all', 'photos', 'videos', 'notes'];
+---
+<div class="col-tools">
+  <div class="col-filter">
+    {filters.map((f, i) => (
+      <>
+        {i > 0 && <span>·</span>}
+        <button data-cfilter={f} class={f === 'all' ? 'on' : ''}>{f}</button>
+      </>
+    ))}
+  </div>
+  <button id="col-shuffle" class="col-shuffle"><Fragment set:html={SHUFFLE_ICON} />shuffle</button>
+</div>
+<div class="col-grid" id="col-grid" set:html={grid(withMedia)}></div>
+<script type="application/json" id="col-data" set:html={JSON.stringify(entries).replace(/</g, '\\u003c')}></script>
+
+<script>
+  import { mediaOf, visible, grid, card, popup } from '../lib/collection.js';
+
+  const g = document.getElementById('col-grid')!;
+  const entries = JSON.parse(document.getElementById('col-data')!.textContent || '[]');
+  entries.forEach((e: any) => { e.media = mediaOf(e); });
+  const col: { filter: string; order: any[] | null; open: number | null } = { filter: 'all', order: null, open: null };
+  const list = () => visible(col.order || entries, col.filter);
+
+  // Drive'da herkese açık olmayan bir fotoğrafın küçük resmi gelmez: yazı kartı olarak göster
+  function guardImages() {
+    const shown = list();
+    g.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
+      const b = img.closest('.col-card') as HTMLElement; const e = shown[+b.dataset.col!];
+      b.outerHTML = card({ ...e, media: { kind: 'note' } }, +b.dataset.col!);
+    }, { once: true }));
+  }
+  function render() {
+    document.querySelectorAll<HTMLElement>('[data-cfilter]').forEach((b) => b.classList.toggle('on', b.dataset.cfilter === col.filter));
+    g.innerHTML = grid(list());
+    guardImages();
+  }
+  guardImages();
+
+  function shuffle() {
+    const a = entries.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    col.order = a;
+    render();
+  }
+
+  // tam ekran pop-up (sadece collection kullanıyor; diğer her şey sağ panelde açılır)
+  let pop: HTMLElement | null = null;
+  function open(i: number) {
+    const l = list();
+    if (!l[i]) return;
+    col.open = i;
+    const e = l[i];
+    if (!pop) {
+      pop = document.createElement('div');
+      pop.className = 'col-pop';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-modal', 'true');
+      document.body.appendChild(pop);
+      pop.addEventListener('click', (ev) => {
+        const t = ev.target as HTMLElement;
+        const step = t.closest<HTMLElement>('[data-step]');
+        if (step) return stepBy(+step.dataset.step!);
+        if (t === pop || t.closest('.pop-close')) close();
+      });
+    }
+    pop.innerHTML = popup(e, l.length > 1);
+    const img = pop.querySelector<HTMLImageElement>('.pop-photo img');   // drive resmi engelliyse Drive'ın kendi görüntüleyicisi
+    if (img && e.media.source === 'drive') img.addEventListener('error', () => {
+      img.parentElement!.outerHTML = `<div class="pop-frame" style="aspect-ratio:4 / 3"><iframe src="${e.media.embed}" title="" allowfullscreen></iframe></div>`;
+    }, { once: true });
+    document.body.classList.add('pop-open');
+    pop.classList.add('show');
+    pop.querySelector<HTMLElement>('.pop-close')!.focus({ preventScroll: true });
+  }
+  function stepBy(d: number) {
+    const n = list().length;
+    if (col.open === null || n < 2) return;
+    open((col.open + d + n) % n);
+  }
+  function close() {
+    if (!pop) return;
+    const last = col.open;
+    col.open = null;
+    pop.classList.remove('show');
+    pop.innerHTML = '';                                   // oynayan videoyu durdurur
+    document.body.classList.remove('pop-open');
+    const c = g.querySelector<HTMLElement>(`[data-col="${last}"]`);
+    if (c) c.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const cf = t.closest<HTMLElement>('[data-cfilter]');
+    if (cf) { col.filter = cf.dataset.cfilter!; render(); return; }
+    if (t.closest('#col-shuffle')) { shuffle(); return; }
+    const c = t.closest<HTMLElement>('[data-col]');
+    if (c && !t.closest('.col-pop')) open(+c.dataset.col!);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (col.open === null) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') stepBy(-1);
+    else if (e.key === 'ArrowRight') stepBy(1);
+  });
+</script>

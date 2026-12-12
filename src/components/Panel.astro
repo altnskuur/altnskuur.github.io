@@ -1,13 +1,21 @@
 ---
 // Sağ detay paneli: eski sayfadaki (portfolio.html) ile aynı davranış.
 // Bekleme modunda boş durur ama yerini korur. data-open="<id>" olan bir şeye tıklanınca
-// src/data/panel.json'daki kayıt burada açılır. ×, Esc ya da aynı şeye tekrar tıklamak kapatır.
+// kaydı burada açılır. ×, Esc ya da aynı şeye tekrar tıklamak kapatır.
 // ≤1180px: panel sağdan kayan çekmece olur, arka plana tıklayınca kapanır (style.css).
-import items from '../data/panel.json';
+//
+// Kayıtlar: src/data/panel.json + sayfanın verdiği ek kayıtlar (ör. knowledge sayfaları).
+// "kn" alanı olan bir kayıt knowledge sayfasıdır: dar ekranda çekmece açılmaz (özet ve alt
+// sayfalar metnin altında görünür) ve açılıp kapanınca "panel:open" / "panel:close" olayı
+// gönderilir; knowledge listesi bunu dinleyip metni başlığın altında açar/kapatır.
+import base from '../data/panel.json';
+interface Props { extra?: Record<string, unknown>; initial?: string }
+const { extra = {}, initial } = Astro.props;
+const items = { ...base, ...extra };
 ---
-<aside class="panel is-default" id="panel" aria-label="Details"></aside>
+<aside class="panel is-default" id="panel" aria-label="Details" data-initial={initial}></aside>
 <div class="backdrop" id="backdrop"></div>
-<script type="application/json" id="panel-items" set:html={JSON.stringify(items)}></script>
+<script type="application/json" id="panel-items" set:html={JSON.stringify(items).replace(/</g, '\\u003c')}></script>
 
 <script is:inline>
   {
@@ -15,14 +23,16 @@ import items from '../data/panel.json';
     const $panel = document.getElementById('panel');
     const $backdrop = document.getElementById('backdrop');
     const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    const isNarrow = () => window.innerWidth <= 1180;
     let selected = null;
 
-    function openPanel(id) {
-      const it = ITEMS[id];
-      if (!it) return;
-      selected = id;
+    function markSelected() {
+      document.querySelectorAll('[data-open]').forEach((b) =>
+        b.classList.toggle('selected', b.dataset.open === selected && b.classList.contains('item')));
+    }
+
+    function draw(it) {
       $panel.classList.remove('is-default');
-      // body: panel.json'daki HTML, eski sayfadaki gibi (içerik site sahibinin kendi metni)
       $panel.innerHTML = `
         <article class="panel-card">
           <header class="panel-head">
@@ -36,26 +46,53 @@ import items from '../data/panel.json';
           <div class="panel-body">${it.body}</div>
           ${it.link ? `<a class="btn" href="${it.link.href}" target="_blank" rel="noopener noreferrer">${it.link.label} ↗</a>` : ''}
         </article>`;
-      $panel.classList.add('open');
-      $backdrop.classList.add('show');
-      document.getElementById('panel-close').focus({ preventScroll: true });
     }
 
-    function closePanel() {
+    function openPanel(id, opts = {}) {
+      const it = ITEMS[id];
+      if (!it) return;
+      selected = id;
+      if (it.kn && isNarrow()) {                  // knowledge on narrow screens: no drawer
+        $panel.classList.remove('open');
+        $backdrop.classList.remove('show');
+      } else {
+        draw(it);
+        $panel.classList.add('open');
+        $backdrop.classList.add('show');
+        if (!opts.quiet) document.getElementById('panel-close').focus({ preventScroll: true });
+      }
+      markSelected();
+      if (!opts.silent) document.dispatchEvent(new CustomEvent('panel:open', { detail: { id, item: it } }));
+    }
+
+    function closePanel(opts = {}) {
+      const was = selected;
       selected = null;
       $panel.classList.remove('open');
       $backdrop.classList.remove('show');
       $panel.classList.add('is-default');
       $panel.innerHTML = '';
+      markSelected();
+      if (was && !opts.silent) document.dispatchEvent(new CustomEvent('panel:close', { detail: { id: was, item: ITEMS[was] } }));
     }
+
+    // başka scriptler (knowledge listesi) için
+    window.sitePanel = { open: openPanel, close: closePanel, get selected() { return selected; }, items: ITEMS };
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('#panel-close')) return closePanel();
       const b = e.target.closest('[data-open]');
       if (!b) return;
+      if (b.tagName === 'A' && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return; // yeni sekme serbest
+      e.preventDefault();
       if (selected === b.dataset.open) closePanel(); else openPanel(b.dataset.open);
     });
-    $backdrop.addEventListener('click', closePanel);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+    $backdrop.addEventListener('click', () => closePanel());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.body.classList.contains('pop-open')) closePanel();
+    });
+
+    // sayfa bir kayıt açık halde geldiyse (ör. /knowledge/<slug>) paneli doldur, olay gönderme
+    if ($panel.dataset.initial) openPanel($panel.dataset.initial, { silent: true, quiet: true });
   }
 </script>

@@ -18,17 +18,17 @@
     {
       "id": "pickups",
       "label": "pickups",
-      "href": "/portfolio.html#pickups"
+      "href": "/pickups"
     },
     {
       "id": "cv",
       "label": "cv",
-      "href": "/portfolio.html#cv"
+      "href": "/cv"
     },
     {
       "id": "say-hello",
       "label": "say 'hello altnskuur!'",
-      "href": "/portfolio.html#say-hello"
+      "href": "/say-hello"
     }
   ],
   "tabs": {
@@ -53,7 +53,7 @@
       [
         "knowledge",
         "knowledge",
-        "/portfolio.html#knowledge"
+        "/stl/knowledge"
       ],
       [
         "til",
@@ -65,12 +65,36 @@
       [
         "collection",
         "collection",
-        "/portfolio.html#collection"
+        "/records/collection"
       ],
       [
         "til",
         "today i learned",
         "/records"
+      ]
+    ],
+    "cv": [
+      [
+        "short",
+        "short",
+        "/cv"
+      ],
+      [
+        "detailed",
+        "detailed",
+        "/cv/detailed"
+      ]
+    ],
+    "pickups": [
+      [
+        "follow",
+        "things i follow",
+        "/pickups"
+      ],
+      [
+        "links",
+        "links i liked",
+        "/pickups/links"
       ]
     ]
   },

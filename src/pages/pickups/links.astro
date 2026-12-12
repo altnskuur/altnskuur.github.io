@@ -1,0 +1,38 @@
+---
+// altnskuur.com/pickups/links  →  links i liked
+// Linkler src/data/links.json'da: { "title", "url", "tag", "why" }, en yenisi üstte.
+// Her link listede bir satır olur ve sağ panelde kendi kartıyla açılır.
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import links from '../../data/links.json';
+
+type Link = { title: string; url: string; tag?: string; why?: string };
+const list = links as Link[];
+const esc = (s = '') => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const hostOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const panelItems = Object.fromEntries(list.map((l, i) => [`link-${i}`, {
+  kicker: 'links i liked' + (l.tag ? ' · ' + esc(l.tag) : ''),
+  title: esc(l.title),
+  body: `<p>${esc(l.why)}</p><p class="note">${esc(hostOf(l.url))}</p>`,
+  link: { href: l.url, label: 'visit' },
+}]));
+---
+<Base active="pickups" title="pickups · Uğur Altınışık" panelItems={panelItems}>
+  <h1 class="handle">pickups</h1>
+  <Tabs page="pickups" current="links" />
+  <section class="block">
+    {list.length
+      ? (
+        <ul class="list">
+          {list.map((l, i) => (
+            <li><button class="item" data-open={`link-${i}`}>
+              <span class="item-title">{l.title}</span>
+              <span class="item-meta">{l.tag || ''}</span>
+              {hostOf(l.url) && <span class="item-sub">{hostOf(l.url)}</span>}
+            </button></li>
+          ))}
+        </ul>
+      )
+      : <p class="note">coming soon.</p>}
+  </section>
+</Base>

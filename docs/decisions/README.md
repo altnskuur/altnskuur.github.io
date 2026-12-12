@@ -18,4 +18,4 @@ Amaç iki tane:
 | [0002](0002-icerik-markdown-notion-editor.md) | İçerik repoda markdown, Notion sadece editör | Kabul edildi |
 | [0003](0003-github-pages-ve-cloudflare-domain.md) | GitHub Pages + Cloudflare'de domain | Kabul edildi |
 | [0004](0004-astro-ile-statik-site.md) | Arayüzü Astro ile statik siteye taşı | Kabul edildi |
-| [0005](0005-kademeli-gecis.md) | Astro'ya kademeli geçiş, eski sayfalar public/ altında | Kabul edildi |
+| [0005](0005-kademeli-gecis.md) | Astro'ya kademeli geçiş, eski sayfalar public/ altında | Tamamlandı |

@@ -1,7 +1,7 @@
 # 0005. Astro'ya kademeli geçiş: eski sayfalar public/ altında yaşamaya devam eder
 
-- **Durum:** Kabul edildi
-- **Tarih:** 2026-12-12
+- **Durum:** Tamamlandı
+- **Tarih:** 2026-12-12 (aynı gün tamamlandı, #20)
 
 ## Bağlam
 0004 ile arayüzün Astro'ya taşınmasına karar verildi. Ama bütün bölümleri (hello world, stl, records, pickups, cv, say-hello, knowledge, collection, terminal) tek seferde taşımak büyük bir iş ve tek seferde yayına almak riskli. Bir şey bozulursa neyin bozduğunu bulmak zorlaşır.
@@ -27,3 +27,10 @@ Bölüm bölüm geçilir.
 ## Embedded karşılığı
 Bu yöntemin yazılımdaki adı *strangler fig* (boğan incir): yeni sistem eskinin etrafında büyür, eskiyi parça parça devralır, sonunda eski tamamen kaldırılır.
 Embedded'daki benzeri, eski bir firmware'i bir kerede yeniden yazmak yerine modül modül değiştirmek: aynı HAL arayüzünün arkasında önce UART sürücüsü yenilenir, sistem çalışmaya devam eder, sonra SPI, sonra diğerleri. Yönlendirme scripti de bu arayüz katmanı gibi: dışarıdan gelen çağrı (eski link) aynı kalır, arkada hangi modülün cevap vereceğine o karar verir.
+
+## Tamamlanma (2026-12-12, #20)
+Kalan bölümler de taşındı: cv (`/cv`, `/cv/detailed`), stl → knowledge (`/stl/knowledge`, her sayfa `/knowledge/<adres>`), records → collection (`/records/collection`), pickups (`/pickups`, `/pickups/links`), say-hello (`/say-hello`).
+- `portfolio.html` artık sadece küçük bir yönlendirme sayfası: eski `portfolio.html#...` linkleri doğru yeni adrese gider.
+- Terminal komutları doğrudan yeni adresleri açıyor.
+- Knowledge metinleri ve formülleri (KaTeX) artık build sırasında üretiliyor; eski sayfa bunun için tarayıcıda dış bir sunucudan (jsDelivr) kütüphane indiriyordu, bu bağımlılık kalktı.
+- Görünüm birebir aynı: yeni sayfalar eski sayfayla 1440px genişlikte piksel piksel karşılaştırıldı.

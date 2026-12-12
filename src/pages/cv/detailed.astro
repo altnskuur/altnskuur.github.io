@@ -1,0 +1,11 @@
+---
+// altnskuur.com/cv/detailed  →  cv · detailed. Metin src/data/cv/detailed.html'de.
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import detailed from '../../data/cv/detailed.html?raw';
+---
+<Base active="cv" title="cv · Uğur Altınışık">
+  <h1 class="handle">uğur altınışık</h1>
+  <Tabs page="cv" current="detailed" />
+  <Fragment set:html={detailed} />
+</Base>
