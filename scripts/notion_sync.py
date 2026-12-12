@@ -32,6 +32,7 @@ Needs two environment variables (set them as GitHub Actions secrets):
 
 Run locally:  NOTION_TOKEN=secret_xxx python3 scripts/notion_sync.py
 """
+import html
 import json
 import os
 import re
@@ -236,7 +237,11 @@ class Converter:
                 icon = (d.get("icon") or {}).get("emoji", "")
                 lines += [f"> {icon} {rich(d['rich_text'])}".rstrip()] + ["> " + s for s in sub if s.strip()] + [""]
             elif t == "toggle":
-                lines += [f"**{rich(d['rich_text'])}**", ""] + sub + [""]
+                # notion toggle → <details>: closed by default, click the title to open.
+                # blank lines around the content so markdown inside still renders.
+                title = html.escape(plain(d["rich_text"])) or "details"
+                lines += [f"{indent}<details>", f"{indent}<summary>{title}</summary>", ""]
+                lines += sub + ["", f"{indent}</details>", ""]
             elif t == "code":
                 lang = (d.get("language") or "").replace("plain text", "")
                 lines += [f"```{lang}", plain(d["rich_text"]), "```", ""]
