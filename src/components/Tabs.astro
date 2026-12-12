@@ -1,7 +1,7 @@
 ---
 // Sekmeler: eskiden JavaScript ile değişen butonlardı, artık her sekme gerçek bir adres.
 import site from '../data/site.json';
-interface Props { page: 'hello' | 'stl' | 'records'; current: string }
+interface Props { page: 'hello' | 'stl' | 'records' | 'cv' | 'pickups'; current: string }
 const { page, current } = Astro.props;
 const tabs = site.tabs[page] as [string, string, string][];
 ---

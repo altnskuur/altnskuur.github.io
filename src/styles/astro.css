@@ -30,3 +30,6 @@
 .til-d { color: var(--faint); font-size: .85rem; white-space: nowrap; }
 .til-links .til-text { margin: .5rem .75rem 1.4rem 3.75rem; }
 @media (max-width: 720px) { .til-links .til-text { margin-left: 1rem; } }
+
+/* knowledge: satırlar artık link (eski sayfada buton) */
+a.kn-row { text-decoration: none; color: inherit; }

@@ -103,7 +103,7 @@
                 aria-label="Type a command" autofocus>
         </div>
         <noscript>
-            <p>javascript is off, so the terminal is asleep. <a href="portfolio.html">go straight to the portfolio →</a></p>
+            <p>javascript is off, so the terminal is asleep. <a href="/hello">go straight to the portfolio →</a></p>
         </noscript>
     </main>
 
@@ -155,10 +155,10 @@
             });
             // what 'open' shows in the ui for each folder
             const UI_OF = {
-                '': 'portfolio.html', 'hello-world': 'portfolio.html',
-                stl: 'portfolio.html#stl', 'stl/core': 'portfolio.html#core', 'stl/knowledge': 'portfolio.html#knowledge', 'stl/til': 'portfolio.html#til',
-                records: 'portfolio.html#records', 'records/collection': 'portfolio.html#collection', 'records/til': 'portfolio.html#records',
-                pickups: 'portfolio.html#pickups', cv: 'portfolio.html#cv', 'say-hello': 'portfolio.html#say-hello'
+                '': '/hello', 'hello-world': '/hello',
+                stl: '/stl', 'stl/core': '/stl', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
+                records: '/records', 'records/collection': '/records/collection', 'records/til': '/records',
+                pickups: '/pickups', cv: '/cv', 'say-hello': '/say-hello'
             };
             let cwd = '~';   // '~' or a folder path from FS, like 'stl/knowledge'
             const UI_FIRST = ['stl', 'records', 'pickups'];   // folders that look better in the ui
@@ -431,15 +431,15 @@
                     print('<span class="muted">tip: ↑/↓ for history, tab to autocomplete.</span>');
                     blank();
                 },
-                ui() { go('portfolio.html', 'the ui'); },
-                stl() { go('portfolio.html#stl', 'standard technical library'); },
-                core() { go('portfolio.html#core', 'stl → core'); },
-                knowledge() { go('portfolio.html#knowledge', 'stl → knowledge'); },
-                til() { go('portfolio.html#til', 'stl → today i learned'); },
-                records() { go('portfolio.html#records', 'records'); },
-                pickups() { go('portfolio.html#pickups', 'pickups'); },
-                'say-hello'() { go('portfolio.html#say-hello', "say 'hello altnskuur!'"); },
-                links() { go('portfolio.html#links', 'pickups → links i liked'); },
+                ui() { go('/hello', 'the ui'); },
+                stl() { go('/stl', 'standard technical library'); },
+                core() { go('/stl', 'stl → core'); },
+                knowledge() { go('/stl/knowledge', 'stl → knowledge'); },
+                til() { go('/stl/til', 'stl → today i learned'); },
+                records() { go('/records', 'records'); },
+                pickups() { go('/pickups', 'pickups'); },
+                'say-hello'() { go('/say-hello', "say 'hello altnskuur!'"); },
+                links() { go('/pickups/links', 'pickups → links i liked'); },
                 about() {
                     blank();
                     print('<span class="bright">uğur altınışık</span> — software engineer at meva avionics, ankara.');
@@ -499,7 +499,7 @@
             };
             // aliases
             [UI_CMD, './altnskuur.ui', 'altnskuur.ui', 'portfolio'].forEach(a => commands[a] = commands.ui);
-            commands.cv = () => go('portfolio.html#cv', 'cv');
+            commands.cv = () => go('/cv', 'cv');
             commands['?'] = commands.help;
             commands['man'] = commands.help;
             commands['mail'] = commands.email;

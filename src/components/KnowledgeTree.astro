@@ -1,0 +1,152 @@
+---
+// stl → knowledge: Notion tarzı ağaç. Eski sayfadaki görünüm ve davranışın aynısı:
+// - ▸ ok sadece alt sayfaları gösterir/gizler
+// - başlığa tıklayınca metin başlığın altında açılır, detaylar (özet, alt sayfalar) sağ panelde
+// - aynı başlığa tekrar tıklamak (ya da panelde ×) kapatır
+// Fark: her sayfanın gerçek bir adresi var (/knowledge/<adres>) — o adres, bu listenin o sayfa açık halidir.
+// Script varsa sayfa yenilenmez: metin arka planda o adresten alınır, adres çubuğu güncellenir.
+import { loadKnowledge, articleHtml, narrowMeta, prettyDate, type KnItem } from '../lib/knowledge';
+interface Props { openSlug?: string }
+const { openSlug } = Astro.props;
+const kn = loadKnowledge();
+const open = openSlug ? kn.bySlug[openSlug] : undefined;
+const expanded = new Set(open ? kn.ancestorsOf(open).map((a) => a.slug) : []);
+const CARET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+
+function nodeHtml(it: KnItem, lvl: number): string {
+  const children = kn.kids[it.id] || [];
+  const isOpen = expanded.has(it.slug);
+  const e = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const caret = children.length
+    ? `<button class="kn-caret${isOpen ? ' open' : ''}" data-toggle="${e(it.slug)}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'hide' : 'show'} sub-pages">${CARET}</button>`
+    : '<span class="kn-caret-space"></span>';
+  const article = open && open.slug === it.slug
+    ? `<div class="kn-article md-body" id="kn-art-${e(it.slug)}">${articleHtml(it)}${narrowMeta(kn, it)}</div>`
+    : '';
+  return `<li class="kn-node" style="--lvl:${lvl}" data-slug="${e(it.slug)}">
+      <div class="kn-line">
+        ${caret}
+        <a class="item kn-row" href="${it.url}" data-open="kn-${e(it.slug)}" aria-expanded="${open?.slug === it.slug}">
+          <span class="item-title">${e(it.title)}</span>
+          <span class="item-sub">last edited ${e(prettyDate(kn.editedOf(it)))}</span>
+        </a>
+      </div>
+      ${article}
+      ${children.length ? `<ul class="kn-children"${isOpen ? '' : ' hidden'}>${children.map((c) => nodeHtml(c, lvl + 1)).join('')}</ul>` : ''}
+    </li>`;
+}
+const html = kn.groups.length
+  ? kn.groups.map((g) => `
+      <section class="block">
+        <h2>${g.name}</h2>
+        <ul class="kn-tree">${g.items.map((it) => nodeHtml(it, 0)).join('')}</ul>
+      </section>`).join('')
+  : '<p class="note">coming soon.</p>';
+---
+<div id="kn-list" data-list="/stl/knowledge" data-title="knowledge · Uğur Altınışık" set:html={html}></div>
+
+<script is:inline>
+  {
+    const box = document.getElementById('kn-list');
+    if (box) {
+      const listUrl = box.dataset.list;
+      const listTitle = box.dataset.title;
+      const items = () => (window.sitePanel ? window.sitePanel.items : {});
+      const cache = new Map();
+      const clean = (u) => new URL(u, location.href).pathname.replace(/\/(index\.html)?$/, '');
+      const push = (url) => { try { if (clean(url) !== clean(location.href)) history.pushState({}, '', url); } catch (e) {} };
+      const nodeOf = (slug) => box.querySelector(`.kn-node[data-slug="${CSS.escape(slug)}"]`);
+
+      function setOpen(node, open) {
+        const caret = node.querySelector(':scope > .kn-line > .kn-caret');
+        const ul = node.querySelector(':scope > .kn-children');
+        if (!caret || !ul) return;
+        ul.hidden = !open;
+        caret.classList.toggle('open', open);
+        caret.setAttribute('aria-expanded', String(open));
+        caret.setAttribute('aria-label', (open ? 'hide' : 'show') + ' sub-pages');
+      }
+
+      // ▸ ok: sadece alt sayfaları göster / gizle
+      box.addEventListener('click', (e) => {
+        const caret = e.target.closest('[data-toggle]');
+        if (!caret) return;
+        const node = caret.closest('.kn-node');
+        setOpen(node, caret.getAttribute('aria-expanded') !== 'true');
+      });
+
+      // bir sayfanın metni: o sayfanın adresinden bir kere indir, içinden sadece metni al
+      function getArticle(url, slug) {
+        if (!cache.has(slug)) {
+          cache.set(slug, fetch(url).then((r) => {
+            if (!r.ok) throw new Error(r.status);
+            return r.text();
+          }).then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const art = doc.getElementById('kn-art-' + slug);
+            if (!art) throw new Error('no article');
+            return art.outerHTML;
+          }));
+        }
+        return cache.get(slug);
+      }
+
+      function closeArticles() {
+        box.querySelectorAll('.kn-article').forEach((a) => a.remove());
+        box.querySelectorAll('.kn-row[aria-expanded="true"]').forEach((a) => a.setAttribute('aria-expanded', 'false'));
+      }
+
+      async function reveal(slug, addToHistory) {
+        const it = items()['kn-' + slug];
+        const node = nodeOf(slug);
+        if (!it || !node) return;
+        for (let p = node.parentElement.closest('.kn-node'); p; p = p.parentElement.closest('.kn-node')) setOpen(p, true);
+        const row = node.querySelector(':scope > .kn-line > .kn-row');
+        if (!node.querySelector(':scope > .kn-article')) {
+          let html;
+          try { html = await getArticle(it.url, slug); }
+          catch (e) { location.href = it.url; return; }       // sorun olursa normal link gibi git
+          if (window.sitePanel.selected !== 'kn-' + slug) return; // bu arada başka bir şey açıldı
+          closeArticles();
+          node.querySelector(':scope > .kn-line').insertAdjacentHTML('afterend', html);
+        }
+        row.setAttribute('aria-expanded', 'true');
+        document.title = it.title.replace(/&amp;/g, '&') + ' · Uğur Altınışık';
+        if (addToHistory) push(it.url);
+        row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      let fromHistory = false;
+      document.addEventListener('panel:open', (e) => {
+        const it = e.detail.item;
+        if (it && it.kn) reveal(it.kn, !fromHistory);
+      });
+      document.addEventListener('panel:close', (e) => {
+        const it = e.detail.item;
+        if (!it || !it.kn) return;
+        closeArticles();
+        document.title = listTitle;
+        if (!fromHistory) push(listUrl);
+      });
+
+      // tarayıcının geri / ileri tuşları
+      addEventListener('popstate', () => {
+        const path = clean(location.href);
+        const id = Object.keys(items()).find((k) => items()[k].kn && clean(items()[k].url) === path);
+        fromHistory = true;
+        try {
+          if (id) window.sitePanel.open(id);
+          else if (window.sitePanel.selected && items()[window.sitePanel.selected]?.kn) window.sitePanel.close();
+        } finally { fromHistory = false; }
+      });
+
+      // fare üzerine gelince metni önceden indir
+      box.addEventListener('pointerover', (e) => {
+        const row = e.target.closest('.kn-row');
+        if (!row) return;
+        const it = items()[row.dataset.open];
+        if (it) getArticle(it.url, it.kn).catch(() => {});
+      });
+    }
+  }
+</script>

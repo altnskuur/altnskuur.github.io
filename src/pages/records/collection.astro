@@ -1,0 +1,11 @@
+---
+// altnskuur.com/records/collection  →  fotoğraflar, videolar, notlar (Notion Collection DB → collection/)
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import Collection from '../../components/Collection.astro';
+---
+<Base active="records" title="collection · Uğur Altınışık" description="bits of my life: photos, videos and short notes.">
+  <h1 class="handle">bits of my life</h1>
+  <Tabs page="records" current="collection" />
+  <Collection />
+</Base>
