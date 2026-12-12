@@ -1,0 +1,35 @@
+---
+// altnskuur.com/til/<slug>  →  notun bulunduğu liste, bu not açık halde.
+// Bu dosya bir şablon: Astro bunu til/ klasöründeki HER not için bir kere çalıştırıp
+// ayrı bir HTML sayfası üretir (C++ template'in her tip için kod üretmesi gibi).
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import TilList from '../../components/TilList.astro';
+import { render } from 'astro:content';
+import { getTils, isTechnical, isPersonal, prettyDateTime, STL_TIL, RECORDS_TIL, type Til } from '../../lib/til';
+
+export async function getStaticPaths() {
+  const tils = await getTils();
+  return tils.map((t) => ({ params: { slug: t.id }, props: { til: t, all: tils } }));
+}
+
+const { til, all } = Astro.props as { til: Til; all: Til[] };
+const { Content } = await render(til);
+const technical = isTechnical(til);
+const list = technical ? STL_TIL : RECORDS_TIL;
+const items = all.filter(technical ? isTechnical : isPersonal);
+const plain = (til.body ?? '').replace(/^#.*$/gm, '').replace(/[*_`>\[\]()!|-]/g, '').replace(/\s+/g, ' ').trim();
+const description = plain.slice(0, 150) + (plain.length > 150 ? '…' : '');
+---
+<Base active={technical ? 'stl' : 'records'} title={`${til.title} · Uğur Altınışık`} description={description}>
+  {technical
+    ? <><h1 class="handle">standard technical library</h1><Tabs page="stl" current="til" /></>
+    : <><h1 class="handle">bits of my life</h1><Tabs page="records" current="til" /></>}
+
+  <TilList items={items} listUrl={list.url} listTitle={list.title} openId={til.id}>
+    <div class="til-text md-body">
+      {til.data.edited && <p class="til-edited">last edited {prettyDateTime(til.data.edited)}</p>}
+      <Content />
+    </div>
+  </TilList>
+</Base>

@@ -1,0 +1,59 @@
+---
+// Bütün sayfaların ortak iskeleti: <head>, sol menü, footer.
+// Embedded karşılığı: her task'ın kullandığı ortak HAL katmanı.
+import '../../public/style.css';   // eski sitenin stil dosyası: tek kaynak, kopya yok
+import '../styles/astro.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  active: string;
+  title?: string;
+  description?: string;
+}
+const {
+  active,
+  title = 'Uğur Altınışık',
+  description = 'Uğur Altınışık — software engineer in Ankara. Projects, notes, videos and travel.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/profile.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Uğur Altınışık" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- her sayfanın kendi önizlemesi: paylaşınca bu başlık ve açıklama görünür -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- kayıtlı temayı sayfa çizilmeden önce uygula (yanıp sönme olmasın) -->
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app app--two">
+      <Nav active={active} />
+      <main class="main">
+        <slot />
+        <Footer />
+      </main>
+    </div>
+  </body>
+</html>

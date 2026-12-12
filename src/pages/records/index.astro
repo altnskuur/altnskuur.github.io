@@ -1,0 +1,13 @@
+---
+// altnskuur.com/records  →  kişisel notlar (eski sitede de varsayılan sekme "today i learned")
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import TilList from '../../components/TilList.astro';
+import { getTils, isPersonal, RECORDS_TIL } from '../../lib/til';
+const items = (await getTils()).filter(isPersonal);
+---
+<Base active="records" title={RECORDS_TIL.title}>
+  <h1 class="handle">bits of my life</h1>
+  <Tabs page="records" current="til" />
+  <TilList items={items} listUrl={RECORDS_TIL.url} listTitle={RECORDS_TIL.title} />
+</Base>

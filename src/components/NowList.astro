@@ -1,0 +1,34 @@
+---
+// "what i'm doing" listesi. Kelimeler src/data/site.json'da.
+// Sayfa düz HTML olarak geliyor (ilk kelimeler görünür); script sadece kelimeleri döndürüyor.
+import site from '../data/site.json';
+const rows = site.now as [string, string[]][];
+---
+<dl class="kv">
+  {rows.map(([label, words]) => (
+    <>
+      <dt>{label}</dt>
+      <dd><span class="rotator plain" data-words={JSON.stringify(words)}>{words[0]}</span></dd>
+    </>
+  ))}
+</dl>
+
+<script is:inline>
+  {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.rotator').forEach((el) => {
+        const words = JSON.parse(el.dataset.words);
+        if (words.length < 2) return;
+        let i = 0;
+        setInterval(() => {
+          el.classList.add('out');
+          setTimeout(() => {
+            i = (i + 1) % words.length;
+            el.textContent = words[i];
+            el.classList.remove('out');
+          }, 250);
+        }, 2000);
+      });
+    }
+  }
+</script>
