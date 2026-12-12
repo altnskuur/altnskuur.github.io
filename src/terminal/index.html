@@ -126,8 +126,9 @@
             // folders you can cd into, and the files inside them (cat <file>)
             const FS = {
                 'hello-world': {
-                    'brief.md': "# brief\n\n## who am i\ni was born in 2000, so you decide how old i am. 26? 27? i don't know either. i was born in konya and i'm from tire/izmir, but i've lived in ankara since 2002. what a cultural chaos. i love cooking and eating, and i'm sure i'll open a restaurant someday. i'm a 1-star cmas diver. i even bought a camera for it, and now i have to enjoy recording my life with it.\n\n## what i did\ni enrolled at tobb etü in 2018 with a full scholarship. back then, i felt like i was achieving a lot, but i learned it was nothing. i graduated with a 2.84/4.00 gpa (i know it's not great, but i'm trying to make up for it). i've worked at 3 companies as an embedded software engineer (2 of them during my student years), on defence industry projects. i really want to share them here, but you know, confidentiality issues.\n\n## what i'm doing\n- studying: toefl ibt, c++\n- building: altnskuur.github.io, cpp-hashlib\n- listening: 2026 (my spotify playlist)\n- watching: supernatural, true detective\n- reading: Bozkurt Mustafa Kemal, Zamanın Kısa Tarihi\n\n## what's next\ni miss academia so much. my next goal is a master's degree. i want to dive more, record my life more, cook more tasty food and deep dive into c++. who knows, maybe someday i'll dive at most of the popular dive spots, serve top-quality plates to my friends, attend cppcon, and bring my hands-on industry work and my academic work together.",
-                    'autobiography.md': "# autobiography\n\ncoming soon."
+                    // filled at build time from src/data (src/lib/terminal.ts): one text, shared with the ui
+                    'brief.md': /*@brief.md@*/"",
+                    'autobiography.md': /*@autobiography.md@*/""
                 }
             };
             // every page of the ui is a folder too. a file = text, or a function that fetches text.
@@ -608,7 +609,7 @@
             });
 
             // ---------- 404 ----------
-            // dist/404.html is this same page with data-page="404" (built by src/pages/404.html.ts).
+            // dist/404.html is this same page with data-page="404" (src/lib/terminal.ts builds both).
             // github pages shows it for every unknown address, so location.pathname is what the visitor asked for.
             const OLD_PAGES = { '/cv.html': '/cv' };   // old links that still have a home
             function notFound() {
