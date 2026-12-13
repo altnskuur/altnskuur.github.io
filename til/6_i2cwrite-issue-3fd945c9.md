@@ -4,6 +4,7 @@ personal: false
 date: 2026-10-18
 edited: 2026-10-18T15:53:00.000Z
 notion: 3fd945c9dc438094883be3f14a5889c4
+source: "Bug"
 ---
 # I2CWrite Issue
 

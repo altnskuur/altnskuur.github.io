@@ -4,6 +4,7 @@ personal: false
 date: 2026-07-20
 edited: 2026-10-18T12:07:00.000Z
 notion: 3a3945c9dc438001a49fcd66938b025b
+source: "Wiki"
 ---
 # CPU Burn Operation
 

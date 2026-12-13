@@ -4,6 +4,7 @@ personal: false
 date: 2026-10-18
 edited: 2026-10-18T15:45:00.000Z
 notion: 3fd945c9dc4380e4ab5cd3271ca97b14
+source: "Wiki"
 ---
 # Intel Processors Naming General Info
 

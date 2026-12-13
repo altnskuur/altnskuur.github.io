@@ -4,6 +4,7 @@ personal: false
 date: 2026-12-12
 edited: 2026-12-12T17:51:00.000Z
 notion: 434945c9dc438170877deea83db8bf7d
+source: "Wiki"
 ---
 # How to Get a Domain and Connect It to Your Website
 

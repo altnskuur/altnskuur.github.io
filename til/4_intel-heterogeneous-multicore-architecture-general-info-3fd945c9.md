@@ -4,6 +4,7 @@ personal: false
 date: 2026-10-18
 edited: 2026-10-18T15:41:00.000Z
 notion: 3fd945c9dc4380cb861ce5bb115b0802
+source: "Summary"
 ---
 # Intel Heterogeneous Multicore Architecture General Info
 

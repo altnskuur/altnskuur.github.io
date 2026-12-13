@@ -4,6 +4,7 @@ personal: false
 date: 2026-10-18
 edited: 2026-10-18T15:54:00.000Z
 notion: 3fd945c9dc4380929e61f32c8e0a336f
+source: "Wiki"
 ---
 # Creating a Script
 

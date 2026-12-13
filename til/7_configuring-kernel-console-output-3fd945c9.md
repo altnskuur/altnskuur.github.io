@@ -4,6 +4,7 @@ personal: false
 date: 2026-10-18
 edited: 2026-10-18T15:54:00.000Z
 notion: 3fd945c9dc4380e8aef9c84098f856f8
+source: "Bug"
 ---
 # Configuring Kernel Console Output
 

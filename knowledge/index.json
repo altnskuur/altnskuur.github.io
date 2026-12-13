@@ -8,6 +8,7 @@
       "path": [],
       "domain": "Software",
       "summary": null,
+      "confidence": null,
       "updated": "2026-10-17",
       "edited": "2026-10-17T18:59:00.000Z",
       "file": "knowledge/c-flash-cards-3d5945c9.md"
@@ -20,6 +21,7 @@
       "path": [],
       "domain": "Software",
       "summary": null,
+      "confidence": "Intermediate",
       "updated": "2026-10-18",
       "edited": "2026-10-18T15:49:00.000Z",
       "file": "knowledge/message-digest-algorithm-md5-3dd945c9.md"
@@ -32,6 +34,7 @@
       "path": [],
       "domain": "Software",
       "summary": null,
+      "confidence": "Intermediate",
       "updated": "2026-10-18",
       "edited": "2026-10-18T15:49:00.000Z",
       "file": "knowledge/uart-usart-3e4945c9.md"
@@ -46,6 +49,7 @@
       ],
       "domain": "Software",
       "summary": null,
+      "confidence": "Novice",
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/standard-template-library-3f1945c9.md"
@@ -60,6 +64,7 @@
       ],
       "domain": "Software",
       "summary": null,
+      "confidence": "Novice",
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/static-class-members-and-functions-3d5945c9.md"
@@ -74,6 +79,7 @@
       ],
       "domain": "Software",
       "summary": null,
+      "confidence": "Intermediate",
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/why-must-a-copy-constructor-take-a-reference-3d7945c9.md"
@@ -88,6 +94,7 @@
       ],
       "domain": "Software",
       "summary": null,
+      "confidence": "Novice",
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/explicit-and-mutable-3d8945c9.md"
@@ -103,6 +110,7 @@
       ],
       "domain": "Software",
       "summary": null,
+      "confidence": "Novice",
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/std-span-3f1945c9.md"
@@ -118,6 +126,7 @@
       ],
       "domain": "Software",
       "summary": null,
+      "confidence": "Novice",
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/std-vector-3f3945c9.md"

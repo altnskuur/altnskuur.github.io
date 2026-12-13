@@ -4,6 +4,8 @@ personal: true
 date: 2026-12-13
 edited: 2026-12-13T20:20:00.000Z
 notion: 435945c9dc4381ceae08fba2a125f64e
+source: "Summary"
+people: ["Uğur Altınışık", "Claude"]
 ---
 # Core OS: How I Built My Personal Operating System
 
