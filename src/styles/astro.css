@@ -33,3 +33,9 @@
 
 /* knowledge: satırlar artık link (eski sayfada buton) */
 a.kn-row { text-decoration: none; color: inherit; }
+
+/* sağ panel: özellik satırları (Notion'daki gibi etiket · değer), issue #37 */
+.props { margin: .25rem 0 1rem; font-size: .85rem; }
+.props > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .2rem 0; }
+.props dt { color: var(--muted); }
+.props dd { margin: 0; color: var(--text); }

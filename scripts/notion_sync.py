@@ -376,6 +376,7 @@ def sync_knowledge(n):
             "path": [t for a, t, _ in reversed(chain) if a in published],
             "domain": domain,
             "summary": prop(page, "Summary"),
+            "confidence": prop(page, "Confidence Level"),   # Advanced / Intermediate / Novice (right panel)
             "updated": (page.get("last_edited_time") or "")[:10],
             "edited": page.get("last_edited_time"),     # full timestamp, the site sorts by it
             "file": f"knowledge/{slug}.md",
@@ -428,6 +429,9 @@ def sync_til(n):
                 f"date: {(page.get('created_time') or '')[:10]}",
                 f"edited: {page.get('last_edited_time') or ''}",
                 f"notion: {pid}",
+                # right panel (issue #37). json.dumps gives a quoted string / list, which is valid YAML
+                *([f"source: {json.dumps(src, ensure_ascii=False)}"] if (src := prop(page, "Source Type")) else []),
+                *([f"people: {json.dumps(ppl, ensure_ascii=False)}"] if (ppl := prop(page, "People")) else []),
                 "---",
                 f"# {title}", "", ""]
         (TIL_OUT / name).write_text("\n".join(head) + body, encoding="utf-8")
