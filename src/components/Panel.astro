@@ -8,6 +8,7 @@
 // "kn" alanı olan bir kayıt knowledge sayfasıdır: dar ekranda çekmece açılmaz (özet ve alt
 // sayfalar metnin altında görünür) ve açılıp kapanınca "panel:open" / "panel:close" olayı
 // gönderilir; knowledge listesi bunu dinleyip metni başlığın altında açar/kapatır.
+// "til" alanı olan kayıt bir nottur (issue #37): aynı davranış, olayları TilList dinler.
 import base from '../data/panel.json';
 interface Props { extra?: Record<string, unknown>; initial?: string }
 const { extra = {}, initial } = Astro.props;
@@ -52,7 +53,7 @@ const items = { ...base, ...extra };
       const it = ITEMS[id];
       if (!it) return;
       selected = id;
-      if (it.kn && isNarrow()) {                  // knowledge on narrow screens: no drawer
+      if ((it.kn || it.til) && isNarrow()) {      // knowledge / til on narrow screens: no drawer
         $panel.classList.remove('open');
         $backdrop.classList.remove('show');
       } else {

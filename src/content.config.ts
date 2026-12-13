@@ -21,6 +21,9 @@ const til = defineCollection({
     date: z.coerce.date().optional(),
     edited: z.coerce.date().optional(),
     notion: z.string().optional(),
+    // sağ panel için (issue #37). Henüz senkron yazmıyor; gelince kendiliğinden görünür.
+    summary: z.string().optional(),
+    tags: z.array(z.string()).optional(),
   }),
 });
 

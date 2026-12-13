@@ -1,7 +1,9 @@
 ---
 // Notların listesi.
 // Her satır gerçek bir link (/til/<slug>). O adres, bu listenin o not açık halidir.
-// Script varsa: tıklayınca sayfa yenilenmeden not satırın altında açılır, adres çubuğu güncellenir.
+// Script varsa: tıklayınca sayfa yenilenmeden not satırın altında açılır, adres çubuğu güncellenir,
+// notun özellikleri sağ panelde görünür (knowledge'daki gibi, issue #37). Tıklamayı Panel yakalar
+// (data-open), bu liste "panel:open" / "panel:close" olaylarını dinleyip metni açar/kapatır.
 // Script yoksa: link normal çalışır, sonuç yine "liste + açık not".
 import type { Til } from '../lib/til';
 import { prettyDate } from '../lib/til';
@@ -25,6 +27,7 @@ const { items, listUrl, listTitle, openId } = Astro.props;
               class:list={['til-link', { open }]}
               href={open ? listUrl : `/til/${t.id}`}
               data-href={`/til/${t.id}`}
+              data-open={`til-${t.id}`}
               aria-expanded={open ? 'true' : 'false'}
             >
               <span class="til-n">#{t.n}</span>
@@ -83,13 +86,19 @@ const { items, listUrl, listTitle, openId } = Astro.props;
         });
       }
 
+      const rowOf = (id) => list.querySelector(`a.til-link[data-open="til-${CSS.escape(id)}"]`);
+      const selected = () => (window.sitePanel ? window.sitePanel.selected : null);
+
       async function open(a, addToHistory) {
         const note = await getNote(a.dataset.href);
-        closeAll();
-        a.insertAdjacentHTML('afterend', note.html);
-        a.classList.add('open');
-        a.setAttribute('aria-expanded', 'true');
-        a.setAttribute('href', listUrl);
+        if (selected() !== a.dataset.open) return;      // bu arada başka bir şey açıldı / kapandı
+        if (!a.classList.contains('open')) {
+          closeAll();
+          a.insertAdjacentHTML('afterend', note.html);
+          a.classList.add('open');
+          a.setAttribute('aria-expanded', 'true');
+          a.setAttribute('href', listUrl);
+        }
         document.title = note.title;
         if (addToHistory) push(a.dataset.href);
       }
@@ -100,12 +109,18 @@ const { items, listUrl, listTitle, openId } = Astro.props;
         if (addToHistory) push(listUrl);
       }
 
-      list.addEventListener('click', (e) => {
-        const a = e.target.closest('a.til-link');
-        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // yeni sekmede açmak serbest
-        e.preventDefault();
-        if (a.classList.contains('open')) close(true);
-        else open(a, true).catch(() => { location.href = a.dataset.href; }); // bir sorun olursa normal link gibi git
+      // tıklamayı Panel yakalar (data-open); biz panelin olaylarını dinleriz
+      let fromHistory = false;
+      document.addEventListener('panel:open', (e) => {
+        const it = e.detail.item;
+        const a = it && it.til ? rowOf(it.til) : null;
+        if (!a) return;
+        const addToHistory = !fromHistory;
+        open(a, addToHistory).catch(() => { location.href = a.dataset.href; }); // sorun olursa normal link gibi git
+      });
+      document.addEventListener('panel:close', (e) => {
+        const it = e.detail.item;
+        if (it && it.til) close(!fromHistory);
       });
 
       // fare üzerine gelince notu önceden indir: tıklayınca anında açılsın
@@ -114,12 +129,16 @@ const { items, listUrl, listTitle, openId } = Astro.props;
         if (a && !a.classList.contains('open')) getNote(a.dataset.href).catch(() => {});
       });
 
-      // tarayıcının geri / ileri tuşları
+      // tarayıcının geri / ileri tuşları: paneli adrese göre aç / kapat
       addEventListener('popstate', () => {
+        if (!window.sitePanel) return location.reload();
         const path = clean(location.href);
         const a = [...list.querySelectorAll('a.til-link')].find((x) => clean(x.dataset.href) === path);
-        if (a) open(a, false).catch(() => location.reload());
-        else close(false);
+        fromHistory = true;
+        try {
+          if (a) { if (selected() !== a.dataset.open) window.sitePanel.open(a.dataset.open); }
+          else if (selected() && window.sitePanel.items[selected()]?.til) window.sitePanel.close();
+        } finally { fromHistory = false; }
       });
     }
   }

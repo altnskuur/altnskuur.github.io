@@ -33,5 +33,24 @@ export function prettyDateTime(d?: Date) {
 }
 
 // iki liste: adresleri ve sayfa başlıkları
-export const STL_TIL = { url: '/stl/til', title: 'today i learned · Uğur Altınışık' };
-export const RECORDS_TIL = { url: '/records/til', title: 'bits of my life · Uğur Altınışık' };
+export const STL_TIL = { url: '/stl/til', title: 'today i learned · Uğur Altınışık', name: 'today i learned' };
+export const RECORDS_TIL = { url: '/records/til', title: 'bits of my life · Uğur Altınışık', name: 'bits of my life · today i learned' };
+
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+// sağ panel kartları (knowledge'daki knowledgePanelItems'ın karşılığı, issue #37).
+// "til" alanı olan kayıt bir nottur: TilList bunu görünce metni satırın altında açar.
+// Hangi özelliklerin görüneceği daha konuşulacak; şimdilik: liste · #n, başlık, etiketler,
+// özet, yayın ve düzenleme tarihi.
+export function tilPanelItems(items: Til[], listName: string) {
+  return Object.fromEntries(items.map((t) => [`til-${t.id}`, {
+    til: t.id,
+    url: `/til/${t.id}`,
+    kicker: `${esc(listName)} · #${t.n}`,
+    title: esc(t.title),
+    ...(t.data.tags?.length ? { tags: t.data.tags.map((x) => esc(x.toLowerCase())) } : {}),
+    body: (t.data.summary ? `<p>${esc(t.data.summary)}</p>` : '<p class="note">no summary yet.</p>') +
+      (t.data.date ? `<p class="kn-edited">published ${esc(prettyDate(t.data.date))}</p>` : '') +
+      (t.data.edited ? `<p class="kn-edited">last edited ${esc(prettyDateTime(t.data.edited))}</p>` : ''),
+  }]));
+}
