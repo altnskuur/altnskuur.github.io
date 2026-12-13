@@ -10,15 +10,14 @@ import { prettyDate } from '../lib/til';
 interface Props {
   items: Til[];
   listUrl: string;    // listenin kendi adresi (/stl/til veya /records)
-  listTitle: string;  // listenin sayfa başlığı (not kapanınca geri dönülür)
   openId?: string;    // açık gelecek not (sadece /til/<slug> sayfalarında)
 }
-const { items, listUrl, listTitle, openId } = Astro.props;
+const { items, listUrl, openId } = Astro.props;
 ---
 {items.length === 0
   ? <p class="note">coming soon.</p>
   : (
-    <ul class="til-links" data-list={listUrl} data-title={listTitle}>
+    <ul class="til-links" data-list={listUrl}>
       {items.map((t) => {
         const open = t.id === openId;
         return (
@@ -50,7 +49,6 @@ const { items, listUrl, listTitle, openId } = Astro.props;
       const clean = (u) => new URL(u, location.href).pathname.replace(/\/(index\.html)?$/, '');
       const listUrl = abs(list.dataset.list);
       list.querySelectorAll('a.til-link').forEach((a) => { a.dataset.href = abs(a.dataset.href); });
-      const listTitle = list.dataset.title;
       const cache = new Map();
       const push = (url) => { try { history.pushState({}, '', url); } catch (e) {} };
 
@@ -70,7 +68,7 @@ const { items, listUrl, listTitle, openId } = Astro.props;
                   const [u, w] = part.trim().split(/\s+/);
                   return new URL(u, r.url).href + (w ? ' ' + w : '');
                 }).join(', ')));
-              return { html: body.outerHTML, title: doc.title };
+              return { html: body.outerHTML };
             });
           }));
         }
@@ -99,13 +97,11 @@ const { items, listUrl, listTitle, openId } = Astro.props;
           a.setAttribute('aria-expanded', 'true');
           a.setAttribute('href', listUrl);
         }
-        document.title = note.title;
         if (addToHistory) push(a.dataset.href);
       }
 
       function close(addToHistory) {
         closeAll();
-        document.title = listTitle;
         if (addToHistory) push(listUrl);
       }
 

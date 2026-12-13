@@ -43,14 +43,13 @@ const html = kn.groups.length
       </section>`).join('')
   : '<p class="note">coming soon.</p>';
 ---
-<div id="kn-list" data-list="/stl/knowledge" data-title="knowledge · Uğur Altınışık" set:html={html}></div>
+<div id="kn-list" data-list="/stl/knowledge" set:html={html}></div>
 
 <script is:inline>
   {
     const box = document.getElementById('kn-list');
     if (box) {
       const listUrl = box.dataset.list;
-      const listTitle = box.dataset.title;
       const items = () => (window.sitePanel ? window.sitePanel.items : {});
       const cache = new Map();
       const clean = (u) => new URL(u, location.href).pathname.replace(/\/(index\.html)?$/, '');
@@ -111,7 +110,6 @@ const html = kn.groups.length
           node.querySelector(':scope > .kn-line').insertAdjacentHTML('afterend', html);
         }
         row.setAttribute('aria-expanded', 'true');
-        document.title = it.title.replace(/&amp;/g, '&') + ' · Uğur Altınışık';
         if (addToHistory) push(it.url);
         row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
@@ -125,7 +123,6 @@ const html = kn.groups.length
         const it = e.detail.item;
         if (!it || !it.kn) return;
         closeArticles();
-        document.title = listTitle;
         if (!fromHistory) push(listUrl);
       });
 

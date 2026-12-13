@@ -6,6 +6,7 @@ import '../styles/astro.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Panel from '../components/Panel.astro';
+import site from '../data/site.json';
 
 interface Props {
   active: string;
@@ -23,6 +24,10 @@ const {
   title = 'Uğur Altınışık',
   description = 'Uğur Altınışık — software engineer in Ankara. Projects, notes, videos and travel.',
 } = Astro.props;
+// sekme adı: sadece bölüm (sol menüdeki ad) + isim, sekmeye ya da açık nota göre değişmez (issue #39).
+// Sayfanın kendi "title"ı paylaşım önizlemesinde (og:title) kalır.
+const section = site.nav.find((n) => n.id === active)?.label;
+const tabTitle = section ? `${section} · Uğur Altınışık` : 'Uğur Altınışık';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/profile.jpg', Astro.site);
 ---
@@ -31,7 +36,7 @@ const ogImage = new URL('/profile.jpg', Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+    <title>{tabTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Uğur Altınışık" />
     <link rel="canonical" href={canonical} />

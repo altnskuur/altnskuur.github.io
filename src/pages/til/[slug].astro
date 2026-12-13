@@ -27,7 +27,7 @@ const description = plain.slice(0, 150) + (plain.length > 150 ? '…' : '');
     ? <><h1 class="handle">standard technical library</h1><Tabs page="stl" current="til" /></>
     : <><h1 class="handle">bits of my life</h1><Tabs page="records" current="til" /></>}
 
-  <TilList items={items} listUrl={list.url} listTitle={list.title} openId={til.id}>
+  <TilList items={items} listUrl={list.url} openId={til.id}>
     <div class="til-text md-body">
       {til.data.edited && <p class="til-edited">last edited {prettyDateTime(til.data.edited)}</p>}
       <Content />

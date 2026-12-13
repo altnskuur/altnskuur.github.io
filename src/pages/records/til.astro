@@ -9,5 +9,5 @@ const items = (await getTils()).filter(isPersonal);
 <Base active="records" title={RECORDS_TIL.title} panelItems={tilPanelItems(items, RECORDS_TIL.name)}>
   <h1 class="handle">bits of my life</h1>
   <Tabs page="records" current="til" />
-  <TilList items={items} listUrl={RECORDS_TIL.url} listTitle={RECORDS_TIL.title} />
+  <TilList items={items} listUrl={RECORDS_TIL.url} />
 </Base>
