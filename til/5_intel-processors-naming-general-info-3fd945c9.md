@@ -33,7 +33,8 @@ Bu katman, işlemcinin mimari olarak **nasıl bir mantıkla çalışacağını**
 
 İşlemci çekirdeklerinin birbirleriyle olan ilişkisinin ve tasarım metodolojisinin adıdır. "Bu işlemci tek tip çekirdekten mi oluşuyor, yoksa farklı tip çekirdeklerin karışımı mı?" sorusunun cevabıdır.
 
-**Intel bugün pazarda Modern/Gelenksel Simetrik ve Heterojen Çoklu Çekirdek/Hibrit felsefelerini kullanmaktadır. Bu iki yaklaşım tamamiyle ihtiyaç ve kullanım amacına göre farklı alanlarda kullanılmaktadır.**
+<details>
+<summary>Intel bugün pazarda Modern/Gelenksel Simetrik ve Heterojen Çoklu Çekirdek/Hibrit felsefelerini kullanmaktadır. Bu iki yaklaşım tamamiyle ihtiyaç ve kullanım amacına göre farklı alanlarda kullanılmaktadır.</summary>
 
 Hibrit Mimari (Client / Son Kullanıcı Grubu)
 
@@ -46,6 +47,8 @@ Geleneksel Simetrik Mimari (Veri Merkezi ve Edge Grubu)
 - Bu tarafta simetri hala kral. Görevlerin ne kadar sürede biteceğinin kesin olarak tahmin edilebilmesi (deterministic latency) ve tüm çekirdeklerin AVX-512, AMX (Matrix Extensions) gibi ağır yapay zeka/veri işleme komut setlerini eksiksiz koşturabilmesi için **Full P-Core** yapısı korunuyor.
 
 **Not:** Intel son dönemde saf verimlilik odaklı sunucular için "Full E-Core" içeren Xeon modelleri (Sierra Forest gibi) de çıkardı; fakat orada da tüm çekirdekler yine kendi içinde **simetrik ve eşittir**, yani karma bir hibritlik sunucu tarafında iş yükü yönetimini zorlaştırdığı için tercih edilmiyor. 
+
+</details>
 
 # 2. Katman: Geliştirme Projeleri
 

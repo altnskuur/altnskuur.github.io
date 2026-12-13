@@ -227,8 +227,9 @@ Each of the 64 steps is reversible: if you know the message block and the state 
 
 ## **What is the MD5 Algorithm**
 
-***“Note that hashing is not compression: a hash cannot be reversed to recover the original data.”*
-Why MD5 algorithm cannot reversable? **
+<details>
+<summary>“Note that hashing is not compression: a hash cannot be reversed to recover the original data.”
+Why MD5 algorithm cannot reversable? </summary>
 
 **Reorganized Claude Answer:**
 
@@ -246,13 +247,19 @@ Non-linear does not mean irreversible: MD5's individual steps are non-linear, ye
 
 Also, "hashing is not compression" can confuse readers, because MD5's internal block function is officially called a **compression function**. Here is a more precise version you can paste instead:
 
-**What is the Wang et al.?**
+</details>
+
+<details>
+<summary>What is the Wang et al.?</summary>
 
 **Reorganized Claude Answer:**
 
 "et al." is Latin for "and others." It refers to the Chinese cryptographer **Xiaoyun Wang** and her co-authors Dengguo Feng, Xuejia Lai, and Hongbo Yu. In 2004 they announced the first real MD5 collisions: two different messages with the same hash. More importantly, they published a **method** to generate such collisions on demand, not just one lucky example. The full technique appeared in 2005 in the paper "How to Break MD5 and Other Hash Functions" (Wang & Yu, EUROCRYPT 2005).
 
-**Where can we use this MD5 algorithm? Can we use like CRC? I saw MD5 file in an Ubuntu ISO output. Why MD5 is in Ubuntu ISO output? **
+</details>
+
+<details>
+<summary>Where can we use this MD5 algorithm? Can we use like CRC? I saw MD5 file in an Ubuntu ISO output. Why MD5 is in Ubuntu ISO output? </summary>
 
 **Reorganized Claude Answer:**
 
@@ -278,11 +285,14 @@ You can do the same yourself:
 - Digital signatures and certificates
 - Proving a file wasn't tampered with by an attacker
 
+</details>
+
 ## Working of the MD5 Algorithm
 
 ### 512-Bits Padding
 
-**Why do we add 1 end of the message and fill with 0? Why do not we choose any other spesific combination for this process? For example add four 0, two 1 at the end of the message, and fill other places with 1’s.**
+<details>
+<summary>Why do we add 1 end of the message and fill with 0? Why do not we choose any other spesific combination for this process? For example add four 0, two 1 at the end of the message, and fill other places with 1’s.</summary>
 
 **Reorganized Gemini Answer:**
 
@@ -317,7 +327,10 @@ By appending a `1`, we clearly mark the boundary where the message ends. By fill
 
 The "entropy" argument doesn't hold. Padding is public and deterministic, so it adds no entropy either way. The real answer is that the padding needs to be *unambiguous and injective*, and `1` + `0*` + length is the simplest pattern that achieves that. Many other fixed patterns would also work; this one is just the cheapest and conventional.
 
-**What if I send a message whose length is 448-bits? (Length must be 64-bits. What if the message takes up all of the remaining padded bits? What if the message leaves no room for padding?)**
+</details>
+
+<details>
+<summary>What if I send a message whose length is 448-bits? (Length must be 64-bits. What if the message takes up all of the remaining padded bits? What if the message leaves no room for padding?)</summary>
 
 **Reorganized Gemini Answer:**
 
@@ -345,7 +358,10 @@ In short, even if your message fills the data portion of a single block perfectl
 
 The conclusion is correct, but point 1 ("You cannot append the '1' bit immediately") contradicts point 3, which correctly says the `1`  *is* appended immediately. Generalize the rule: any message with length mod 512 ≥ 448 needs an extra block. 
 
-**Why Ronald choose the exact that equation of these rounds? Why he do not determine any of the equations as $Index=(5×i+12)(mod16)$?**
+</details>
+
+<details>
+<summary>Why Ronald choose the exact that equation of these rounds? Why he do not determine any of the equations as Index=(5×i+12)(mod16)?</summary>
 
 **Reorganized Gemini Answer:**
 
@@ -385,7 +401,10 @@ The additive constants ($+1$, $+5$, etc.) determine the starting offset. While t
 
 The coprime explanation is excellent, the best part of the page. But "Rivest chose the offsets through empirical testing" is speculation, because RFC 1321 gives no rationale. Mark it as speculation.
 
-**Why we will add a step like F function? Because of linearity?**
+</details>
+
+<details>
+<summary>Why we will add a step like F function? Because of linearity?</summary>
 
 **Reorganized Gemini Answer:**
 
@@ -399,7 +418,10 @@ The combination of logical operators—AND, OR, NOT, and XOR—within the auxili
 
 Modular addition is actually *non-linear* over GF(2) because of carries, so calling it "linear" is imprecise. More importantly, saying these structures "guarantee security" contradicts history: MD5 was broken by differential cryptanalysis. Soften the claim.
 
-**How can we take a linearity decisions in GF(2)? **
+</details>
+
+<details>
+<summary>How can we take a linearity decisions in GF(2)? </summary>
 
 **Reorganized Claude Answer:**
 
@@ -473,6 +495,8 @@ Two related facts:
 - **Bit rotation is linear**, because it only moves bits to new positions without combining them.
 
 So in MD5, non-linearity comes from F, G, I, and the modular additions. H is linear, but round 3 still gets its non-linearity from the additions.
+
+</details>
 
 # Links
 
