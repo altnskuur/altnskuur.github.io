@@ -21,6 +21,9 @@ const til = defineCollection({
     date: z.coerce.date().optional(),
     edited: z.coerce.date().optional(),
     notion: z.string().optional(),
+    // sağ panel için (issue #37): Notion Feed DB → Source Type, People
+    source: z.string().optional(),
+    people: z.array(z.string()).optional(),
   }),
 });
 

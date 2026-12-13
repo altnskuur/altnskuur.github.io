@@ -7,7 +7,7 @@ import katex from 'katex';
 
 export type KnItem = {
   id: string; slug: string; title: string; parent: string | null; path: string[];
-  domain: string | null; summary: string | null; updated: string; edited: string; file: string;
+  domain: string | null; summary: string | null; confidence?: string | null; updated: string; edited: string; file: string;
   url: string;          // /knowledge/<adres>
   _latest: string;      // altındakilerden en yeni düzenleme (sıralama için)
 };
@@ -105,9 +105,24 @@ export function subPagesHtml(kn: Kn, it: KnItem) {
     '</ul></div>';
 }
 
-// dar ekranda yan panel yok: özet ve alt sayfalar metnin altında
+// sağ paneldeki özellik satırları (Notion Knowledge DB): domain, confidence level
+export function knowledgeProps(it: KnItem): [string, string][] {
+  return ([
+    ['domain', esc((it.domain || 'other').toLowerCase())],
+    ['confidence', esc(it.confidence?.toLowerCase())],
+  ] as [string, string][]).filter(([, v]) => v);
+}
+
+// aynı satırların HTML'i (dar ekranda metnin altında; geniş ekranda Panel çizer)
+export function propsHtml(props: [string, string][]) {
+  return props.length
+    ? '<dl class="props">' + props.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + '</dl>'
+    : '';
+}
+
+// dar ekranda yan panel yok: özellikler, özet ve alt sayfalar metnin altında
 export function narrowMeta(kn: Kn, it: KnItem) {
-  return `<div class="kn-meta-inline">${it.summary ? `<p>${esc(it.summary)}</p>` : ''}${subPagesHtml(kn, it)}</div>`;
+  return `<div class="kn-meta-inline">${propsHtml(knowledgeProps(it))}${it.summary ? `<p>${esc(it.summary)}</p>` : ''}${subPagesHtml(kn, it)}</div>`;
 }
 
 // her knowledge sayfası için sağ panel kartı (eski sayfadaki ITEMS['kn-…'] ile aynı)
@@ -117,7 +132,7 @@ export function knowledgePanelItems(kn: Kn) {
     url: it.url,
     kicker: ['knowledge', ...(it.path || [])].map(esc).join(' › '),
     title: esc(it.title),
-    tags: [esc((it.domain || 'other').toLowerCase())],
+    props: knowledgeProps(it),
     body: (it.summary ? `<p>${esc(it.summary)}</p>` : '<p class="note">no summary yet.</p>') +
       `<p class="kn-edited">last edited ${esc(prettyDate(kn.editedOf(it)))}</p>` + subPagesHtml(kn, it),
   }]));

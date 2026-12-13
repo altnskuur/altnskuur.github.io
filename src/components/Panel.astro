@@ -5,9 +5,11 @@
 // ≤1180px: panel sağdan kayan çekmece olur, arka plana tıklayınca kapanır (style.css).
 //
 // Kayıtlar: src/data/panel.json + sayfanın verdiği ek kayıtlar (ör. knowledge sayfaları).
+// "props": [[etiket, değer], …] → başlığın altında Notion'daki gibi özellik satırları (issue #37).
 // "kn" alanı olan bir kayıt knowledge sayfasıdır: dar ekranda çekmece açılmaz (özet ve alt
 // sayfalar metnin altında görünür) ve açılıp kapanınca "panel:open" / "panel:close" olayı
 // gönderilir; knowledge listesi bunu dinleyip metni başlığın altında açar/kapatır.
+// "til" alanı olan kayıt bir nottur (issue #37): aynı davranış, olayları TilList dinler.
 import base from '../data/panel.json';
 interface Props { extra?: Record<string, unknown>; initial?: string }
 const { extra = {}, initial } = Astro.props;
@@ -43,6 +45,7 @@ const items = { ...base, ...extra };
             <button class="panel-close" id="panel-close" aria-label="close">${CLOSE_ICON}</button>
           </header>
           ${it.tags ? `<div class="tags">${it.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
+          ${it.props && it.props.length ? `<dl class="props">${it.props.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
           <div class="panel-body">${it.body}</div>
           ${it.link ? `<a class="btn" href="${it.link.href}" target="_blank" rel="noopener noreferrer">${it.link.label} ↗</a>` : ''}
         </article>`;
@@ -52,7 +55,7 @@ const items = { ...base, ...extra };
       const it = ITEMS[id];
       if (!it) return;
       selected = id;
-      if (it.kn && isNarrow()) {                  // knowledge on narrow screens: no drawer
+      if ((it.kn || it.til) && isNarrow()) {      // knowledge / til on narrow screens: no drawer
         $panel.classList.remove('open');
         $backdrop.classList.remove('show');
       } else {

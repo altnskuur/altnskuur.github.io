@@ -3,11 +3,11 @@
 import Base from '../../layouts/Base.astro';
 import Tabs from '../../components/Tabs.astro';
 import TilList from '../../components/TilList.astro';
-import { getTils, isTechnical, STL_TIL } from '../../lib/til';
+import { getTils, isTechnical, STL_TIL, tilPanelItems } from '../../lib/til';
 const items = (await getTils()).filter(isTechnical);
 ---
-<Base active="stl" title={STL_TIL.title} description="short notes on things i learned: embedded linux, debugging, c++ and more.">
+<Base active="stl" title={STL_TIL.title} panelItems={tilPanelItems(items, STL_TIL.name)} description="short notes on things i learned: embedded linux, debugging, c++ and more.">
   <h1 class="handle">standard technical library</h1>
   <Tabs page="stl" current="til" />
-  <TilList items={items} listUrl={STL_TIL.url} listTitle={STL_TIL.title} />
+  <TilList items={items} listUrl={STL_TIL.url} />
 </Base>

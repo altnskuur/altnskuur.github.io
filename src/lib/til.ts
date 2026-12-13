@@ -33,5 +33,24 @@ export function prettyDateTime(d?: Date) {
 }
 
 // iki liste: adresleri ve sayfa başlıkları
-export const STL_TIL = { url: '/stl/til', title: 'today i learned · Uğur Altınışık' };
-export const RECORDS_TIL = { url: '/records/til', title: 'bits of my life · Uğur Altınışık' };
+export const STL_TIL = { url: '/stl/til', title: 'today i learned · Uğur Altınışık', name: 'today i learned' };
+export const RECORDS_TIL = { url: '/records/til', title: 'bits of my life · Uğur Altınışık', name: 'bits of my life · today i learned' };
+
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+// sağ panel kartları (knowledge'daki knowledgePanelItems'ın karşılığı, issue #37).
+// "til" alanı olan kayıt bir nottur: TilList bunu görünce metni satırın altında açar.
+// Özellikler (Notion Feed DB): source type, people. Boş olan satır hiç çizilmez.
+export function tilPanelItems(items: Til[], listName: string) {
+  return Object.fromEntries(items.map((t) => [`til-${t.id}`, {
+    til: t.id,
+    url: `/til/${t.id}`,
+    kicker: `${esc(listName)} · #${t.n}`,
+    title: esc(t.title),
+    props: [
+      ['source type', esc(t.data.source?.toLowerCase())],
+      ['people', (t.data.people || []).map(esc).join(', ')],
+    ].filter(([, v]) => v),
+    body: t.data.edited ? `<p class="kn-edited">last edited ${esc(prettyDateTime(t.data.edited))}</p>` : '',
+  }]));
+}
