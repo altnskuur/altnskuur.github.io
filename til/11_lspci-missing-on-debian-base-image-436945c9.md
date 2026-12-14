@@ -2,12 +2,12 @@
 technical: true
 personal: false
 date: 2026-12-14
-edited: 2026-12-14T08:40:00.000Z
+edited: 2026-12-14T08:45:00.000Z
 notion: 436945c9dc4380479bf3ea72ef099585
 source: "Bug"
 people: ["Uğur Altınışık", "Claude"]
 ---
-# How Did We Add ‘lspci’ Command to the Image
+# <lspci> Missing on debian_base Image 
 
 **TL;DR:** The prebuilt `debian_base` rootfs that `flex-installer -i auto` writes has no `pciutils`, so `lspci` was missing. We installed `pciutils` (plus `nvme-cli`, `mdadm`, `smartmontools`) straight into the SD card's rootfs from the flexbuild Docker container with `chroot`. This works on an x86 PC through qemu-user emulation, so the board does not need network. Later the full board rootfs built with flexbuild also shipped `lspci`.
 
