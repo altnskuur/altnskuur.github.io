@@ -217,7 +217,12 @@ def syllabus(n, tasks_db, project_id, project_slug, out_dir):
 
 # ------------------------------------------------------------------------ check
 
-def privacy_check(out_dir, private_rows):
+def shape(v):
+    """'W-26Q4' → 'A-99A9': safe to print, says nothing about the project."""
+    return re.sub(r"[A-Za-z]", "A", re.sub(r"\d", "9", v))
+
+
+def privacy_check(out_dir, private_rows, public_codes=()):
     """Counts only. Never prints what matched or where."""
     needles = {"name": set(), "code": set(), "id": set()}
     for p in private_rows:
@@ -228,6 +233,7 @@ def privacy_check(out_dir, private_rows):
                 needles[kind].add(value.strip())
         for aid in pval(p, "Area") or []:
             needles["id"].add(aid)
+    flat = [v for k, vs in needles.items() for v in vs]
     pats = [(k, re.compile(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", re.I)) for k, vs in needles.items() for v in vs]
     hits = {"private_name": 0, "private_code": 0, "private_id": 0, "notion_link": 0, "image_gps": 0, "image_exif": 0}
     files = 0
@@ -248,9 +254,13 @@ def privacy_check(out_dir, private_rows):
                 pass
             continue
         text = f.read_text(encoding="utf-8", errors="ignore")
-        for kind, pat in pats:
+        where = "index" if f.name == "index.json" else "note"
+        for (kind, pat), value in zip(pats, flat):
             if pat.search(text):
                 hits["private_" + kind] += 1
+                if kind == "code":           # codes are formula values: say why, without the value
+                    print(f"  code hit in a {where} file: shape {shape(value)}, "
+                          f"same as a public code: {'yes' if value in public_codes else 'no'}")
         hits["notion_link"] += len(re.findall(r"notion\.(so|site|com)/", text))
     print(f"check: {files} file(s) scanned, {sum(len(v) for v in needles.values())} private marker(s) looked for")
     for k, v in hits.items():
@@ -352,7 +362,7 @@ def main():
           f"reading: {sum(len(p['reading']) for p in projects)}, watching: {sum(len(p['watching']) for p in projects)}")
     print("filtered: " + ", ".join(f"{k} {v}" for k, v in stats.items()))
 
-    if a.check and not privacy_check(out, list(secret.values())):
+    if a.check and not privacy_check(out, list(secret.values()), {p["code"] for p in projects if p["code"]}):
         print("::error title=core check::private traces found in the output (counts above)")
         sys.exit(1)
 
