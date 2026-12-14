@@ -56,6 +56,13 @@ PRIVATE = "Private"
 LEFT_OUT = ("Cancelled", "Idea")
 STATUS_TASK = {"Not started": "", "On-Hold": "on hold", "In progress": "in progress", "Done": "done"}
 NUMBERED = re.compile(r"^\s*(\d{1,3})\s*-\s*(.*)$")
+CODE = re.compile(r"^[A-Z]{1,3}-\d{3,6}$")     # Area letter + YY + order, e.g. S-2601. Anything else is a
+                                               # formula placeholder ("—", "Set Index") and is not published
+
+
+def code_of(page):
+    v = pval(page, "Code")
+    return v.strip() if isinstance(v, str) and CODE.match(v.strip()) else None
 
 stats = {"mentions_dropped": 0, "notion_links_dropped": 0, "synced_copies_skipped": 0}
 
@@ -228,7 +235,7 @@ def privacy_check(out_dir, private_rows, public_codes=()):
     for p in private_rows:
         pid = p["id"].replace("-", "")
         needles["id"] |= {pid, f"{pid[:8]}-{pid[8:12]}-{pid[12:16]}-{pid[16:20]}-{pid[20:]}"}
-        for kind, value in (("name", ns.prop(p, "Name")), ("code", pval(p, "Code"))):
+        for kind, value in (("name", ns.prop(p, "Name")), ("code", code_of(p))):
             if isinstance(value, str) and len(value.strip()) >= 3:
                 needles[kind].add(value.strip())
         for aid in pval(p, "Area") or []:
@@ -333,7 +340,7 @@ def main():
         task_count, note_count = task_count + tc, note_count + nc
         rw = reading_watching(n, r["id"])
         projects.append({
-            "slug": slug, "title": title, "code": pval(r, "Code"),
+            "slug": slug, "title": title, "code": code_of(r),
             "status": (ns.prop(r, "Status") or "").lower(), "quarter": ns.prop(r, "Cycle"),
             "appetite": ns.prop(r, "Appetite"), "start": ns.prop(r, "Start"), "deadline": ns.prop(r, "Hard Deadline"),
             "fields": ns.prop(r, "Fields") or [], "area": area, "progress": pval(r, "Progress %"),
@@ -361,6 +368,9 @@ def main():
     print(f"knowledge links: {sum(len(p['knowledge']) for p in projects)}, "
           f"reading: {sum(len(p['reading']) for p in projects)}, watching: {sum(len(p['watching']) for p in projects)}")
     print("filtered: " + ", ".join(f"{k} {v}" for k, v in stats.items()))
+    print(f"public fields read: code {sum(1 for p in projects if p['code'])}/{len(projects)}, "
+          f"area {sum(1 for p in projects if p['area'])}/{len(projects)}, "
+          f"progress {sum(1 for p in projects if p['progress'] is not None)}/{len(projects)}")
 
     if a.check and not privacy_check(out, list(secret.values()), {p["code"] for p in projects if p["code"]}):
         print("::error title=core check::private traces found in the output (counts above)")
