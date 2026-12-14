@@ -3,7 +3,7 @@
 Core DB → /stl/core data (projects page + project pop-up).
 
 What is read from Notion
-  Core DB    every project that is not Cancelled.
+  Core DB    every project that is not Cancelled or Idea (ideas are not projects yet).
              Shareability = "Publish"  → full record (see below)
              anything else ("Private", empty, unknown) → censored record:
                status, quarter, start month, weeks running, appetite. Nothing else:
@@ -52,6 +52,8 @@ import notion_sync as ns  # noqa: E402  (reuses the API client and the block →
 DEFAULT_CORE_DB = "2a3945c9dc438041936cc28e89d4e00a"
 DEFAULT_TASKS_DB = "2a3945c9dc4380118e17cf395f9934a1"
 PUBLIC = "Publish"
+PRIVATE = "Private"
+LEFT_OUT = ("Cancelled", "Idea")
 STATUS_TASK = {"Not started": "", "On-Hold": "on hold", "In progress": "in progress", "Done": "done"}
 NUMBERED = re.compile(r"^\s*(\d{1,3})\s*-\s*(.*)$")
 
@@ -217,17 +219,17 @@ def syllabus(n, tasks_db, project_id, project_slug, out_dir):
 
 def privacy_check(out_dir, private_rows):
     """Counts only. Never prints what matched or where."""
-    needles = set()
+    needles = {"name": set(), "code": set(), "id": set()}
     for p in private_rows:
         pid = p["id"].replace("-", "")
-        needles |= {pid, f"{pid[:8]}-{pid[8:12]}-{pid[12:16]}-{pid[16:20]}-{pid[20:]}"}
-        for name in (ns.prop(p, "Name"), pval(p, "Code")):
-            if isinstance(name, str) and len(name.strip()) >= 3:
-                needles.add(name.strip())
+        needles["id"] |= {pid, f"{pid[:8]}-{pid[8:12]}-{pid[12:16]}-{pid[16:20]}-{pid[20:]}"}
+        for kind, value in (("name", ns.prop(p, "Name")), ("code", pval(p, "Code"))):
+            if isinstance(value, str) and len(value.strip()) >= 3:
+                needles[kind].add(value.strip())
         for aid in pval(p, "Area") or []:
-            needles.add(aid)
-    pats = [re.compile(r"(?<![\w-])" + re.escape(s) + r"(?![\w-])", re.I) for s in needles]
-    hits = {"private_trace": 0, "notion_link": 0, "image_gps": 0, "image_exif": 0}
+            needles["id"].add(aid)
+    pats = [(k, re.compile(r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", re.I)) for k, vs in needles.items() for v in vs]
+    hits = {"private_name": 0, "private_code": 0, "private_id": 0, "notion_link": 0, "image_gps": 0, "image_exif": 0}
     files = 0
     for f in out_dir.rglob("*"):
         if not f.is_file():
@@ -246,12 +248,14 @@ def privacy_check(out_dir, private_rows):
                 pass
             continue
         text = f.read_text(encoding="utf-8", errors="ignore")
-        hits["private_trace"] += sum(1 for p in pats if p.search(text))
+        for kind, pat in pats:
+            if pat.search(text):
+                hits["private_" + kind] += 1
         hits["notion_link"] += len(re.findall(r"notion\.(so|site|com)/", text))
-    print(f"check: {files} file(s) scanned, {len(needles)} private marker(s) looked for")
+    print(f"check: {files} file(s) scanned, {sum(len(v) for v in needles.values())} private marker(s) looked for")
     for k, v in hits.items():
         print(f"  {k}: {v}")
-    bad = hits["private_trace"] + hits["notion_link"] + hits["image_gps"]
+    bad = hits["private_name"] + hits["private_code"] + hits["private_id"] + hits["notion_link"] + hits["image_gps"]
     if hits["image_exif"] and not hits["image_gps"]:
         print("::notice title=core check::some images carry EXIF (no GPS) — stripping is part of #40")
     return bad == 0
@@ -289,11 +293,14 @@ def main():
         sys.exit(f"core: cannot read Core DB (HTTP {code.group(1) if code else '?'}){hint}")
 
     rows = [r for r in rows if not r.get("archived") and not r.get("in_trash")]
-    cancelled = [r for r in rows if ns.prop(r, "Status") == "Cancelled"]
-    live = [r for r in rows if ns.prop(r, "Status") != "Cancelled"]
+    left_out = [r for r in rows if ns.prop(r, "Status") in LEFT_OUT]
+    live = [r for r in rows if ns.prop(r, "Status") not in LEFT_OUT]
     public = [r for r in live if ns.prop(r, "Shareability Status") == PUBLIC]
-    private = [r for r in live if ns.prop(r, "Shareability Status") != PUBLIC]
-    print(f"core: {len(public)} public, {len(private)} private (censored), {len(cancelled)} cancelled (left out)")
+    private = [r for r in live if ns.prop(r, "Shareability Status") != PUBLIC]   # empty / unknown → censored too
+    # what the check looks for: every row marked Private (cancelled ones too) + every censored row
+    secret = {r["id"]: r for r in rows if ns.prop(r, "Shareability Status") == PRIVATE}
+    secret.update({r["id"]: r for r in private})
+    print(f"core: {len(public)} public, {len(private)} private (censored), {len(left_out)} cancelled/idea (left out)")
 
     projects, task_count, note_count = [], 0, 0
     for r in public:
@@ -345,7 +352,7 @@ def main():
           f"reading: {sum(len(p['reading']) for p in projects)}, watching: {sum(len(p['watching']) for p in projects)}")
     print("filtered: " + ", ".join(f"{k} {v}" for k, v in stats.items()))
 
-    if a.check and not privacy_check(out, private):
+    if a.check and not privacy_check(out, list(secret.values())):
         print("::error title=core check::private traces found in the output (counts above)")
         sys.exit(1)
 
