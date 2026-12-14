@@ -1,0 +1,45 @@
+# Core sync dry-run: reads Core DB + Tasks DB, writes into a temp folder on the runner,
+# scans it for private traces and prints counts only.
+# It never commits, never uploads an artifact and never deploys (the repo is public:
+# its branches, artifacts and logs are public too).
+name: Core sync (dry-run)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/core_sync.py"
+      - "scripts/notion_sync.py"
+      - ".github/workflows/core-dry-run.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-dry-run
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    # secrets are not given to pull requests from forks; only run for branches of this repo
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install requests pillow
+
+      - name: Core sync into a temp folder + privacy check
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 scripts/core_sync.py --out "$RUNNER_TEMP/core" --check
+
+      - name: Remove the output
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/core"
