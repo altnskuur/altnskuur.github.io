@@ -2,6 +2,7 @@
 # scans it for private traces and prints counts only.
 # It never commits, never uploads an artifact and never deploys (the repo is public:
 # its branches, artifacts and logs are public too).
+# Actions are pinned to commit SHAs and packages to versions: this job holds the Notion token.
 name: Core sync (dry-run)
 
 on:
@@ -26,14 +27,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install
-        run: pip install requests pillow
+        run: pip install requests==2.34.2 pillow==13.0.0
 
       - name: Core sync into a temp folder + privacy check
         env:
