@@ -1,0 +1,2 @@
+- 🎥 [Fall 2026](https://www.youtube.com/watch?v=7SJUBQbYbRM&list=PLcQYzfBAwuFs&index=4) · [Spring 2026 Lecture I](https://www.youtube.com/watch?v=Oi6ZTViWaNA&list=PL5Q2soXY2Zi9OtbGJyUVHp1Gp3c_0Dymh&index=4) · [Spring 2026 Lecture II](https://www.youtube.com/watch?v=Oi6ZTViWaNA&list=PL5Q2soXY2Zi9OtbGJyUVHp1Gp3c_0Dymh&index=4)
+- 📑 Slides:

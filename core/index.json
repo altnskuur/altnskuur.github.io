@@ -1,0 +1,540 @@
+{
+  "projects": [
+    {
+      "slug": "cpp-32c945c9",
+      "title": "C++",
+      "code": "S-2603",
+      "status": "in progress",
+      "quarter": "2027-Q1",
+      "appetite": "Quarter (12 weeks)",
+      "start": "2026-06-01",
+      "deadline": "2026-12-31",
+      "fields": [
+        "Software"
+      ],
+      "area": "Self",
+      "progress": 15,
+      "summary": null,
+      "url": null,
+      "edited": "2026-12-14T18:46:00.000Z",
+      "knowledge": [
+        {
+          "id": "3d5945c9dc4380679d5fd58549dea9e8",
+          "slug": "static-class-members-and-functions-3d5945c9",
+          "title": "Static Class Members and Functions"
+        },
+        {
+          "id": "3d5945c9dc4380ca9db5eb2f14e029dd",
+          "slug": "c-flash-cards-3d5945c9",
+          "title": "C++ Flash Cards"
+        },
+        {
+          "id": "3d7945c9dc4380c1ba6ff1c17b2de124",
+          "slug": "why-must-a-copy-constructor-take-a-reference-3d7945c9",
+          "title": "Why Must a Copy Constructor Take a Reference (&)?"
+        },
+        {
+          "id": "3d8945c9dc43804bac10de16930671e7",
+          "slug": "explicit-and-mutable-3d8945c9",
+          "title": "“explicit” and “mutable”"
+        },
+        {
+          "id": "3dd945c9dc43808283a1dfc8038a272b",
+          "slug": "message-digest-algorithm-md5-3dd945c9",
+          "title": "Message Digest Algorithm - MD5"
+        }
+      ],
+      "reading": [],
+      "watching": [],
+      "syllabus": [
+        {
+          "n": "01",
+          "title": "Temeller ve Prosedürel Programlama",
+          "status": "on hold",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "02",
+          "title": "Veri Tipleri ve Değişkenler",
+          "status": "on hold",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "03",
+          "title": "Nesne Yönelimli Programlama (OOP)",
+          "status": "done",
+          "note": "core/notes/cpp-32c945c9/nesne-yonelimli-programlama-oop-35d945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Class and Objects",
+              "status": "done",
+              "note": "core/notes/cpp-32c945c9/class-and-objects-35d945c9.md",
+              "edited": "2026-08-07T20:13:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Constructors & Destructors",
+              "status": "on hold",
+              "note": null,
+              "edited": "2026-06-29T15:17:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Inheritance",
+              "status": "done",
+              "note": "core/notes/cpp-32c945c9/inheritance-35d945c9.md",
+              "edited": "2026-12-13T15:26:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Polymorphism & Virtual Functions",
+              "status": "done",
+              "note": "core/notes/cpp-32c945c9/polymorphism-virtual-functions-35d945c9.md",
+              "edited": "2026-10-05T10:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Operator Overloading",
+              "status": "done",
+              "note": null,
+              "edited": "2026-09-11T12:37:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "untitled",
+              "status": "on hold",
+              "note": null,
+              "edited": "2026-09-14T07:21:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "untitled",
+              "status": "on hold",
+              "note": null,
+              "edited": "2026-07-28T11:08:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "04",
+          "title": "Standart Şablon Kütüphanesi (STL)",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "STL Temelleri ve Konteynerlar",
+              "status": "",
+              "note": null,
+              "edited": "2026-12-14T04:31:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "İlişkisel Konteynerlar",
+              "status": "",
+              "note": null,
+              "edited": "2026-12-14T04:31:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Yineleyiciler (Iterators)",
+              "status": "",
+              "note": null,
+              "edited": "2026-12-14T04:31:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Standart Algoritmalar",
+              "status": "",
+              "note": null,
+              "edited": "2026-12-14T04:31:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Fonksiyon Nesneleri (Functors)",
+              "status": "",
+              "note": null,
+              "edited": "2026-12-14T04:32:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "05",
+          "title": "Modern C++ (C++11/14/17/20)",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Dönüşüm: C++11/14",
+              "status": "",
+              "note": null,
+              "edited": "2026-05-11T19:00:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Akıllı İşaretçiler (Smart Pointers)",
+              "status": "",
+              "note": null,
+              "edited": "2026-05-11T19:00:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Taşıma Semantiği (Move Semantics)",
+              "status": "",
+              "note": null,
+              "edited": "2026-05-11T19:00:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Lambda İfadeleri",
+              "status": "",
+              "note": null,
+              "edited": "2026-05-11T19:00:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "C++17/20 ve Ötesi",
+              "status": "",
+              "note": null,
+              "edited": "2026-05-11T19:00:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "",
+          "title": "Custom MD5 Engine",
+          "status": "",
+          "note": "core/notes/cpp-32c945c9/custom-md5-engine-3d8945c9.md",
+          "edited": "2026-12-13T18:30:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 1",
+          "status": "",
+          "note": "core/notes/cpp-32c945c9/homework-1-35d945c9.md",
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 2",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 3",
+          "status": "",
+          "note": "core/notes/cpp-32c945c9/homework-3-35d945c9.md",
+          "edited": "2026-06-25T13:13:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 4",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 5",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 6",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 7",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Homework 8",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:53:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Project 1:",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:54:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Project 2: System Governor",
+          "status": "",
+          "note": "core/notes/cpp-32c945c9/project-2-system-governor-35d945c9.md",
+          "edited": "2026-07-28T11:09:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Project 3:",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:54:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Project 4:",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:54:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Project 5:",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:54:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Project 6:",
+          "status": "",
+          "note": null,
+          "edited": "2026-05-11T18:54:00.000Z",
+          "units": []
+        },
+        {
+          "n": "",
+          "title": "Syllabus",
+          "status": "done",
+          "note": "core/notes/cpp-32c945c9/syllabus-356945c9.md",
+          "edited": "2026-05-11T18:55:00.000Z",
+          "units": []
+        }
+      ]
+    },
+    {
+      "slug": "docker-architecture-containerization-388945c9",
+      "title": "Docker Architecture & Containerization",
+      "code": "S-2604",
+      "status": "on hold",
+      "quarter": "2026-Q4",
+      "appetite": "Small (2 weeks)",
+      "start": "2026-06-23",
+      "deadline": "2026-07-03",
+      "fields": [
+        "Software"
+      ],
+      "area": "Self",
+      "progress": 17,
+      "summary": "Study notes from the Udemy course \"A'dan Z'ye Docker\": containers vs. virtual machines, optimized Dockerfiles, data persistence with volumes and bind mounts, Docker networking, and multi-container apps with Docker Compose.",
+      "url": "https://www.udemy.com/course/adan-zye-docker/?srsltid=AfmBOorMG70b3iAd3NxhY4XkY9biNsizUI8FGO5v8TGlbj6kMSXZ5cni",
+      "edited": "2026-12-14T18:48:00.000Z",
+      "knowledge": [],
+      "reading": [],
+      "watching": [],
+      "syllabus": [
+        {
+          "n": "01",
+          "title": "Core Architecture & Installation",
+          "status": "done",
+          "note": "core/notes/docker-architecture-containerization-388945c9/core-architecture-installation-388945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "02",
+          "title": "Image & Container Lifecycle",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "03",
+          "title": "Data Persistence (Volumes & Bind Mounts)",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "04",
+          "title": "Advanced Networking & Communication",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "05",
+          "title": "Crafting Dockerfiles (Custom Images)",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "06",
+          "title": "Multi-Container Systems (Docker Compose)",
+          "status": "",
+          "note": null,
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        }
+      ]
+    },
+    {
+      "slug": "understanding-designing-modern-storage-systems-42f945c9",
+      "title": "Understanding & Designing Modern Storage Systems",
+      "code": "S-2606",
+      "status": "in progress",
+      "quarter": "2026-Q4",
+      "appetite": "Small (2 weeks)",
+      "start": "2026-11-02",
+      "deadline": "2026-12-25",
+      "fields": [
+        "Embedded"
+      ],
+      "area": "Self",
+      "progress": 0,
+      "summary": "NAND flash memory is the de facto standard for architecting a storage device in modern computing systems. As modern computing systems process a large amount of data at an unprecedented scale, a storage device needs to meet high requirements on storage capacity and I/O performance. A NAND flash-based solid-state drive (SSD) can provide orders-of-magnitude higher I/O performance compared to traditional hard-disk drives (HDDs), with a much lower cost-per bit value over SSDs based on emerging non-volatile memory (NVM) technologies.\n\nNAND flash memory has several unique characteristics, such as the erase-before write property (i.e., a flash cell needs to be first erased before programming it), limited lifetime (i.e., a cell cannot reliably store data after experiencing a certain number of program/erase (P/E) cycles), and large operation units (e.g., modern NAND flash memory typically reads/writes data in a page (e.g., 16 KiB) granularity). To achieve high performance and large capacity of the storage system while hiding the unique characteristics of NAND flash memory, it is critical to design efficient SSD firmware, commonly called Flash-Translation Layer (FTL). An FTL is responsible for many critical management tasks, such as address translation, garbage collection, wear leveling, and I/O scheduling, which significantly affect the performance, reliability, and lifetime of the SSD.\n\nIn this course, we will cover how a modern NAND flash-based SSD is organized and operates, from the basics of underlying NAND flash devices and various SSD-management tasks at the FTL level. We will also examine other emerging memory technologies for building SSDs, such as Phase Change Memory, 3D XPoint (e.g., Intel Optane SSD) and more.\n\nYou will help build a practical SSD simulator by refactoring MQSim, a state-of-the-art simulator for high-end SSDs, to support advanced features of modern NAND flash chips and essential SSD-management tasks. This will allow you to have the chance to obtain a comprehensive background in modern storage systems and research experience on system optimization with rigorous evaluation.",
+      "url": null,
+      "edited": "2026-12-14T18:48:00.000Z",
+      "knowledge": [],
+      "reading": [],
+      "watching": [],
+      "syllabus": [
+        {
+          "n": "01",
+          "title": "Basics of NAND Flash-Based SSDs",
+          "status": "in progress",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/basics-of-nand-flash-based-ssds-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "02",
+          "title": "Introduction to MQSim",
+          "status": "",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/introduction-to-mqsim-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "03",
+          "title": "Processing Inside NAND Flash Memory",
+          "status": "",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/processing-inside-nand-flash-memory-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "04",
+          "title": "Cutting-Edge Research in Flash Memory",
+          "status": "",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/cutting-edge-research-in-flash-memory-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "05",
+          "title": "SSD Performance and Advanced Flash Commands",
+          "status": "",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/ssd-performance-and-advanced-flash-commands-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "06",
+          "title": "Address Translation and Garbage Collection",
+          "status": "",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/address-translation-and-garbage-collection-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        },
+        {
+          "n": "07",
+          "title": "Flash Memory & Solid-State Drives",
+          "status": "",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/flash-memory-solid-state-drives-42f945c9.md",
+          "edited": "2026-12-14T21:17:00.000Z",
+          "units": []
+        }
+      ]
+    }
+  ],
+  "private": [
+    {
+      "status": "done",
+      "quarter": "2026-Q1",
+      "start_month": "2025-11",
+      "weeks": null,
+      "appetite": "Big (6 weeks)"
+    },
+    {
+      "status": "done",
+      "quarter": "2026-Q4",
+      "start_month": "2026-03",
+      "weeks": null,
+      "appetite": "Quarter (12 weeks)"
+    },
+    {
+      "status": "on hold",
+      "quarter": "2026-Q3",
+      "start_month": "2026-06",
+      "weeks": 24,
+      "appetite": "Quarter (12 weeks)"
+    },
+    {
+      "status": "in progress",
+      "quarter": "2027-Q1",
+      "start_month": "2026-11",
+      "weeks": 2,
+      "appetite": "Quarter (12 weeks)"
+    }
+  ]
+}

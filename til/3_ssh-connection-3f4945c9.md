@@ -2,7 +2,7 @@
 technical: true
 personal: false
 date: 2026-10-09
-edited: 2026-10-22T12:26:00.000Z
+edited: 2026-12-14T20:38:00.000Z
 notion: 3f4945c9dc4380d79ad7c780c1b79c03
 source: "Wiki"
 ---
@@ -43,8 +43,8 @@ ssh <host_username>@<host_ip>
 | `sudo apt install -y openssh-server` | Host | Installs the SSH server | Ubuntu Desktop images don’t include it by default, which caused “Connection refused” |
 | `sudo systemctl enable --now ssh` | Host | Starts the SSH server now and on every boot | `enable` = start at boot, `--now` = start immediately |
 | `sudo ufw allow OpenSSH` | Host | Opens port 22 in the firewall | Keeps the firewall from blocking SSH once it’s enabled |
-| `ssh-copy-id <host_username>@<host_ip>` | Client | Logs in once with the password, then appends your **public key** to `/home/mnas/.ssh/authorized_keys` on the MNAS with the correct permissions | One-time setup, so future logins use the key instead of the password |
-| `ssh <host_username>@<host_ip>` | Client | Opens a remote terminal on the MNAS | Verifies that key login works with no password prompt |
+| `ssh-copy-id <host_username>@<host_ip>` | Client | Logs in once with the password, then appends your **public key** to `/home/nas/.ssh/authorized_keys` on the NAS with the correct permissions | One-time setup, so future logins use the key instead of the password |
+| `ssh <host_username>@<host_ip>` | Client | Opens a remote terminal on the NAS | Verifies that key login works with no password prompt |
 
 ## Additional Points About Commands
 

@@ -1,0 +1,2 @@
+- 🎥 [Fall 2026](https://www.youtube.com/watch?v=k--kw0ExHzU&list=PLcQYzfBAwuFs&index=5)
+- 📑 Slides:

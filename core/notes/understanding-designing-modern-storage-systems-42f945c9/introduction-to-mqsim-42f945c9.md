@@ -1,0 +1,4 @@
+- 🎥 [Fall 2026](https://www.youtube.com/watch?v=CA7Mb99qkCU&list=PLcQYzfBAwuFs&index=3) · [Spring 2026](https://www.youtube.com/watch?v=9YZGHl6yxBc&list=PL5Q2soXY2Zi9OtbGJyUVHp1Gp3c_0Dymh&index=3)
+- 📑 Slides:
+- [ ] Clone and build [MQSim](https://github.com/CMU-SAFARI/MQSim)
+- [ ] Run a simulation with the default workload
