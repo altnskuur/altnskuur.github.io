@@ -1,0 +1,63 @@
+# Core sync dry-run: reads Core DB + Tasks DB, writes into a temp folder on the runner,
+# scans it for private traces and prints counts only.
+# It never commits, never uploads an artifact and never deploys (the repo is public:
+# its branches, artifacts and logs are public too).
+# Actions are pinned to commit SHAs and packages to versions: this job holds the Notion token.
+name: Core sync (dry-run)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/core_sync.py"
+      - "scripts/notion_sync.py"
+      - "src/**"
+      - ".github/workflows/core-dry-run.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-dry-run
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    # secrets are not given to pull requests from forks; only run for branches of this repo
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install requests==2.34.2 pillow==13.0.0
+
+      - name: Core sync into a temp folder + privacy check
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 scripts/core_sync.py --out "$RUNNER_TEMP/core" --check
+
+      # build the site with the real data (nothing is uploaded or deployed): a page that breaks
+      # on real data shows here, not after the merge
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the site with that data
+        run: |
+          cp -r "$RUNNER_TEMP/core" core
+          python3 scripts/build_til_index.py > /dev/null
+          python3 scripts/build_collection_index.py > /dev/null
+          npm ci --no-audit --no-fund > /dev/null
+          npx astro build --silent
+          echo "core pages: $(find dist/stl/core -name '*.html' | wc -l) file(s)"
+
+      - name: Remove the output
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/core" core dist

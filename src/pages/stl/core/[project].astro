@@ -1,0 +1,19 @@
+---
+// altnskuur.com/stl/core/<project>  →  the core page with that project's pop-up open.
+import Base from '../../../layouts/Base.astro';
+import Tabs from '../../../components/Tabs.astro';
+import Core from '../../../components/Core.astro';
+import { loadCore } from '../../../lib/core';
+
+export function getStaticPaths() {
+  const data = loadCore();
+  return data ? data.projects.map((p) => ({ params: { project: p.slug } })) : [];
+}
+const { project } = Astro.params;
+const p = loadCore()!.projects.find((x) => x.slug === project)!;
+---
+<Base active="stl" title={`${p.title} · Uğur Altınışık`} description={p.summary || `${p.title}: a project from my core list.`}>
+  <h1 class="handle">standard technical library</h1>
+  <Tabs page="stl" current="core" />
+  <Core open={project} />
+</Base>

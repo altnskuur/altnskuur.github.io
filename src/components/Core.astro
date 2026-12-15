@@ -1,0 +1,229 @@
+---
+// /stl/core: projects by quarter · status · timeline, a right column (stats + selected project),
+// and the project pop-up (syllabus, task notes, knowledge, reading / watching).
+// Everything is drawn by src/lib/core-view.js: once here at build time, then in the browser after each click.
+// Notes are not in this page: the pop-up fetches them from /stl/core/n/… and /stl/core/k/… when opened.
+import '../styles/core.css';
+import 'katex/dist/katex.min.css';
+import { loadCore, coreKnowledge } from '../lib/core';
+import * as V from '../lib/core-view.js';
+
+interface Props { open?: string }
+const { open } = Astro.props;
+const data = loadCore();
+const today = V.todayIso();
+let listHtml = '', asideHtml = '', popHtml = '', payload = '';
+if (data) {
+  const { map } = coreKnowledge(data);
+  const rows = V.buildRows(data);
+  const groups = V.groupsOf(rows, 'quarter', today);
+  const openKey = V.defaultOpen(groups, 'quarter', today);
+  const g = groups.find((x) => x.key === openKey);
+  const sel = open || (g && (g.rows.find((r) => r.kind === 'pub') || g.rows[0])?.key) || null;
+  listHtml = V.listHtml(rows, 'quarter', openKey, sel, today);
+  asideHtml = V.statsHtml(rows, 'quarter', openKey, today) + V.cardHtml(rows.find((r) => r.key === sel), today);
+  const p = open ? data.projects.find((x) => x.slug === open) : null;
+  if (p) popHtml = V.projectHtml(p, map, V.defaultSyllabusGroup(p), data.projects.length > 1, today);
+  payload = JSON.stringify({ projects: data.projects, private: data.private, kn: map }).replace(/</g, '\\u003c');
+}
+---
+{data ? (
+  <div class="core" id="core" data-open={open || ''}>
+    <div class="core-tools" role="group" aria-label="view">
+      <button data-core-view="quarter" aria-pressed="true">quarter</button><span>·</span>
+      <button data-core-view="status" aria-pressed="false">status</button><span>·</span>
+      <button data-core-view="timeline" aria-pressed="false">timeline</button>
+    </div>
+    <div id="core-list" class="core-list" set:html={listHtml}></div>
+    <div id="core-aside-home"><aside class="core-aside" id="core-aside" aria-label="project details" set:html={asideHtml}></aside></div>
+    <div class={`core-pop${popHtml ? ' show' : ''}`} id="core-pop" role="dialog" aria-modal="true" aria-label="project">
+      <div class="core-pcard" id="core-pcard" set:html={popHtml}></div>
+    </div>
+    <script type="application/json" id="core-data" set:html={payload}></script>
+  </div>
+) : (
+  <section class="block"><p class="note">coming soon.</p></section>
+)}
+
+<script>
+  import * as V from '../lib/core-view.js';
+
+  const root = document.getElementById('core');
+  if (root) {
+    const data = JSON.parse(document.getElementById('core-data')!.textContent || '{}');
+    const KN = data.kn || {};
+    const today = V.todayIso();
+    const rows = V.buildRows(data);
+    const pubs = rows.filter((r: any) => r.kind === 'pub');
+    const bySlug: Record<string, any> = Object.fromEntries(data.projects.map((p: any) => [p.slug, p]));
+    const $list = document.getElementById('core-list')!;
+    const $aside = document.getElementById('core-aside')!;
+    const $home = document.getElementById('core-aside-home')!;
+    const $pop = document.getElementById('core-pop')!;
+    const $card = document.getElementById('core-pcard')!;
+    const wide = window.matchMedia('(min-width: 1181px)');
+
+    type Note = { title: string; meta?: string; frag: string; url?: string; backTo?: string };
+    const st: any = {
+      view: 'quarter', open: {} as Record<string, string | undefined>, sel: null as string | null, shift: 0,
+      pop: null as string | null, sgroup: -1, notes: [] as Note[], lastRow: null as HTMLElement | null,
+    };
+    const openKey = () => {
+      if (st.open[st.view] === undefined) st.open[st.view] = V.defaultOpen(V.groupsOf(rows, st.view, today), st.view, today);
+      return st.open[st.view];
+    };
+    const firstOf = (key: string) => {
+      const g = V.groupsOf(rows, st.view, today).find((x: any) => x.key === key);
+      return g ? (g.rows.find((r: any) => r.kind === 'pub') || g.rows[0])?.key ?? null : null;
+    };
+
+    // ---------- page
+    function drawList() {
+      document.querySelectorAll<HTMLElement>('[data-core-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.coreView === st.view)));
+      $list.innerHTML = st.view === 'timeline'
+        ? V.timelineHtml(rows, st.shift, today, $list.clientWidth / 12)
+        : V.listHtml(rows, st.view, openKey(), st.sel, today);
+      if (st.view === 'timeline') {
+        const sc = $list.querySelector<HTMLElement>('.core-tl-scroll');
+        const now = $list.querySelector<HTMLElement>('.core-today');
+        if (sc && now && st.shift === 0) sc.scrollLeft = Math.max(0, now.offsetLeft - sc.clientWidth * 0.7);
+        $list.querySelectorAll<HTMLElement>('[data-core-row]').forEach((b) => b.classList.toggle('selected', b.dataset.coreRow === st.sel));
+      }
+    }
+    function drawAside() {
+      $aside.innerHTML = V.statsHtml(rows, st.view, st.view === 'timeline' ? null : openKey(), today)
+        + V.cardHtml(rows.find((r: any) => r.key === st.sel), today);
+    }
+    function placeAside() {
+      const app = document.querySelector('.app');
+      if (wide.matches && app) { app.appendChild($aside); app.classList.add('has-core-aside'); }
+      else { $home.appendChild($aside); app?.classList.remove('has-core-aside'); }
+    }
+
+    // ---------- pop-up
+    function drawProject() {
+      const p = bySlug[st.pop];
+      $card.innerHTML = V.projectHtml(p, KN, st.sgroup, pubs.length > 1, today);
+    }
+    async function drawNote() {
+      const p = bySlug[st.pop];
+      const note = st.notes[st.notes.length - 1];
+      $card.innerHTML = V.noteShellHtml(p, note, pubs.length > 1);
+      $card.scrollTop = 0;
+      const body = $card.querySelector<HTMLElement>('[data-core-note-body]')!;
+      try {
+        const r = await fetch(note.frag);
+        if (!r.ok) throw new Error(String(r.status));
+        const html = await r.text();
+        if (st.notes[st.notes.length - 1] === note) body.innerHTML = html;
+      } catch { body.innerHTML = '<p class="core-small">couldn\'t load this note right now.</p>'; }
+      body.querySelectorAll('a[href^="http"]').forEach((a) => { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); });
+    }
+    function openProject(slug: string, push = true) {
+      if (!bySlug[slug]) return;
+      st.pop = slug; st.notes = []; st.sgroup = V.defaultSyllabusGroup(bySlug[slug]);
+      drawProject();
+      $pop.classList.add('show');
+      document.body.classList.add('pop-open');
+      $card.scrollTop = 0;
+      if (push && location.pathname.replace(/\/$/, '') !== `/stl/core/${slug}`) history.pushState({ core: slug }, '', `/stl/core/${slug}`);
+      $card.querySelector<HTMLElement>('[data-core-close].core-ic')?.focus({ preventScroll: true });
+    }
+    function closeProject(push = true) {
+      if (!st.pop) return;
+      st.pop = null; st.notes = [];
+      $pop.classList.remove('show');
+      $card.innerHTML = '';
+      document.body.classList.remove('pop-open');
+      if (push && location.pathname.replace(/\/$/, '') !== '/stl/core') history.pushState({}, '', '/stl/core');
+      st.lastRow?.focus({ preventScroll: true });
+    }
+    function step(d: number) {
+      const i = pubs.findIndex((r: any) => r.key === st.pop);
+      const next = pubs[(i + d + pubs.length) % pubs.length];
+      history.replaceState({ core: next.key }, '', `/stl/core/${next.key}`);
+      openProject(next.key, false);
+    }
+    function openNote(n: Note) {
+      const cur = st.notes[st.notes.length - 1];
+      n.backTo = cur ? cur.title : bySlug[st.pop].title;
+      st.notes.push(n);
+      drawNote();
+    }
+    function back() {
+      st.notes.pop();
+      if (st.notes.length) drawNote(); else { drawProject(); }
+    }
+
+    // ---------- events
+    // document, not root: on wide screens the right column lives outside #core (in .app)
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (!t.closest('#core, #core-aside')) return;
+      const me = e as MouseEvent;
+      const v = t.closest<HTMLElement>('[data-core-view]');
+      if (v) { st.view = v.dataset.coreView; drawList(); drawAside(); return; }
+      const g = t.closest<HTMLElement>('[data-core-group]');
+      if (g) {
+        const k = g.dataset.coreGroup!;
+        st.open[st.view] = st.open[st.view] === k ? null : k;
+        if (st.open[st.view]) st.sel = firstOf(k) ?? st.sel;
+        drawList(); drawAside(); return;
+      }
+      const sh = t.closest<HTMLElement>('[data-core-shift]');
+      if (sh) { const d = +sh.dataset.coreShift!; st.shift = d === 0 ? 0 : st.shift + d; drawList(); return; }
+      const row = t.closest<HTMLElement>('[data-core-row]');
+      if (row && !t.closest('.core-pop')) {
+        if (row.tagName === 'A' && (me.button !== 0 || me.metaKey || me.ctrlKey || me.shiftKey || me.altKey)) return; // new tab is fine
+        e.preventDefault();
+        st.lastRow = row;
+        const key = row.dataset.coreRow!;
+        if (!wide.matches && bySlug[key]) { st.sel = key; drawList(); drawAside(); openProject(key); return; }
+        st.sel = key; drawList(); drawAside();
+        if (!wide.matches) $aside.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      const op = t.closest<HTMLElement>('[data-core-open]');
+      if (op && !t.closest('.core-pop')) {
+        if (me.button !== 0 || me.metaKey || me.ctrlKey || me.shiftKey || me.altKey) return;
+        e.preventDefault(); st.lastRow = op; openProject(op.dataset.coreOpen!); return;
+      }
+    });
+
+    $pop.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === $pop) return closeProject();
+      if (t.closest('[data-core-close]')) { e.preventDefault(); return closeProject(); }
+      const s = t.closest<HTMLElement>('[data-core-step]');
+      if (s) return step(+s.dataset.coreStep!);
+      if (t.closest('[data-core-back]')) return back();
+      const sg = t.closest<HTMLElement>('[data-core-sgroup]');
+      if (sg) { const i = +sg.dataset.coreSgroup!; st.sgroup = st.sgroup === i ? -1 : i; const top = $card.scrollTop; drawProject(); $card.scrollTop = top; return; }
+      const n = t.closest<HTMLElement>('[data-core-note]');
+      if (n) {
+        const p = bySlug[st.pop];
+        return openNote({ title: n.dataset.coreNoteTitle!, meta: [n.dataset.coreNoteMeta, n.dataset.coreNoteEdited ? 'last edited ' + V.pretty(n.dataset.coreNoteEdited) : ''].filter(Boolean).join(' · '),
+          frag: n.dataset.coreNote!.replace(/^core\/notes\//, '/stl/core/n/').replace(/\.md$/, '.html'), url: `/stl/core/${p.slug}` });
+      }
+      const k = t.closest<HTMLElement>('[data-core-kn]');
+      if (k && KN[k.dataset.coreKn!]) { const it = KN[k.dataset.coreKn!]; return openNote({ title: it.title, meta: it.meta, frag: it.frag, url: it.url }); }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!st.pop) return;
+      if (e.key === 'Escape') closeProject();
+      else if (e.key === 'ArrowLeft' && !st.notes.length && pubs.length > 1) step(-1);
+      else if (e.key === 'ArrowRight' && !st.notes.length && pubs.length > 1) step(1);
+    });
+    window.addEventListener('popstate', () => {
+      const m = /^\/stl\/core\/([^/]+)\/?$/.exec(location.pathname);
+      if (m && bySlug[m[1]]) openProject(m[1], false); else closeProject(false);
+    });
+    wide.addEventListener('change', placeAside);
+
+    // first paint came from the build; redraw with today's date and take over
+    st.sel = root.dataset.open || firstOf(openKey());
+    drawList(); drawAside(); placeAside();
+    if (root.dataset.open && bySlug[root.dataset.open]) openProject(root.dataset.open, false);
+  }
+</script>

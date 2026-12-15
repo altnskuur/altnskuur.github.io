@@ -136,7 +136,9 @@
             const lazy = load => ({ __lazy: load });
             Object.assign(FS, {
                 stl: {
-                    core: {},
+                    core: {
+                        'core.md': "# core\n\nthe projects page is not in the terminal yet. coming soon.\nuntil then it lives in the ui: altnskuur.com/stl/core\n\n(type 'open' here)"
+                    },
                     knowledge: lazy(loadKnowledgeDir),
                     til: lazy(() => loadTilDir(e => e.technical))
                 },
