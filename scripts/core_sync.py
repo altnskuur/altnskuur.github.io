@@ -32,8 +32,10 @@ Output
   <out>/notes/<project-slug>/<file>.md task notes
   <out>/assets/<task-id>/...           images of those notes
 
-Status: dry-run only. Image metadata (EXIF/GPS) is not stripped yet (issue #40), so this script
-must not write into the repo until that is fixed. --out is required for that reason.
+How it runs (notion-sync.yml): into a temp folder with --check; only when the check passes the
+folder replaces core/ and gets committed. A failed check leaves core/ as it was.
+Known gap: image metadata (EXIF) is not stripped yet (issue #40, decided to do after launch);
+images with GPS data still fail the check, so they never reach the repo.
 
 Run:  NOTION_TOKEN=secret_xxx python3 scripts/core_sync.py --out /tmp/core --check
 """
@@ -168,7 +170,7 @@ def reading_watching(n, page_id):
         if section and t in ("bulleted_list_item", "numbered_list_item"):
             rts = _safe(b[t]["rich_text"])
             text = _plain(rts).strip()
-            href = next((rt.get("href") for rt in rts if rt.get("href")), None)
+            href = next((rt.get("href") for rt in rts if re.match(r"https?://", rt.get("href") or "")), None)
             if text and not text.startswith("["):              # skip the template's "[Author — title](link)"
                 found[section].append({"text": text, "href": href})
     return found
@@ -193,9 +195,13 @@ def task_title(page):
     return ns.plain(p["title"]).strip() if p else ""
 
 
-def syllabus(n, tasks_db, project_id, project_slug, out_dir):
+def syllabus(n, tasks_db, project_id, project_slug, out_dir, public_ids):
     tasks = query_all(n, tasks_db, {"filter": {"property": "Core", "relation": {"contains": project_id}}})
     tasks = [t for t in tasks if ns.prop(t, "Status") != "Cancelled" and not t.get("archived") and not t.get("in_trash")]
+    # a task that is also linked to a project that is not public stays out (it may be work)
+    mixed = [t for t in tasks if any(c not in public_ids for c in (pval(t, "Core") or []))]
+    stats["tasks_linked_to_private"] = stats.get("tasks_linked_to_private", 0) + len(mixed)
+    tasks = [t for t in tasks if t not in mixed]
     by_id = {t["id"].replace("-", ""): t for t in tasks}
     notes = 0
 
@@ -291,8 +297,8 @@ def main():
     if not token:
         sys.exit("NOTION_TOKEN is not set")
     out = Path(a.out).resolve()
-    if (ns.ROOT in out.parents or out == ns.ROOT) and not os.environ.get("CORE_SYNC_ALLOW_REPO"):
-        sys.exit("refusing to write inside the repo before #40 (image metadata) is fixed")
+    if out == ns.ROOT or out in ns.ROOT.parents:
+        sys.exit("--out must be a folder of its own")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -323,7 +329,7 @@ def main():
     for r in public:
         pid = r["id"].replace("-", "")
         title = ns.prop(r, "Name") or "untitled"
-        slug = ns.slugify(title, pid)
+        slug = ns.slugify(title.replace("++", "pp").replace("#", "sharp"), pid)   # "C++" → cpp, not "c"
         area = None
         for aid in pval(r, "Area") or []:
             try:
@@ -332,7 +338,7 @@ def main():
                 area = None
             break
         try:
-            groups, tc, nc = syllabus(n, tasks_db, r["id"], slug, out)
+            groups, tc, nc = syllabus(n, tasks_db, r["id"], slug, out, {x["id"].replace("-", "") for x in public})
         except RuntimeError as e:
             code = re.search(r"API (\d+)", str(e))
             print(f"::warning title=core::tasks not readable (HTTP {code.group(1) if code else '?'}) → share Tasks DB with the integration")

@@ -10,6 +10,7 @@ on:
     paths:
       - "scripts/core_sync.py"
       - "scripts/notion_sync.py"
+      - "src/**"
       - ".github/workflows/core-dry-run.yml"
   workflow_dispatch:
 
@@ -41,6 +42,22 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: python3 scripts/core_sync.py --out "$RUNNER_TEMP/core" --check
 
+      # build the site with the real data (nothing is uploaded or deployed): a page that breaks
+      # on real data shows here, not after the merge
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the site with that data
+        run: |
+          cp -r "$RUNNER_TEMP/core" core
+          python3 scripts/build_til_index.py > /dev/null
+          python3 scripts/build_collection_index.py > /dev/null
+          npm ci --no-audit --no-fund > /dev/null
+          npx astro build --silent
+          echo "core pages: $(find dist/stl/core -name '*.html' | wc -l) file(s)"
+
       - name: Remove the output
         if: always()
-        run: rm -rf "$RUNNER_TEMP/core"
+        run: rm -rf "$RUNNER_TEMP/core" core dist

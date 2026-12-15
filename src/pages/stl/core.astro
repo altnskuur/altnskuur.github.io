@@ -1,10 +1,12 @@
 ---
 // altnskuur.com/stl/core  →  core sekmesi (varsayılan: /stl buraya gelir)
+// Projeler: Notion Core DB → scripts/core_sync.py → core/index.json (bkz. src/components/Core.astro)
 import Base from '../../layouts/Base.astro';
 import Tabs from '../../components/Tabs.astro';
+import Core from '../../components/Core.astro';
 ---
-<Base active="stl" title="standard technical library · Uğur Altınışık">
+<Base active="stl" title="standard technical library · Uğur Altınışık" description="what i'm working on: courses and projects by quarter, with my notes from each.">
   <h1 class="handle">standard technical library</h1>
   <Tabs page="stl" current="core" />
-  <section class="block"><p class="note">coming soon.</p></section>
+  <Core />
 </Base>

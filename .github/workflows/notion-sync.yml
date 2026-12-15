@@ -1,7 +1,7 @@
 # Copies "Published" pages from the Notion Knowledge DB into knowledge/ and
 # "Sended" pages from the Notion Feed DB into til/ and the Collection DB into
-# collection/, commits them to main,
-# then redeploys the site (only when something changed).
+# collection/, the Core DB projects page data into core/ (scripts/core_sync.py),
+# commits them to main, then redeploys the site (only when something changed).
 name: Sync Notion
 
 on:
@@ -21,21 +21,35 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # pinned to commit SHAs / versions: this job holds the Notion token
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           ref: main
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests==2.34.2 pillow==13.0.0
 
       - name: Pull pages from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: python3 scripts/notion_sync.py
+
+      # Core: written into a temp folder and checked for private traces first.
+      # Only a clean result replaces core/; otherwise core/ stays as it was and the run shows a warning.
+      - name: Pull Core projects from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if python3 scripts/core_sync.py --out "$RUNNER_TEMP/core" --check; then
+            rm -rf core && cp -r "$RUNNER_TEMP/core" core
+          else
+            echo "::warning title=core sync skipped::core/ was left as it was (see the counts above)"
+          fi
+          rm -rf "$RUNNER_TEMP/core"
 
       - name: Commit changes
         id: commit
@@ -43,6 +57,7 @@ jobs:
           git config user.name  "notion-sync[bot]"
           git config user.email "notion-sync@users.noreply.github.com"
           git add knowledge til collection
+          if [ -d core ]; then git add -A core; fi
           if git diff --cached --quiet; then
             echo "Nothing changed in Notion."
             echo "changed=false" >> "$GITHUB_OUTPUT"
