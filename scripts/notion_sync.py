@@ -22,6 +22,10 @@ Only pages whose Status is "Published" are copied. For each one we write
   knowledge/assets/<page-id>/...      images (Notion image links expire, so we download them)
   knowledge/index.json                list of pages + their properties (the website reads this)
 
+The Domain decides the tab: stl → knowledge or records → journal (src/data/domains.json,
+read by the website). A Domain that is not in that file still shows, under stl → knowledge,
+and this script prints a warning.
+
 Pages that are no longer "Published" are removed on the next run.
 
 Needs two environment variables (set them as GitHub Actions secrets):
@@ -57,6 +61,7 @@ TIL_PERSONAL = {"Log", "Cultural", "Life/Ops", "Social"}
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "knowledge"
+DOMAINS = ROOT / "src" / "data" / "domains.json"
 ASSETS = OUT / "assets"
 TIL_OUT = ROOT / "til"
 TIL_ASSETS = TIL_OUT / "assets"
@@ -387,6 +392,13 @@ def sync_knowledge(n):
         if f.name not in keep:
             f.unlink()
             print(f"  ✗ removed {f.name}")
+
+    # sub-pages follow their parent's tab, so only the top pages need a known Domain
+    known = {d for group in json.loads(DOMAINS.read_text(encoding="utf-8")).values() for d in group}
+    lost = [f"{i['title']} ({i['domain'] or 'no domain'})" for i in items
+            if not i["parent"] and (i["domain"] or "").lower() not in known]
+    if lost:
+        print(f"::warning title=knowledge::{len(lost)} page(s) with no known Domain are listed under stl: {', '.join(lost)[:300]}")
 
     items.sort(key=lambda i: (i["domain"] or "~", [t.lower() for t in i["path"]], i["title"].lower()))
     index = {"items": items}                  # no timestamp, so unchanged content = no new commit

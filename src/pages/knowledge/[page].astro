@@ -8,7 +8,7 @@ import { loadKnowledge, knowledgePanelItems } from '../../lib/knowledge';
 import 'katex/dist/katex.min.css';
 
 export function getStaticPaths() {
-  return loadKnowledge().items.map((it) => ({
+  return loadKnowledge().items.filter((it) => it.section === 'knowledge').map((it) => ({
     params: { page: it.url.replace('/knowledge/', '') },
     props: { slug: it.slug },
   }));
@@ -18,8 +18,8 @@ const kn = loadKnowledge();
 const it = kn.bySlug[slug];
 ---
 <Base active="stl" title={`${it.title} · Uğur Altınışık`} description={it.summary || `${it.title}: a note from my knowledge library.`}
-      panelItems={knowledgePanelItems(kn)} panelOpen={`kn-${slug}`}>
+      panelItems={knowledgePanelItems(kn, 'knowledge')} panelOpen={`kn-${slug}`}>
   <h1 class="handle">standard technical library</h1>
   <Tabs page="stl" current="knowledge" />
-  <KnowledgeTree openSlug={slug} />
+  <KnowledgeTree section="knowledge" openSlug={slug} />
 </Base>

@@ -139,11 +139,12 @@
                     core: {
                         'core.md': "# core\n\nthe projects page is not in the terminal yet. coming soon.\nuntil then it lives in the ui: altnskuur.com/stl/core\n\n(type 'open' here)"
                     },
-                    knowledge: lazy(loadKnowledgeDir),
+                    knowledge: lazy(() => loadKnowledgeDir(false)),
                     til: lazy(() => loadTilDir(e => e.technical))
                 },
                 records: {
                     collection: lazy(loadCollectionDir),
+                    journal: lazy(() => loadKnowledgeDir(true)),
                     til: lazy(() => loadTilDir(e => e.personal !== false))
                 },
                 pickups: {
@@ -161,7 +162,7 @@
             const UI_OF = {
                 '': '/hello/brief', 'hello-world': '/hello/brief',
                 stl: '/stl/core', 'stl/core': '/stl/core', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
-                records: '/records/collection', 'records/collection': '/records/collection', 'records/til': '/records/til',
+                records: '/records/collection', 'records/collection': '/records/collection', 'records/journal': '/records/journal', 'records/til': '/records/til',
                 pickups: '/pickups/follow', cv: '/cv/short', 'say-hello': '/say-hello'
             };
             let cwd = '~';   // '~' or a folder path from FS, like 'stl/knowledge'
@@ -199,9 +200,15 @@
                 const day = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase();
                 return iso.length > 10 ? day + ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : day;
             }
-            async function loadKnowledgeDir() {
+            // one list, two folders: stl/knowledge and records/journal. same rule as the ui (src/lib/knowledge.ts):
+            // a sub-page stays with its topmost parent; the domain list comes from src/data/domains.json at build time
+            const JOURNAL_DOMAINS = /*@journal-domains@*/"".split(',');
+            async function loadKnowledgeDir(journal) {
                 const dir = {};
-                ((await getJson('knowledge/index.json')).items || []).forEach(it => {
+                const items = (await getJson('knowledge/index.json')).items || [];
+                const byId = Object.fromEntries(items.map(it => [it.id, it]));
+                const top = it => { while (byId[it.parent]) it = byId[it.parent]; return it; };
+                items.filter(it => JOURNAL_DOMAINS.includes((top(it).domain || '').toLowerCase()) === journal).forEach(it => {
                     dir[uniqueName(dir, slug(it.title) + '.md')] = async () => {
                         const body = await getText(it.file);
                         const crumbs = (it.path || []).concat(it.title).join(' › ');
@@ -441,6 +448,7 @@
                 knowledge() { go('/stl/knowledge', 'stl → knowledge'); },
                 til() { go('/stl/til', 'stl → today i learned'); },
                 records() { go('/records/collection', 'records'); },
+                journal() { go('/records/journal', 'records → journal'); },
                 pickups() { go('/pickups/follow', 'pickups'); },
                 'say-hello'() { go('/say-hello', "say 'hello altnskuur!'"); },
                 links() { go('/pickups/links', 'pickups → links i liked'); },
@@ -549,7 +557,7 @@
                     }
                     if (commands.open(args) !== null) { misses = 0; return; }
                     const target = arg.replace(/^[./\\]+/, '').replace(/\.html$/, '').toLowerCase();
-                    if (PAGES.includes(target) || ['core', 'knowledge', 'til', 'links'].includes(target)) { misses = 0; return commands[target](); }
+                    if (PAGES.includes(target) || ['core', 'knowledge', 'journal', 'til', 'links'].includes(target)) { misses = 0; return commands[target](); }
                     if (target === 'ui' || target === 'portfolio' || target === 'hello') { misses = 0; return commands.ui(); }
                     misses++;
                     return print('bash: ' + esc(key) + ': ' + esc(arg) + ': no such file or directory' + (misses > 1 ? ". that's " + misses + ' misses in a row.' : ''), 'err');

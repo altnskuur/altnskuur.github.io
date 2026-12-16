@@ -4,15 +4,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import katex from 'katex';
+import domains from '../data/domains.json';
 
 export type KnItem = {
   id: string; slug: string; title: string; parent: string | null; path: string[];
   domain: string | null; summary: string | null; confidence?: string | null; updated: string; edited: string; file: string;
-  url: string;          // /knowledge/<adres>
+  url: string;          // /knowledge/<adres> ya da /journal/<adres>
+  section: Section;     // hangi sekmede listelenir (aşağıya bak)
   _latest: string;      // altındakilerden en yeni düzenleme (sıralama için)
 };
 
 const ROOT = process.cwd();
+
+// Notion'daki tek Knowledge DB sitede iki sekmeye ayrılır (src/data/domains.json):
+//   knowledge → stl: teknik alanlar    journal → records: hayat yazıları
+// Ağaç bölünmesin diye alt sayfalar en üstteki yayınlanmış sayfanın sekmesinde durur.
+// Alanı boş ya da listede olmayan sayfa knowledge'da "other" / kendi adıyla görünür.
+export type Section = 'knowledge' | 'journal';
+export const SECTIONS: Record<Section, { list: string; base: string }> = {
+  knowledge: { list: '/stl/knowledge', base: '/knowledge/' },
+  journal: { list: '/records/journal', base: '/journal/' },
+};
+const sectionOfDomain = (d: string | null): Section =>
+  domains.journal.includes((d || '').toLowerCase()) ? 'journal' : 'knowledge';
 
 export function loadKnowledge() {
   let items: KnItem[] = [];
@@ -24,7 +38,6 @@ export function loadKnowledge() {
   const short = (s: string) => s.replace(/-[0-9a-f]{8}$/, '');
   const count: Record<string, number> = {};
   items.forEach((it) => { count[short(it.slug)] = (count[short(it.slug)] || 0) + 1; });
-  items.forEach((it) => { it.url = '/knowledge/' + (count[short(it.slug)] > 1 ? it.slug : short(it.slug)); });
 
   const byId: Record<string, KnItem> = {}, bySlug: Record<string, KnItem> = {}, kids: Record<string, KnItem[]> = {};
   items.forEach((it) => { byId[it.id] = it; bySlug[it.slug] = it; });
@@ -32,18 +45,24 @@ export function loadKnowledge() {
     const p = it.parent && byId[it.parent] ? it.parent : 'root';
     (kids[p] = kids[p] || []).push(it);
   });
+  const place = (it: KnItem, section: Section) => {
+    it.section = section;
+    it.url = SECTIONS[section].base + (count[short(it.slug)] > 1 ? it.slug : short(it.slug));
+    (kids[it.id] || []).forEach((c) => place(c, section));
+  };
+  (kids.root || []).forEach((it) => place(it, sectionOfDomain(it.domain)));
   // en yeni üstte: bir üst sayfa, altındaki herhangi bir şey düzenlendiğinde "düzenlenmiş" sayılır
   const editedOf = (it: KnItem) => it.edited || it.updated || '';
   const latest = (it: KnItem): string => [editedOf(it), ...(kids[it.id] || []).map(latest)].sort().pop()!;
   items.forEach((it) => { it._latest = latest(it); });
   Object.values(kids).forEach((list) => list.sort((a, b) => b._latest.localeCompare(a._latest)));
 
-  // alan (domain) grupları, en yeni grup üstte
-  const groups: { name: string; items: KnItem[] }[] = [];
+  // alan (domain) grupları, en yeni grup üstte; her grup tek bir sekmeye ait
+  const groups: { name: string; section: Section; items: KnItem[] }[] = [];
   (kids.root || []).forEach((it) => {
     const d = (it.domain || 'other').toLowerCase();
     let g = groups.find((x) => x.name === d);
-    if (!g) groups.push((g = { name: d, items: [] }));
+    if (!g) groups.push((g = { name: d, section: it.section, items: [] }));
     g.items.push(it);
   });
 
@@ -125,12 +144,12 @@ export function narrowMeta(kn: Kn, it: KnItem) {
   return `<div class="kn-meta-inline">${propsHtml(knowledgeProps(it))}${it.summary ? `<p>${esc(it.summary)}</p>` : ''}${subPagesHtml(kn, it)}</div>`;
 }
 
-// her knowledge sayfası için sağ panel kartı (eski sayfadaki ITEMS['kn-…'] ile aynı)
-export function knowledgePanelItems(kn: Kn) {
-  return Object.fromEntries(kn.items.map((it) => [`kn-${it.slug}`, {
+// bir sekmedeki her sayfa için sağ panel kartı (eski sayfadaki ITEMS['kn-…'] ile aynı)
+export function knowledgePanelItems(kn: Kn, section: Section) {
+  return Object.fromEntries(kn.items.filter((it) => it.section === section).map((it) => [`kn-${it.slug}`, {
     kn: it.slug,
     url: it.url,
-    kicker: ['knowledge', ...(it.path || [])].map(esc).join(' › '),
+    kicker: [section, ...(it.path || [])].map(esc).join(' › '),
     title: esc(it.title),
     props: knowledgeProps(it),
     body: (it.summary ? `<p>${esc(it.summary)}</p>` : '<p class="note">no summary yet.</p>') +

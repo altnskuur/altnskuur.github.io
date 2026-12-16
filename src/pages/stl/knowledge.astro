@@ -1,14 +1,14 @@
 ---
-// altnskuur.com/stl/knowledge  →  knowledge kütüphanesi (Notion Knowledge DB → knowledge/)
+// altnskuur.com/stl/knowledge  →  knowledge kütüphanesi (Notion Knowledge DB'nin teknik alanları → knowledge/)
 import Base from '../../layouts/Base.astro';
 import Tabs from '../../components/Tabs.astro';
 import KnowledgeTree from '../../components/KnowledgeTree.astro';
 import { loadKnowledge, knowledgePanelItems } from '../../lib/knowledge';
 import 'katex/dist/katex.min.css';   // formüller (MD5 sayfası gibi)
-const panelItems = knowledgePanelItems(loadKnowledge());
+const panelItems = knowledgePanelItems(loadKnowledge(), 'knowledge');
 ---
 <Base active="stl" title="knowledge · Uğur Altınışık" description="my knowledge library: notes on c++, protocols, operating systems and more." panelItems={panelItems}>
   <h1 class="handle">standard technical library</h1>
   <Tabs page="stl" current="knowledge" />
-  <KnowledgeTree />
+  <KnowledgeTree section="knowledge" />
 </Base>

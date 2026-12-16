@@ -68,6 +68,11 @@
         "/records/collection"
       ],
       [
+        "journal",
+        "journal",
+        "/records/journal"
+      ],
+      [
         "til",
         "today i learned",
         "/records/til"

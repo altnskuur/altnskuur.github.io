@@ -1,14 +1,15 @@
 ---
-// stl → knowledge: Notion tarzı ağaç. Eski sayfadaki görünüm ve davranışın aynısı:
+// stl → knowledge ve records → journal: Notion tarzı ağaç (section hangisi olduğunu söyler). Eski sayfadaki görünüm ve davranışın aynısı:
 // - ▸ ok sadece alt sayfaları gösterir/gizler
 // - başlığa tıklayınca metin başlığın altında açılır, detaylar (özet, alt sayfalar) sağ panelde
 // - aynı başlığa tekrar tıklamak (ya da panelde ×) kapatır
-// Fark: her sayfanın gerçek bir adresi var (/knowledge/<adres>) — o adres, bu listenin o sayfa açık halidir.
+// Fark: her sayfanın gerçek bir adresi var (/knowledge/<adres>, /journal/<adres>) — o adres, bu listenin o sayfa açık halidir.
 // Script varsa sayfa yenilenmez: metin arka planda o adresten alınır, adres çubuğu güncellenir.
-import { loadKnowledge, articleHtml, narrowMeta, prettyDate, type KnItem } from '../lib/knowledge';
-interface Props { openSlug?: string }
-const { openSlug } = Astro.props;
+import { loadKnowledge, articleHtml, narrowMeta, prettyDate, SECTIONS, type KnItem, type Section } from '../lib/knowledge';
+interface Props { section: Section; openSlug?: string }
+const { section, openSlug } = Astro.props;
 const kn = loadKnowledge();
+const groups = kn.groups.filter((g) => g.section === section);
 const open = openSlug ? kn.bySlug[openSlug] : undefined;
 const expanded = new Set(open ? kn.ancestorsOf(open).map((a) => a.slug) : []);
 const CARET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
@@ -35,15 +36,15 @@ function nodeHtml(it: KnItem, lvl: number): string {
       ${children.length ? `<ul class="kn-children"${isOpen ? '' : ' hidden'}>${children.map((c) => nodeHtml(c, lvl + 1)).join('')}</ul>` : ''}
     </li>`;
 }
-const html = kn.groups.length
-  ? kn.groups.map((g) => `
+const html = groups.length
+  ? groups.map((g) => `
       <section class="block">
         <h2>${g.name}</h2>
         <ul class="kn-tree">${g.items.map((it) => nodeHtml(it, 0)).join('')}</ul>
       </section>`).join('')
   : '<p class="note">coming soon.</p>';
 ---
-<div id="kn-list" data-list="/stl/knowledge" set:html={html}></div>
+<div id="kn-list" data-list={SECTIONS[section].list} set:html={html}></div>
 
 <script is:inline>
   {
