@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "id": "438945c9dc4380aa803cfbd8cd9b84b9",
+      "slug": "hardware-bootstrapping-and-discovery-438945c9",
+      "title": "Hardware Bootstrapping and Discovery",
+      "parent": null,
+      "path": [],
+      "domain": "Hardware",
+      "summary": "How a computer gets from power-on to a kernel that knows its hardware: chip business models, discoverable vs described hardware, the x86 and ARM boot chains (BL1 to BL33), and the handoff to Linux.",
+      "confidence": "Advanced",
+      "updated": "2026-12-16",
+      "edited": "2026-12-16T14:25:00.000Z",
+      "file": "knowledge/hardware-bootstrapping-and-discovery-438945c9.md"
+    },
+    {
       "id": "3d5945c9dc4380ca9db5eb2f14e029dd",
       "slug": "c-flash-cards-3d5945c9",
       "title": "C++ Flash Cards",
