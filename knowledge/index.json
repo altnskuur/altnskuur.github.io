@@ -10,7 +10,7 @@
       "summary": "How a computer gets from power-on to a kernel that knows its hardware: chip business models, discoverable vs described hardware, the x86 and ARM boot chains (BL1 to BL33), and the handoff to Linux.",
       "confidence": "Advanced",
       "updated": "2026-12-16",
-      "edited": "2026-12-16T15:30:00.000Z",
+      "edited": "2026-12-16T15:46:00.000Z",
       "file": "knowledge/hardware-bootstrapping-and-discovery-438945c9.md"
     },
     {
@@ -173,6 +173,21 @@
       "updated": "2026-10-17",
       "edited": "2026-10-17T19:00:00.000Z",
       "file": "knowledge/std-vector-3f3945c9.md"
+    },
+    {
+      "id": "438945c9dc438039abf0ec23d90231e3",
+      "slug": "04-the-arm-boot-chain-438945c9",
+      "title": "04 - The ARM Boot Chain",
+      "parent": "438945c9dc4380aa803cfbd8cd9b84b9",
+      "path": [
+        "Hardware Bootstrapping and Discovery"
+      ],
+      "domain": "Systems",
+      "summary": "The ARM boot chain stage by stage, from BootROM (BL1) through BL2, the BL31 secure monitor and OP-TEE (BL32) to U-Boot (BL33), with exception levels, TrustZone, secure boot and the handoff to Linux.",
+      "confidence": "Intermediate",
+      "updated": "2026-12-16",
+      "edited": "2026-12-16T19:27:00.000Z",
+      "file": "knowledge/04-the-arm-boot-chain-438945c9.md"
     }
   ]
 }
