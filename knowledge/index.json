@@ -10,8 +10,38 @@
       "summary": "How a computer gets from power-on to a kernel that knows its hardware: chip business models, discoverable vs described hardware, the x86 and ARM boot chains (BL1 to BL33), and the handoff to Linux.",
       "confidence": "Advanced",
       "updated": "2026-12-16",
-      "edited": "2026-12-16T14:25:00.000Z",
+      "edited": "2026-12-16T15:30:00.000Z",
       "file": "knowledge/hardware-bootstrapping-and-discovery-438945c9.md"
+    },
+    {
+      "id": "438945c9dc4380238927f5d97437fc7d",
+      "slug": "01-the-silicon-business-model-438945c9",
+      "title": "01 - The Silicon Business Model",
+      "parent": "438945c9dc4380aa803cfbd8cd9b84b9",
+      "path": [
+        "Hardware Bootstrapping and Discovery"
+      ],
+      "domain": "Hardware",
+      "summary": "Why x86 is one standard platform while every Arm SoC is unique, and the levels from silicon to product: SoC, SiP, SoM and SBC.",
+      "confidence": "Advanced",
+      "updated": "2026-12-16",
+      "edited": "2026-12-16T15:29:00.000Z",
+      "file": "knowledge/01-the-silicon-business-model-438945c9.md"
+    },
+    {
+      "id": "438945c9dc43805aacd7c7a0b7fb1b08",
+      "slug": "02-discoverable-vs-non-discoverable-hardware-438945c9",
+      "title": "02 - Discoverable vs Non-Discoverable Hardware",
+      "parent": "438945c9dc4380aa803cfbd8cd9b84b9",
+      "path": [
+        "Hardware Bootstrapping and Discovery"
+      ],
+      "domain": "Hardware",
+      "summary": "Which hardware identifies itself (PCIe, USB) and which must be described to the OS (memory-mapped peripherals, I2C, SPI, GPIO), and what even x86 still describes through ACPI.",
+      "confidence": "Advanced",
+      "updated": "2026-12-16",
+      "edited": "2026-12-16T15:29:00.000Z",
+      "file": "knowledge/02-discoverable-vs-non-discoverable-hardware-438945c9.md"
     },
     {
       "id": "3d5945c9dc4380ca9db5eb2f14e029dd",
