@@ -161,9 +161,84 @@ The SSD has its own DRAM chip next to the controller, usually about 1 GB per 1 T
 
 ### Host Request Queue
 
+The Host Request Queue is the part of the SSD's DRAM where commands wait after the HIL receives them and before the FTL handles them. It is a **work queue**, not a cache. It holds commands such as "read 8 sectors from LBA 1000" or "write 16 sectors to LBA 2000". It does not hold the user data itself.
+
+The HIL fetches these commands from the host (in NVMe, from submission queues in host memory) and puts them here.
+
+What One Entry Holds
+
+- Direction: read, write or trim
+- Start logical address (LBA) and size
+- Where the data sits or must go in host memory (for the DMA transfer)
+- Bookkeeping: command ID, which host queue it came from, status
+
+Why the Queue Exists
+
+- **Commands arrive faster than flash can serve them.** A read takes ~50 µs and a program a few hundred µs, while the host can send thousands of commands in that time. The queue absorbs the burst.
+- **It enables parallelism.** With many pending commands in view, the controller can spread them across idle channels and dies. A deeper queue means more chips busy at once.
+- **It enables reordering.** The controller does not have to serve commands in arrival order. For example, it can put reads ahead of writes, because a host usually waits on reads.
+
+This is like a command FIFO in front of a slow peripheral in embedded work, except the consumer can pick entries out of order.
+
 ### Write Buffer
 
+The write buffer is the part of the SSD's DRAM that holds user data from write requests until it is programmed into flash.
+
+Why It Exists
+
+- **Latency hiding:** a NAND page program takes hundreds of µs to a few ms, while a DRAM write takes ns. The SSD can report the write as done as soon as the data is in the buffer, so the host does not wait for flash.
+- **Size mismatch:** the host often writes 4 KiB, but a flash page is 16 KiB, and multi-plane programs are even bigger. The buffer collects small writes until a full page or stripe is ready, then programs them together.
+- **Parallelism:** with enough buffered data, the controller can program many dies and channels at once.
+- **Overwrite absorption:** if the same LBA is written again while it is still in the buffer, only the newest version reaches flash. This means fewer flash writes and less wear.
+- **Read hits:** a read for data that is still in the buffer is served from DRAM.
+
+The Risk: Power Loss
+
+Data in the buffer is volatile. A sudden power cut would lose writes that the SSD has already reported as done.
+
+- **Enterprise SSDs:** use power-loss protection (PLP). Capacitors give the drive enough energy to flush the buffer to flash.
+- **Client SSDs:** usually keep the buffer small and rely on the host to send a Flush command or use FUA (Force Unit Access).
+
+This works like a UART TX ring buffer in front of a slow peripheral, or page-aligned write batching in front of a slow flash driver.
+
+Buffer flushes feed into how the FTL allocates pages, how GC behaves and how evenly blocks wear. These come back in later lectures.
+
 ### Logical-to-Physical Mappings
+
+The L2P mapping is the table in the SSD's DRAM that answers one question: "For this host LBA, where is the data physically in flash?" An entry gives the physical location: channel, die, plane, block and page.
+
+Why It Is Needed
+
+Flash cannot overwrite a page in place. It must be erased first, and erase works only on whole blocks. So when the host rewrites an LBA, the SSD:
+
+1. Writes the new data to a fresh page.
+2. Updates the table to point to that page.
+3. Marks the old page as invalid.
+
+The data keeps moving, but the host always sees the same LBA. This indirection is the core job of the FTL.
+
+How It Is Used
+
+- **Read:** look up the LBA in the table, then read that physical page.
+- **Write:** pick a free page, program it, update the entry and invalidate the old page.
+- **GC and wear leveling:** they also move data, and each move is just another table update.
+
+Granularity and Size
+
+- Most SSDs use **page-level mapping**, with one entry per 4 KiB. It is the most flexible option.
+- Each entry is about 4 bytes, so the table needs about 1 MB of DRAM per 1 GB of flash (see the "Why 1 GB per 1 TB?" calculation above). This is why L2P is usually the largest part of the DRAM.
+- Block-level or hybrid mapping uses far less memory but performs worse on random writes. This comes later in the address translation lecture.
+
+When DRAM Is Too Small
+
+- **Partial caching (e.g. DFTL):** the full table lives in flash, and only the hot entries are kept in DRAM.
+- **DRAM-less SSDs:** borrow host memory through NVMe HMB (Host Memory Buffer).
+
+Durability
+
+The table is in volatile DRAM, so the SSD writes it back to flash periodically and rebuilds it after power loss. This ties into the next part, metadata.
+
+This works like an MMU page table. The host's LBA is the virtual address, the flash page is the physical address, and the FTL remaps freely without the host noticing.
 
 ### Metadata (e.g. P/E Cycles)
 
