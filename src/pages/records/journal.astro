@@ -1,0 +1,14 @@
+---
+// altnskuur.com/records/journal  →  hayat yazıları (Notion Knowledge DB'nin diğer alanları: src/data/domains.json)
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import KnowledgeTree from '../../components/KnowledgeTree.astro';
+import { loadKnowledge, knowledgePanelItems } from '../../lib/knowledge';
+import 'katex/dist/katex.min.css';
+const panelItems = knowledgePanelItems(loadKnowledge(), 'journal');
+---
+<Base active="records" title="journal · Uğur Altınışık" description="bits of my life: travel, culture, languages and everyday life." panelItems={panelItems}>
+  <h1 class="handle">bits of my life</h1>
+  <Tabs page="records" current="journal" />
+  <KnowledgeTree section="journal" />
+</Base>

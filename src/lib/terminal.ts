@@ -9,6 +9,7 @@ import path from 'node:path';
 import template from '../terminal/index.html?raw';
 import site from '../data/site.json';
 import panel from '../data/panel.json';
+import domains from '../data/domains.json';
 
 const data = (name: string) => fs.readFileSync(path.join(process.cwd(), 'src/data', name), 'utf8');
 
@@ -41,6 +42,7 @@ function fill(html: string, marker: string, value: string) {
 export function terminalPage(kind: 'home' | '404') {
   let html = template;
   for (const [name, text] of Object.entries(terminalFiles())) html = fill(html, `/*@${name}@*/""`, text);
+  html = fill(html, '/*@journal-domains@*/""', domains.journal.join(','));
   if (kind === '404') {
     if (html.split('<html lang="en">').length !== 2) throw new Error('terminal: <html lang="en"> not found in src/terminal/index.html');
     html = html.replace('<html lang="en">', '<html lang="en" data-page="404">');

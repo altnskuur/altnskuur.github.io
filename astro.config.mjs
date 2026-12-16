@@ -15,6 +15,7 @@ export default defineConfig({
     '/pickups': '/pickups/follow',
     '/cv': '/cv/short',
     '/knowledge': '/stl/knowledge',
+    '/journal': '/records/journal',
     '/til': '/stl/til',
   },
 });
