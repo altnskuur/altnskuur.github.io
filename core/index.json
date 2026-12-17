@@ -443,7 +443,7 @@
       "progress": 0,
       "summary": "NAND flash-based SSDs are the standard storage device in modern systems, offering far higher I/O performance than HDDs at a lower cost per bit than emerging NVM. Flash has awkward traits (erase-before-write, limited P/E endurance, large page/block operation units), so the SSD firmware, the Flash Translation Layer (FTL), hides them through address translation, garbage collection, wear leveling and I/O scheduling. This course covers how a modern SSD is organized and operates, from the NAND flash devices up to the FTL management tasks, and touches on emerging memories such as PCM and 3D XPoint. Hands-on work uses MQSim, a state-of-the-art SSD simulator, to model and evaluate SSD designs.",
       "url": null,
-      "edited": "2026-12-15T08:30:00.000Z",
+      "edited": "2026-12-17T05:24:00.000Z",
       "knowledge": [],
       "reading": [],
       "watching": [],
