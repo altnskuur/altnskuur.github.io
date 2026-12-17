@@ -1,3 +1,5 @@
+---
+
 Before an operating system can use a device, it needs to know three things: that the device exists, where its registers are, and which interrupt it raises. It also needs to know what kind of device it is, so it can pick the right driver.
 
 Hardware splits into two groups here. Some devices can be asked, and they answer with their own identity. Others cannot be asked at all, so the OS must be told about them in advance. This single distinction explains most of the rest of this post.

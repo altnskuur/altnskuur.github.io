@@ -8,9 +8,9 @@
       "path": [],
       "domain": "Hardware",
       "summary": "How a computer gets from power-on to a kernel that knows its hardware: chip business models, discoverable vs described hardware, the x86 and ARM boot chains (BL1 to BL33), and the handoff to Linux.",
-      "confidence": "Advanced",
-      "updated": "2026-12-16",
-      "edited": "2026-12-16T15:46:00.000Z",
+      "confidence": "Intermediate",
+      "updated": "2026-12-17",
+      "edited": "2026-12-17T12:10:00.000Z",
       "file": "knowledge/hardware-bootstrapping-and-discovery-438945c9.md"
     },
     {
@@ -23,9 +23,9 @@
       ],
       "domain": "Hardware",
       "summary": "Why x86 is one standard platform while every Arm SoC is unique, and the levels from silicon to product: SoC, SiP, SoM and SBC.",
-      "confidence": "Advanced",
-      "updated": "2026-12-16",
-      "edited": "2026-12-16T15:29:00.000Z",
+      "confidence": "Intermediate",
+      "updated": "2026-12-17",
+      "edited": "2026-12-17T12:10:00.000Z",
       "file": "knowledge/01-the-silicon-business-model-438945c9.md"
     },
     {
@@ -38,9 +38,9 @@
       ],
       "domain": "Hardware",
       "summary": "Which hardware identifies itself (PCIe, USB) and which must be described to the OS (memory-mapped peripherals, I2C, SPI, GPIO), and what even x86 still describes through ACPI.",
-      "confidence": "Advanced",
-      "updated": "2026-12-16",
-      "edited": "2026-12-16T15:29:00.000Z",
+      "confidence": "Intermediate",
+      "updated": "2026-12-17",
+      "edited": "2026-12-17T12:10:00.000Z",
       "file": "knowledge/02-discoverable-vs-non-discoverable-hardware-438945c9.md"
     },
     {
@@ -185,9 +185,39 @@
       "domain": "Systems",
       "summary": "The ARM boot chain stage by stage, from BootROM (BL1) through BL2, the BL31 secure monitor and OP-TEE (BL32) to U-Boot (BL33), with exception levels, TrustZone, secure boot and the handoff to Linux.",
       "confidence": "Intermediate",
-      "updated": "2026-12-16",
-      "edited": "2026-12-16T19:27:00.000Z",
+      "updated": "2026-12-17",
+      "edited": "2026-12-17T11:12:00.000Z",
       "file": "knowledge/04-the-arm-boot-chain-438945c9.md"
+    },
+    {
+      "id": "438945c9dc438019a2edcac65ae2f775",
+      "slug": "05-the-bsp-board-support-package-438945c9",
+      "title": "05 - The BSP - Board Support Package",
+      "parent": "438945c9dc4380aa803cfbd8cd9b84b9",
+      "path": [
+        "Hardware Bootstrapping and Discovery"
+      ],
+      "domain": "Systems",
+      "summary": "What a Board Support Package contains, who provides it, how it is ported to a custom board, vendor kernel vs mainline, and how it is built with a vendor build tool or Yocto.",
+      "confidence": "Novice",
+      "updated": "2026-12-17",
+      "edited": "2026-12-17T13:12:00.000Z",
+      "file": "knowledge/05-the-bsp-board-support-package-438945c9.md"
+    },
+    {
+      "id": "438945c9dc43800aaeb6fd49c0f4519a",
+      "slug": "06-device-tree-438945c9",
+      "title": "06 - Device Tree",
+      "parent": "438945c9dc4380aa803cfbd8cd9b84b9",
+      "path": [
+        "Hardware Bootstrapping and Discovery"
+      ],
+      "domain": "Systems",
+      "summary": "How the Device Tree describes non-discoverable hardware: files, syntax, key properties and special nodes, bindings and overlays, the FDT format inside a DTB, how the kernel unflattens it into a live tree, and how drivers are matched and probed.",
+      "confidence": "Novice",
+      "updated": "2026-12-17",
+      "edited": "2026-12-17T13:12:00.000Z",
+      "file": "knowledge/06-device-tree-438945c9.md"
     }
   ]
 }
