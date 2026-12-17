@@ -242,9 +242,60 @@ This works like an MMU page table. The host's LBA is the virtual address, the fl
 
 ### Metadata (e.g. P/E Cycles)
 
+Metadata is the SSD's bookkeeping data. It is what the FTL needs to know *about* the flash, not the user data itself. P/E cycles is one example.
+
+P/E Cycles
+
+A P/E (program/erase) cycle count is a per-block counter. It tells how many times that block has been erased and rewritten.
+
+- Each erase wears the cell oxide a little.
+- A block survives only a limited number of erases before its errors are too high for ECC to fix. Roughly: SLC ~100K, TLC ~3K, QLC 1K or less.
+- So the FTL keeps one counter for every block.
+
+What the FTL Uses It For
+
+- **Wear leveling:** new writes go to blocks with low counts, so no block wears out early.
+- **GC victim choice:** the cleaner can avoid blocks that are already worn.
+- **Reliability tuning:** a worn block may get stronger ECC, more read retries or more frequent refresh.
+- **SMART / lifetime:** the drive reports its remaining life from these counters.
+
+Other Typical FTL Metadata
+
+| Metadata | Purpose |
+|---|---|
+| L2P mapping table | Logical page to physical page (address translation) |
+| Valid page bitmap / count per block | Picks GC victims (fewest valid pages) |
+| P/E count per block | Wear leveling, lifetime |
+| Bad block table | Skips factory and grown bad blocks |
+| Free block pool | Supplies blocks for new writes |
+| Retention timestamps / read counts | Refresh and read-disturb handling |
+
+Durability
+
+The metadata lives in controller DRAM for fast access. It is saved to flash periodically, so it survives power loss, just like the L2P table.
+
+This works like the wear counters in an EEPROM emulation layer or a littlefs/JFFS2 block header, just per block and at SSD scale.
+
 ## Request Handling
 
 ### Write 
+
+1. Host Interface Layer comminicate with the host operating system (recieves & returns requests)
+  - via certain interface (SATA or NVMe)
+    - SATA is older interface
+    - NVMe is newer interface. NVMe can process multiple request at the same time.
+  - **A host I/O request includes:**
+    - Request direction (read or write)
+    - Offset (start sector address)
+    - Size (number of address)
+    - Typically aligned by 4 KiB
+2. Buffering data to write (read from NAND flash memory)
+  - Essentials to reducing write latency
+  - Enables flexible I/O scheduling
+  - Helpful for improving lifetime
+  - Limited size (e.g, tens of MBs)
+    - Needs to ensure data integrity even under sudden power-off
+    - Most DRAM capacity is used for L2P mappings
 
 ### Read
 
@@ -271,3 +322,45 @@ This works like an MMU page table. The host's LBA is the virtual address, the fl
 </details>
 
 # NAND Flash Operation
+
+# Questions
+
+<details>
+<summary>How does a host command reach the HIL (directly, or through the Host Request Queue in SSD DRAM), and how many commands can the HIL handle at once, at most?</summary>
+
+1. Path of a host command
+
+The host talks only to the HIL. It never writes into the SSD's DRAM directly.
+
+1. **Host → HIL:** In NVMe, the host writes the command into a submission queue in its own RAM and rings a doorbell register on the SSD. In SATA, the host's controller sends the command over the link.
+2. **HIL fetches and parses:** The HIL DMAs the command (and write data) across the bus into the SSD.
+3. **HIL → Host Request Queue:** The HIL puts the parsed command into the Host Request Queue in SSD DRAM.
+4. **FTL pulls from the queue:** Data cache management and address translation take requests from there and continue the write/read path.
+
+```javascript
+Host RAM (NVMe SQ) --doorbell--> [HIL] --> Host Request Queue (SSD DRAM) --> FTL
+```
+
+2. How many commands at once
+
+The protocol sets the ceiling:
+
+| Interface | Queues | Commands per queue | Max in flight (spec) |
+|---|---|---|---|
+| SATA / AHCI (NCQ) | 1 | 32 | 32 |
+| NVMe | up to 64K | up to 64K | 64K × 64K ≈ 4 billion |
+| Real NVMe SSDs | typically 8 to 128 | often 32 to 1024 | a few hundred to a few thousand |
+
+3. Real maximum of the HIL
+
+The 64K × 64K NVMe figure is only the spec limit. Real drives are limited by:
+
+- **Controller memory:** each fetched command needs SRAM/DRAM for its state. This caps in-flight commands at a few hundred to a few thousand.
+- **Firmware speed:** the HIL must fetch, parse and dispatch fast enough. High-end drives reach about 1 to 2 million IOPS, so the HIL handles that many commands per second.
+- **Flash parallelism:** more in-flight commands than channels × chips × dies × planes can use does not help; the extra ones just wait in the queue.
+
+**Why NVMe allows so many:** a deep queue of independent requests is what keeps all channels and dies busy. SATA's 32 cannot do that, which is the main reason NVMe is faster.
+
+**Exam answer:** the interface sets the limit (32 for SATA, 64K × 64K for NVMe). **Practical answer:** the controller's memory and speed set it.
+
+</details>
