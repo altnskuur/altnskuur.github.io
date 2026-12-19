@@ -50,10 +50,10 @@
       "parent": null,
       "path": [],
       "domain": "Software",
-      "summary": null,
+      "summary": "Short C++ notes, one concept per page: static members, copy constructors, the explicit and mutable keywords, and the standard library.",
       "confidence": null,
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T18:59:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/c-flash-cards-3d5945c9.md"
     },
     {
@@ -63,10 +63,10 @@
       "parent": null,
       "path": [],
       "domain": "Software",
-      "summary": null,
+      "summary": "MD5 step by step: padding, little-endian byte order, the four rounds and their functions, the K and rotation tables, and the feed-forward, plus why it is broken for security and still useful as a checksum.",
       "confidence": "Intermediate",
-      "updated": "2026-10-18",
-      "edited": "2026-10-18T15:49:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/message-digest-algorithm-md5-3dd945c9.md"
     },
     {
@@ -76,10 +76,10 @@
       "parent": null,
       "path": [],
       "domain": "Software",
-      "summary": null,
+      "summary": "How UART works from the wire up: full-duplex asynchronous links, baud rate and the STM32 BRR register, oversampling, frame structure and parity, hardware error flags, and software checks such as checksum, CRC and ACK/NACK.",
       "confidence": "Intermediate",
-      "updated": "2026-10-18",
-      "edited": "2026-10-18T15:49:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/uart-usart-3e4945c9.md"
     },
     {
@@ -91,10 +91,10 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "summary": null,
+      "summary": "Notes on the C++ standard library, one page per type, starting with std::vector and std::span.",
       "confidence": "Novice",
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T19:00:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/standard-template-library-3f1945c9.md"
     },
     {
@@ -106,10 +106,10 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "summary": null,
+      "summary": "Static members and functions in C++ through an object-counting class: one variable shared by every object, why it is defined outside the class or marked inline, and calling a static function without an object.",
       "confidence": "Novice",
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T19:00:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/static-class-members-and-functions-3d5945c9.md"
     },
     {
@@ -121,10 +121,10 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "summary": null,
+      "summary": "Why passing a copy constructor's parameter by value would call the copy constructor again without end, and how a const reference breaks that loop and protects the original object.",
       "confidence": "Intermediate",
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T19:00:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/why-must-a-copy-constructor-take-a-reference-3d7945c9.md"
     },
     {
@@ -136,10 +136,10 @@
         "C++ Flash Cards"
       ],
       "domain": "Software",
-      "summary": null,
+      "summary": "Two C++ keywords: explicit, which blocks implicit conversions through constructors and conversion operators, and mutable, which lets const objects and lambdas change selected data, with logical vs bitwise constness.",
       "confidence": "Novice",
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T19:00:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/explicit-and-mutable-3d8945c9.md"
     },
     {
@@ -152,10 +152,10 @@
         "Standard Template Library"
       ],
       "domain": "Software",
-      "summary": null,
+      "summary": "std::span (C++20) as a non-owning view over contiguous memory: static vs dynamic extent, element access, iterators, subviews, and reading or changing the underlying bytes with as_bytes and as_writable_bytes.",
       "confidence": "Novice",
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T19:00:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/std-span-3f1945c9.md"
     },
     {
@@ -168,10 +168,10 @@
         "Standard Template Library"
       ],
       "domain": "Software",
-      "summary": null,
+      "summary": "A working reference for std::vector: how it compares with std::array and std::pmr::vector, its member functions, how capacity and reallocation invalidate pointers, and what C++20 changed in comparisons.",
       "confidence": "Novice",
-      "updated": "2026-10-17",
-      "edited": "2026-10-17T19:00:00.000Z",
+      "updated": "2026-12-19",
+      "edited": "2026-12-19T18:41:00.000Z",
       "file": "knowledge/std-vector-3f3945c9.md"
     },
     {
