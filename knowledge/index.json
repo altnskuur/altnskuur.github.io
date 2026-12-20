@@ -138,8 +138,8 @@
       "domain": "Software",
       "summary": "Two C++ keywords: explicit, which blocks implicit conversions through constructors and conversion operators, and mutable, which lets const objects and lambdas change selected data, with logical vs bitwise constness.",
       "confidence": "Novice",
-      "updated": "2026-12-19",
-      "edited": "2026-12-19T18:41:00.000Z",
+      "updated": "2026-12-20",
+      "edited": "2026-12-20T15:26:00.000Z",
       "file": "knowledge/explicit-and-mutable-3d8945c9.md"
     },
     {
