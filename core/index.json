@@ -535,6 +535,13 @@
       "start_month": "2026-11",
       "weeks": 3,
       "appetite": "Quarter (12 weeks)"
+    },
+    {
+      "status": "planned",
+      "quarter": "2027-Q1",
+      "start_month": "2027-01",
+      "weeks": null,
+      "appetite": "Quarter (12 weeks)"
     }
   ]
 }
