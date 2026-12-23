@@ -505,6 +505,657 @@
           "units": []
         }
       ]
+    },
+    {
+      "slug": "operating-systems-from-theory-to-drivers-43f945c9",
+      "title": "Operating Systems: From Theory to Drivers",
+      "code": "S-2708",
+      "status": "planned",
+      "quarter": "2027-Q1",
+      "appetite": "Quarter (12 weeks)",
+      "start": "2027-01-03",
+      "deadline": "2027-03-28",
+      "fields": [
+        "Software",
+        "Embedded"
+      ],
+      "area": "Self",
+      "progress": 0,
+      "summary": "A hands-on operating systems course. I revisit the theory in OSTEP, change a small teaching kernel (xv6), then write my first Linux kernel driver and user-space driver.",
+      "url": null,
+      "edited": "2026-12-23T18:31:00.000Z",
+      "knowledge": [],
+      "reading": [
+        {
+          "text": "Remzi and Andrea Arpaci-Dusseau — Operating Systems: Three Easy Pieces",
+          "href": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "text": "MIT 6.1810 — xv6 book, code and labs (2025)",
+          "href": "https://pdos.csail.mit.edu/6.828/2025/schedule.html"
+        },
+        {
+          "text": "The Linux Kernel Module Programming Guide",
+          "href": "https://sysprog21.github.io/lkmpg/"
+        },
+        {
+          "text": "Corbet, Rubini, Kroah-Hartman — Linux Device Drivers, 3rd edition (old; for ideas, not for copying code)",
+          "href": "https://lwn.net/Kernel/LDD3/"
+        },
+        {
+          "text": "Anthony Williams — C++ Concurrency in Action",
+          "href": null
+        },
+        {
+          "text": "QEMU — edu device document",
+          "href": "https://qemu.googlesource.com/qemu/+/0ccebcdcf4a1ee394fae415a0ebbec8a438ca2b5/docs/specs/edu.rst"
+        }
+      ],
+      "watching": [
+        {
+          "text": "None planned. This course is built on reading and code.",
+          "href": null
+        }
+      ],
+      "syllabus": [
+        {
+          "n": "01",
+          "title": "Processes",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/processes-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Set up the lab",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/set-up-the-lab-43f945c9.md",
+              "edited": "2026-12-23T15:32:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Create processes with fork and wait",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/create-processes-with-fork-and-wait-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Run a program with exec",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/run-a-program-with-exec-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Redirect output with file descriptors",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/redirect-output-with-file-descriptors-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Watch the kernel boundary",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/watch-the-kernel-boundary-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "02",
+          "title": "Build a Shell",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/build-a-shell-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Read and run commands",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/read-and-run-commands-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add built-in commands",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-built-in-commands-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add redirection",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-redirection-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add pipes",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-pipes-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Handle signals and finish",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/handle-signals-and-finish-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "03",
+          "title": "Inside a Kernel: xv6",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/inside-a-kernel-xv6-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Build and boot xv6",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/build-and-boot-xv6-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Debug a kernel with GDB",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/debug-a-kernel-with-gdb-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Trace a system call",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/trace-a-system-call-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add my own system call",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-my-own-system-call-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "04",
+          "title": "Scheduling",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/scheduling-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Compare scheduling policies",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/compare-scheduling-policies-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Read the xv6 scheduler",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/read-the-xv6-scheduler-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Write a priority scheduler",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/write-a-priority-scheduler-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Measure the scheduler",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/measure-the-scheduler-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "05",
+          "title": "Virtual Memory",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/virtual-memory-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Translate addresses",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/translate-addresses-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Understand paging",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/understand-paging-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Measure the TLB",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/measure-the-tlb-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Print a real page table",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/print-a-real-page-table-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Use mmap",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/use-mmap-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "06",
+          "title": "Traps and Page Faults",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/traps-and-page-faults-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Follow a trap",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/follow-a-trap-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Write a kernel backtrace",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/write-a-kernel-backtrace-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Alarm call, part 1",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/alarm-call-part-1-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Alarm call, part 2",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/alarm-call-part-2-43f945c9.md",
+              "edited": "2026-12-23T15:38:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Handle a page fault",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/handle-a-page-fault-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "07",
+          "title": "Concurrency",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/concurrency-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Create a race condition",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/create-a-race-condition-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Write a spinlock",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/write-a-spinlock-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Build a concurrent counter",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/build-a-concurrent-counter-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Wait with condition variables",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/wait-with-condition-variables-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Use semaphores",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/use-semaphores-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Cause and fix a deadlock",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/cause-and-fix-a-deadlock-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "08",
+          "title": "C++ Thread Pool",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/c-thread-pool-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Write a thread-safe queue",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/write-a-thread-safe-queue-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add workers and submit",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-workers-and-submit-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Return results",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/return-results-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Shut down, test and measure",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/shut-down-test-and-measure-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "09",
+          "title": "Linux Kernel Modules",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/linux-kernel-modules-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Load a hello module",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/load-a-hello-module-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add parameters and a /proc entry",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-parameters-and-a-proc-entry-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Crash it on purpose",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/crash-it-on-purpose-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "10",
+          "title": "Character Driver",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/character-driver-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Register the device",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/register-the-device-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Implement read and write",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/implement-read-and-write-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add a ring buffer",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-a-ring-buffer-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Protect it with a mutex",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/protect-it-with-a-mutex-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Make read block",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/make-read-block-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add ioctl",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-ioctl-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add poll",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-poll-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Clean up and publish",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/clean-up-and-publish-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "11",
+          "title": "Devices and Deferred Work",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/devices-and-deferred-work-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Compare polling, interrupts and DMA",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/compare-polling-interrupts-and-dma-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Add a kernel timer",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/add-a-kernel-timer-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Move work to a workqueue",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/move-work-to-a-workqueue-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "12",
+          "title": "User-Space Driver and PCI",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/user-space-driver-and-pci-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Find a PCI device",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/find-a-pci-device-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Map its registers",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/map-its-registers-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Write a user-space driver",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/write-a-user-space-driver-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Compare the two driver types",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/compare-the-two-driver-types-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "13",
+          "title": "SSDs and Wrap-Up",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/ssds-and-wrap-up-43f945c9.md",
+          "edited": "2026-12-23T15:40:00.000Z",
+          "units": [
+            {
+              "n": "",
+              "title": "Connect it to SSDs",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/connect-it-to-ssds-43f945c9.md",
+              "edited": "2026-12-23T15:40:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Polish the repos",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/polish-the-repos-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            },
+            {
+              "n": "",
+              "title": "Mock interview",
+              "status": "",
+              "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/mock-interview-43f945c9.md",
+              "edited": "2026-12-23T15:39:00.000Z",
+              "units": []
+            }
+          ]
+        },
+        {
+          "n": "14",
+          "title": "Catch-Up and Integration",
+          "status": "",
+          "note": "core/notes/operating-systems-from-theory-to-drivers-43f945c9/catch-up-and-integration-43f945c9.md",
+          "edited": "2026-12-23T15:39:00.000Z",
+          "units": []
+        }
+      ]
     }
   ],
   "private": [
@@ -534,13 +1185,6 @@
       "quarter": "2027-Q1",
       "start_month": "2026-11",
       "weeks": 3,
-      "appetite": "Quarter (12 weeks)"
-    },
-    {
-      "status": "planned",
-      "quarter": "2027-Q1",
-      "start_month": "2027-01",
-      "weeks": null,
       "appetite": "Quarter (12 weeks)"
     }
   ]
