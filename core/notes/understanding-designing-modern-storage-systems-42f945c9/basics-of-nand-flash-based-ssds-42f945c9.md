@@ -1,5 +1,3 @@
-01 - Basics of NAND Flash-Based SSDs
-
 ---
 
 # SSD Organization
@@ -151,6 +149,8 @@ The SSD has its own DRAM chip next to the controller, usually about 1 GB per 1 T
   - The FTL must remember where each page lives, so the table needs one entry for every page: $2^{28}$ entries.
   - Each entry is a 32-bit address, so each one takes 4 bytes.
   - So we need $2^{28}$ separate 4-byte slots. Their total size is entry count × entry size: $2^{28} \times 4\ \text{B} = 2^{28} \times 2^{2} = 2^{30}\ \text{B} = 1\ \text{GiB}$
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/02.png)
+
   - In C, this is an array: `uint32_t l2p[1 << 28];`. `sizeof(l2p)` is 1 GiB. The FTL reads `l2p[LPA]` to find where page LPA lives in flash, and writes `l2p[LPA] = new_PPA` after every write.
 - **Ratio:**  $\dfrac{1\ \text{GiB}}{1\ \text{TiB}} = \dfrac{2^{30}}{2^{40}} = 2^{-10} = \dfrac{1}{1024} \approx 0.098\% \approx 0.1\%$
   - Shortcut: $\dfrac{4\ \text{B}}{4\ \text{KiB}} = \dfrac{1}{1024}$, so DRAM ≈ capacity / 1000.
@@ -316,7 +316,7 @@ This works like the wear counters in an EEPROM emulation layer or a littlefs/JFF
   - The HIL fetches and parses it (direction, offset, size).
   - The parsed command, not the data, is written into the Host Request Queue in SSD DRAM. The data is still in host memory.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/02.jpg)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/03.jpg)
 
 2. **The data comes in and the host gets its answer**
   - The FTL takes the next command from the queue. Only command information moves here.
@@ -324,7 +324,7 @@ This works like the wear counters in an EEPROM emulation layer or a littlefs/JFF
   - As soon as the data is in the Write Buffer, the HIL sends the write-completed message to the host. Nothing is on NAND yet. This is why writes feel fast. Power-loss protection keeps this promise, and FUA or flush waits for NAND.
   - The data waits in the buffer until it can fill a full page, or enough pages to use planes, dies and channels in parallel. A rewrite of the same LBA replaces the buffered data and saves a flash write.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/03.jpg)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/04.jpg)
 
 1. **Flush: choosing a new home**
   - When the buffer passes its threshold, a timer expires or a flush arrives, the FTL decides to flush a group of full pages. The decision goes to the FTL. The data does not.
@@ -332,7 +332,7 @@ This works like the wear counters in an EEPROM emulation layer or a littlefs/JFF
   - The FTL sends only a command to the flash controller (program, buffer address, target PPA).
   - The data itself moves from the Write Buffer to the flash controller by DMA.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/04.jpg)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/05.jpg)
 
 2. **To the NAND, and how the FTL knows when to flush**  
   - The flash controller randomizes the data, adds ECC parity and programs the page on the NAND package.
@@ -345,28 +345,28 @@ This works like the wear counters in an EEPROM emulation layer or a littlefs/JFF
   - The host writes the read command into a submission queue. The HIL fetches and parses it (direction, offset, size) and puts it into the Host Request Queue in DRAM.
   - Nothing is sent to the host yet. For a read, the data travels the other way.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/05.png)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/06.png)
 
 2. **Is the data already in DRAM?**
   - The FTL takes the command and first checks the Write Buffer (and a read cache, if the SSD has one).
   - **Hit:** the newest data for that LBA may still sit in the Write Buffer and was never flushed. It must be served from there, because flash holds an older copy. The HIL then DMAs the data to host memory and sends completion. Flash is not touched, so this is the fastest read.
   - **Miss:** the FTL continues with the address lookup.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/06.png)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/07.png)
 
 3. **Address translation and flash read**
   - The FTL looks up the LPA in the L2P table in DRAM and gets the PPA (channel, die, plane, block, page).
   - If the L2P table does not fit in DRAM and only part is cached, a missing entry means an extra flash read first. This is the cost of a mapping cache miss.
   - The FTL sends only a command (read, target PPA) to the flash controller.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/07.png)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/08.png)
 
 4. **Back from NAND to the host**
   - The flash controller reads the page from the NAND package, then ECC decodes it and fixes bit errors, and the randomizer is undone. These are the reverse of the write steps.
   - The corrected data goes into DRAM, and the HIL DMAs it to host memory. Then the HIL sends the completion.
   - If ECC cannot correct the errors, the controller retries the read with other settings, and the failure is reported to the host as a last resort.
 
-![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/08.png)
+![](core/assets/42f945c9dc438171bc6bd5d3a03bec1b/09.png)
 
 # NAND Flash Organization
 

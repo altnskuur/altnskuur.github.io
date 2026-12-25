@@ -449,11 +449,19 @@
       "watching": [],
       "syllabus": [
         {
+          "n": "01",
+          "title": "Basics of NAND Flash-Based SSDs",
+          "status": "in progress",
+          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/basics-of-nand-flash-based-ssds-42f945c9.md",
+          "edited": "2026-12-25T12:40:00.000Z",
+          "units": []
+        },
+        {
           "n": "02",
           "title": "Introduction to MQSim",
           "status": "",
           "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/introduction-to-mqsim-42f945c9.md",
-          "edited": "2026-12-24T13:09:00.000Z",
+          "edited": "2026-12-25T10:18:00.000Z",
           "units": []
         },
         {
@@ -461,7 +469,7 @@
           "title": "Processing Inside NAND Flash Memory",
           "status": "",
           "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/processing-inside-nand-flash-memory-42f945c9.md",
-          "edited": "2026-12-24T13:09:00.000Z",
+          "edited": "2026-12-25T10:18:00.000Z",
           "units": []
         },
         {
@@ -494,14 +502,6 @@
           "status": "",
           "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/flash-memory-solid-state-drives-42f945c9.md",
           "edited": "2026-12-24T14:29:00.000Z",
-          "units": []
-        },
-        {
-          "n": "",
-          "title": "Basics of NAND Flash-Based SSDs",
-          "status": "in progress",
-          "note": "core/notes/understanding-designing-modern-storage-systems-42f945c9/basics-of-nand-flash-based-ssds-42f945c9.md",
-          "edited": "2026-12-24T13:09:00.000Z",
           "units": []
         }
       ]
