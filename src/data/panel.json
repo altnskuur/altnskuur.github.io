@@ -1,4 +1,28 @@
 {
+  "now-football": {
+    "kicker": "hello world! · sharing",
+    "title": "football",
+    "tags": [
+      "@alsancaklilarfc"
+    ],
+    "body": "<p>sometimes refree, sometimes player, always edittor.</p>",
+    "link": {
+      "href": "https://www.instagram.com/alsancaklilarfc/",
+      "label": "open instagram"
+    }
+  },
+  "now-burgers": {
+    "kicker": "hello world! · sharing",
+    "title": "burgers in ankara",
+    "tags": [
+      "@06urger"
+    ],
+    "body": "<p>where does this burger look from?</p>",
+    "link": {
+      "href": "https://www.instagram.com/06urger/",
+      "label": "open instagram"
+    }
+  },
   "now-2026": {
     "kicker": "hello world! · listening",
     "title": "2026",
