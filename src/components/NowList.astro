@@ -1,6 +1,6 @@
 ---
-// "what i'm doing" listesi. Satırlar src/lib/now.ts'ten gelir: [etiket, [[kelime, panel id, link], ...]].
-// Panel id'si olan kelime sağ panelde açılır, linki olan kelime o sayfaya gider (ör. /stl/core/cpp).
+// "what i'm doing" listesi. Satırlar src/lib/now.ts'ten gelir: [etiket, [[kelime, panel id], ...]].
+// Panel id'si olan kelime sağ panelde açılır; o sayfaya giden buton panelin içindedir (ör. /stl/core/cpp).
 // Sayfa düz HTML olarak gelir (ilk kelimeler görünür); script sadece kelimeleri döndürür.
 import type { NowRow } from '../lib/now';
 interface Props { rows: NowRow[] }
@@ -8,14 +8,13 @@ const { rows } = Astro.props;
 ---
 <dl class="kv">
   {rows.map(([label, words]) => {
-    const [text, id, href] = words[0];
+    const [text, id] = words[0];
     return (
       <>
         <dt>{label}</dt>
         <dd>
           <span class="rotator" data-words={JSON.stringify(words)}>
             {id ? <button class="inline-open" data-open={id}>{text}</button>
-              : href ? <a class="inline-open" href={href}>{text}</a>
               : <span class="plain">{text}</span>}
           </span>
         </dd>
@@ -27,9 +26,8 @@ const { rows } = Astro.props;
 <script is:inline>
   {
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const word = ([text, id, href]) => id
+    const word = ([text, id]) => id
       ? `<button class="inline-open" data-open="${esc(id)}">${esc(text)}</button>`
-      : href ? `<a class="inline-open" href="${esc(href)}">${esc(text)}</a>`
       : `<span class="plain">${esc(text)}</span>`;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.querySelectorAll('.rotator').forEach((el) => {
