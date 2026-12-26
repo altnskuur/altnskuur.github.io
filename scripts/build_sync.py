@@ -2,7 +2,7 @@
 """
 Build DB → projects/index.json (/stl/build, and "building" in "what i'm doing").
 
-Build DB lives on the Notion page "using namespace altnskuur": one row per GitHub project.
+Build DB is on the Notion page "Databases" (a view of it on "using namespace altnskuur"): one row per GitHub project.
 A project reaches the site only if BOTH are true:
   - Shareability Status = "Publish" (Private or empty rows are never even asked for), and
   - its Repo is a public repository on GitHub.
