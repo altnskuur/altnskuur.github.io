@@ -1,7 +1,7 @@
 // "what i'm doing": one list for the ui (NowList.astro) and the terminal (terminal.ts).
 //   studying                       In Progress projects of /stl/core, plus any hand-written words in site.json
 //   building                       projects with Status "Building" in the Notion Build DB (/stl/build)
-//   sharing                        the Instagram pages Uğur runs, hand-written in site.json and panel.json
+//   creating                       the Instagram pages Uğur runs, hand-written in site.json and panel.json
 //   listening, watching, reading   items with Progress "now" in the Notion Collection DB. While a shelf has
 //                                  no items at all, its hand-written words in site.json are shown instead.
 // A line with nothing in it is left out. Every word opens in the right panel (Panel.astro).

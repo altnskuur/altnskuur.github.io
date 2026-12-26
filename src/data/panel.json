@@ -1,6 +1,6 @@
 {
   "now-football": {
-    "kicker": "hello world! · sharing",
+    "kicker": "hello world! · creating",
     "title": "alsancaklilarfc",
     "tags": [
       "football"
@@ -12,12 +12,12 @@
     }
   },
   "now-burgers": {
-    "kicker": "hello world! · sharing",
+    "kicker": "hello world! · creating",
     "title": "06urger",
     "tags": [
       "burgers in ankara"
     ],
-    "body": "<p>where does this burger look from?</p>",
+    "body": "<p>“bu burger nereden görünüyor?”<br>\ntasting burgers around ankara, on camera.</p>",
     "link": {
       "href": "https://www.instagram.com/06urger/",
       "label": "open instagram"
