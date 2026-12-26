@@ -1,0 +1,37 @@
+---
+// altnskuur.com/stl/build  →  GitHub projects by status, a text list like core (Notion Build DB → projects/index.json)
+// A click opens the project in the right panel (Panel.astro, data-open).
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import '../../styles/core.css';
+import '../../styles/build.css';
+import { buildGroups, buildPanelId, buildPanelItems, loadBuild } from '../../lib/build';
+import { prettyDate } from '../../lib/knowledge';
+const groups = buildGroups();
+const DOT: Record<string, string> = { building: 'var(--accent)', planned: 'var(--faint)', paused: 'var(--faint)' };
+---
+<Base active="stl" title="build · Uğur Altınışık" description="my github projects: what i'm building now, and what is finished." panelItems={buildPanelItems(loadBuild(), 'stl · build')}>
+  <h1 class="handle">standard technical library</h1>
+  <Tabs page="stl" current="build" />
+  {groups.length ? groups.map((g) => (
+    <details class="core-group build-group" open>
+      <summary class="core-ghead">
+        <span class="core-glabel">{g.status}</span>
+        {g.status === 'building' && <span class="core-tag">now</span>}
+        <span class="core-gcount">{g.items.length}</span>
+      </summary>
+      <ul class="list">
+        {g.items.map((p) => (
+          <li>
+            <button class="item" data-open={buildPanelId(p)}>
+              <span class="item-title">{p.title}</span>
+              <span class="item-meta">{prettyDate(p.updated)}</span>
+              {p.summary && <span class="item-sub">{p.summary}</span>}
+              {p.stack.length > 0 && <span class="item-sub build-stack"><span class="core-dot" style={`background:${DOT[p.status] || 'var(--muted)'}`} aria-hidden="true"></span>{p.stack.join(' · ').toLowerCase()}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )) : <p class="note">nothing here yet.</p>}
+</Base>

@@ -51,6 +51,11 @@
         "/stl/core"
       ],
       [
+        "build",
+        "build",
+        "/stl/build"
+      ],
+      [
         "knowledge",
         "knowledge",
         "/stl/knowledge"
@@ -115,16 +120,7 @@
     ],
     [
       "building",
-      [
-        [
-          "altnskuur.com",
-          "now-site"
-        ],
-        [
-          "cpp-hashlib",
-          "now-hashlib"
-        ]
-      ]
+      []
     ],
     [
       "listening",

@@ -1,12 +1,13 @@
 // "what i'm doing": one list for the ui (NowList.astro) and the terminal (terminal.ts).
 //   studying                       In Progress projects of /stl/core, plus the hand-written words in site.json
-//   building                       hand-written in site.json (texts in panel.json)
+//   building                       projects with Status "Building" in the Notion Build DB (/stl/build)
 //   listening, watching, reading   items with Progress "now" in the Notion Collection DB. While a shelf has
 //                                  no items at all, its hand-written words in site.json are shown instead.
 // A line with nothing in it is left out.
 import site from '../data/site.json';
 import panel from '../data/panel.json';
 import { loadCore } from './core';
+import { building, buildPanelId, buildPanelItems } from './build';
 import { loadShelf, panelId, shelfPanelItems, SHELVES, type Kind } from './shelf';
 
 export type NowWord = [text: string, panelId: string | null, href?: string];
@@ -27,12 +28,16 @@ export function nowList() {
   const kindOf = (verb: string) => (Object.keys(SHELVES) as Kind[]).find((k) => SHELVES[k].verb === verb);
   const rows = (site.now as NowRow[]).map(([label, words]): NowRow => {
     if (label === 'studying') return [label, [...studying(), ...words]];
+    if (label === 'building') return [label, building().map((p) => [p.title, buildPanelId(p)])];
     const kind = kindOf(label);
     if (kind && shelf.some((e) => e.kind === kind)) {
       return [label, current.filter((e) => e.kind === kind).map((e) => [e.title, panelId(e)])];
     }
     return [label, words];
   }).filter(([, words]) => words.length);
-  const extra = shelfPanelItems(current, (e) => `hello world! · ${SHELVES[e.kind].verb}`);
+  const extra = {
+    ...shelfPanelItems(current, (e) => `hello world! · ${SHELVES[e.kind].verb}`),
+    ...buildPanelItems(building(), 'hello world! · building'),
+  };
   return { rows, extra, items: { ...panel, ...extra } as Record<string, { body?: string }> };
 }

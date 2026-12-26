@@ -1,6 +1,7 @@
 # Copies "Published" pages from the Notion Knowledge DB into knowledge/ and
 # "Sended" pages from the Notion Feed DB into til/ and the Collection DB into
 # collection/, the Core DB projects page data into core/ (scripts/core_sync.py),
+# the GitHub projects of Build DB into projects/ (scripts/build_sync.py),
 # commits them to main, then redeploys the site (only when something changed).
 name: Sync Notion
 
@@ -51,6 +52,13 @@ jobs:
           fi
           rm -rf "$RUNNER_TEMP/core"
 
+      # Build: if Notion or GitHub can't be read, projects/ stays as it was and the run shows a warning.
+      - name: Pull GitHub projects from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build_sync.py || echo "::warning title=build sync skipped::projects/ was left as it was (see the line above)"
+
       - name: Commit changes
         id: commit
         run: |
@@ -58,6 +66,7 @@ jobs:
           git config user.email "notion-sync@users.noreply.github.com"
           git add knowledge til collection
           if [ -d core ]; then git add -A core; fi
+          if [ -d projects ]; then git add -A projects; fi
           if git diff --cached --quiet; then
             echo "Nothing changed in Notion."
             echo "changed=false" >> "$GITHUB_OUTPUT"
