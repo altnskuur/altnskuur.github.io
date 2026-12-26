@@ -125,10 +125,6 @@
         [
           "toefl ibt",
           "now-toefl"
-        ],
-        [
-          "c++",
-          "now-cpp"
         ]
       ]
     ],
@@ -180,5 +176,8 @@
         ]
       ]
     ]
-  ]
+  ],
+  "coreNames": {
+    "understanding-designing-modern-storage-systems": "modern storage systems"
+  }
 }

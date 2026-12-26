@@ -4,16 +4,6 @@
     "title": "toefl ibt",
     "body": "<p>studying for the toefl ibt, to go next to my german telc a2 certificate.</p>"
   },
-  "now-cpp": {
-    "kicker": "hello world! · studying",
-    "title": "c++",
-    "tags": [
-      "modern c++",
-      "low-level",
-      "clean architecture"
-    ],
-    "body": "<p>going deeper into modern and low-level c++: data types, memory management and clean architecture.</p>\n<p>where i practice it: cpp-hashlib.</p>"
-  },
   "now-hashlib": {
     "kicker": "hello world! · building",
     "title": "cpp-hashlib",
