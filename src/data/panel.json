@@ -1,11 +1,11 @@
 {
   "now-football": {
     "kicker": "hello world! · sharing",
-    "title": "football",
+    "title": "alsancaklilarfc",
     "tags": [
-      "@alsancaklilarfc"
+      "football"
     ],
-    "body": "<p>sometimes refree, sometimes player, always edittor.</p>",
+    "body": "<p>sometimes referee, sometimes player, always editor.</p>",
     "link": {
       "href": "https://www.instagram.com/alsancaklilarfc/",
       "label": "open instagram"
@@ -13,9 +13,9 @@
   },
   "now-burgers": {
     "kicker": "hello world! · sharing",
-    "title": "burgers in ankara",
+    "title": "06urger",
     "tags": [
-      "@06urger"
+      "burgers in ankara"
     ],
     "body": "<p>where does this burger look from?</p>",
     "link": {
