@@ -21,7 +21,7 @@ don't add or edit files here by hand. Each file looks like:
 A file with "kind: book | film | music" goes to the shelf. Those also have
   by: …         ← By: author / director / artist
   progress: …   ← Progress: now / finished / want to
-  added: …      ← when the page was created (used for sorting and the year tag when there is no Date)
+  added: …      ← when the page was created (used for sorting and the year when there is no Date)
 
 The deploy workflow runs this before every publish. Run locally:  python3 scripts/build_collection_index.py
 """

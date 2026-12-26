@@ -1,34 +1,32 @@
 ---
-// records → bookshelf · tapes · plates. One component, three looks (src/styles/shelf.css):
-// books and vhs tapes standing on a shelf, seen from the side (their cover is in the panel),
-// and records half out of their sleeve.
-// A click opens the item in the right panel (Panel.astro, data-open).
+// records → bookshelf · tapes · plates: a plain text list, grouped by the year it was read / watched
+// (same look as the quarters of /stl/core). A click opens the item in the right panel (Panel.astro, data-open).
+import '../styles/core.css';
 import '../styles/shelf.css';
-import { shelfGroups, panelId, tint, spine, yearOf, type Kind } from '../lib/shelf';
+import { shelfGroups, statusOf, panelId, type Kind } from '../lib/shelf';
+import { prettyDate } from '../lib/knowledge';
 interface Props { kind: Kind }
 const { kind } = Astro.props;
 const groups = shelfGroups(kind);
+const DOT: Record<string, string> = { now: 'var(--accent)', 'want to': 'var(--faint)' };
 ---
-{groups.length ? groups.map((g) => (
-  <section class="shelf-group">
-    <h2>{g.label} <span>{g.items.length}</span></h2>
-    <ul class:list={['shelf', `shelf-${kind}`, { 'shelf-side': kind !== 'music' }]}>
+{groups.length ? groups.map((g, i) => (
+  <details class="core-group shelf-group" open={i === 0}>
+    <summary class="core-ghead">
+      <span class="core-glabel">{g.label}</span>
+      {g.now && <span class="core-tag">now</span>}
+      <span class="core-gcount">{g.items.length}</span>
+    </summary>
+    <ul class="list">
       {g.items.map((e) => (
         <li>
-          <button class="shelf-item" data-open={panelId(e)} aria-label={[e.title, e.by].filter(Boolean).join(', ')}>
-            <span class:list={['shelf-art', `tint-${tint(e.title)}`, { 'has-year': yearOf(e) }]} style={kind === 'music' ? undefined : spine(kind, e.title)}>
-              {kind === 'music' && <span class="shelf-disc" />}
-              <span class="shelf-face">
-                <span class="shelf-name">{e.title}</span>
-                {e.by && <span class="shelf-by">{e.by}</span>}
-                {e.cover && kind === 'music' && <img src={e.cover} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
-              </span>
-              {kind !== 'music' && yearOf(e) && <span class="shelf-year">{yearOf(e)}</span>}
-            </span>
-            {kind === 'music' && <span class="shelf-cap"><b>{e.title}</b>{e.by && <em>{e.by}</em>}</span>}
+          <button class="item" data-open={panelId(e)}>
+            <span class="item-title">{e.title}</span>
+            <span class="item-meta">{prettyDate(e.date)}</span>
+            <span class="item-sub"><span class="core-dot" style={`background:${DOT[e.progress] || 'var(--muted)'}`} aria-hidden="true"></span>{[statusOf(e), e.by].filter(Boolean).join(' · ')}</span>
           </button>
         </li>
       ))}
     </ul>
-  </section>
+  </details>
 )) : <p class="note">nothing here yet.</p>}

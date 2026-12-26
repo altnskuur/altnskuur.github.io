@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { renderMarkdown, esc, prettyDate } from './knowledge';
 import { mediaOf } from './collection.js';
+import { todayIso } from './core-view.js';
 
 export type Kind = 'book' | 'film' | 'music';
 export type ShelfItem = {
@@ -30,14 +31,23 @@ export function loadShelf(kind?: Kind): ShelfItem[] {
 
 export const panelId = (e: ShelfItem) => `shelf-${e.id}`;
 
-// now first, then finished (also when Progress is empty), then want to
+export const statusOf = (e: ShelfItem) => (e.progress === 'now' ? SHELVES[e.kind].now : e.progress || 'finished');
+
+// the year i read / watched it (Date), or the year it was added if Date is empty
+const yearOf = (e: ShelfItem) => (e.date || e.added).slice(0, 4);
+
+// one group per year, newest first, and in a year the current ones first.
+// Something i only want to read or watch has no year yet: those are the last group.
 export function shelfGroups(kind: Kind) {
   const items = loadShelf(kind);
-  return [
-    { label: SHELVES[kind].now, items: items.filter((e) => e.progress === 'now') },
-    { label: 'finished', items: items.filter((e) => e.progress !== 'now' && e.progress !== 'want to') },
-    { label: 'want to', items: items.filter((e) => e.progress === 'want to') },
-  ].filter((g) => g.items.length);
+  const wanted = items.filter((e) => e.progress === 'want to');
+  const rest = items.filter((e) => e.progress !== 'want to');
+  const thisYear = todayIso().slice(0, 4);
+  const groups = [...new Set(rest.map(yearOf))].sort().reverse().map((year) => {
+    const list = rest.filter((e) => yearOf(e) === year);
+    return { label: year, now: year === thisYear, items: [...list.filter((e) => e.progress === 'now'), ...list.filter((e) => e.progress !== 'now')] };
+  });
+  return wanted.length ? [...groups, { label: 'want to', now: false, items: wanted }] : groups;
 }
 
 // a spotify or youtube link plays inside the panel
@@ -59,26 +69,10 @@ export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => st
     title: esc(e.title),
     props: [
       [SHELVES[e.kind].by, esc(e.by)],
-      ['status', esc(e.progress === 'now' ? SHELVES[e.kind].now : e.progress || 'finished')],
+      ['status', esc(statusOf(e))],
       ['date', esc(prettyDate(e.date))],
     ].filter(([, v]) => v),
-    // books and tapes only show their side on the shelf, so their cover is here
-    body: (e.kind !== 'music' && e.cover ? `<img class="panel-cover" src="${esc(e.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '') + renderMarkdown(e.note || '') + player(e),
+    body: (e.cover ? `<img class="panel-cover" src="${esc(e.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '') + renderMarkdown(e.note || '') + player(e),
     ...(web(e.link) ? { link: { href: esc(e.link), label: /spotify\.com/.test(e.link) ? 'open in spotify' : /youtu/.test(e.link) ? 'open on youtube' : 'open link' } } : {}),
   }]));
-}
-
-// year tag on books and tapes: when i read / watched it (Date), or when it was added if Date is empty.
-// Something i only want to read or watch has no year yet.
-export const yearOf = (e: ShelfItem) => (e.date || (e.progress === 'want to' ? '' : e.added)).slice(0, 4);
-
-// drawn cover when there is no Cover link: the same title always gets the same colour
-const hash = (title: string) => [...title].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7);
-export const tint = (title: string) => hash(title) % 6;
-
-// books are not all the same size: the title picks the height. Tapes are. A long title gets a thicker side (two lines)
-export function spine(kind: Kind, title: string) {
-  const long = title.length > 16, h = hash(title);
-  if (kind === 'film') return `height:224px;width:${long ? 56 : 44}px`;
-  return `height:${222 + (Math.floor(h / 6) % 5) * 9}px;width:${long ? 54 : 38 + (Math.floor(h / 30) % 3) * 4}px`;
 }
