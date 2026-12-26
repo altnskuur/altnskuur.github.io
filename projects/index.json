@@ -15,6 +15,18 @@
       "updated": "2026-12-26"
     },
     {
+      "slug": "cpp-dev-log-f02b4679",
+      "title": "cpp-dev-log",
+      "status": "building",
+      "stack": [
+        "C++"
+      ],
+      "summary": "",
+      "note": "",
+      "repo": "https://github.com/altnskuur/cpp-dev-log",
+      "updated": "2026-12-26"
+    },
+    {
       "slug": "cpp-hashlib-84ccaeee",
       "title": "cpp-hashlib",
       "status": "building",
@@ -38,18 +50,6 @@
       "note": "my semester project for ele 474 (digital signal processing) at tobb etü.",
       "repo": "https://github.com/altnskuur/JPEG",
       "updated": "2026-08-30"
-    },
-    {
-      "slug": "cpp-dev-log-f02b4679",
-      "title": "cpp-dev-log",
-      "status": "building",
-      "stack": [
-        "C++"
-      ],
-      "summary": "",
-      "note": "",
-      "repo": "https://github.com/altnskuur/cpp-dev-log",
-      "updated": "2026-01-30"
     },
     {
       "slug": "ele142-f55c21c4",
