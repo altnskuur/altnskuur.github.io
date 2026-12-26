@@ -47,7 +47,9 @@ const items = { ...base, ...extra };
           ${it.tags ? `<div class="tags">${it.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
           ${it.props && it.props.length ? `<dl class="props">${it.props.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
           <div class="panel-body">${it.body}</div>
-          ${it.link ? `<a class="btn" href="${it.link.href}" target="_blank" rel="noopener noreferrer">${it.link.label} ↗</a>` : ''}
+          ${it.link ? (it.link.href.startsWith('/')      // a page of this site opens in the same tab
+            ? `<a class="btn" href="${it.link.href}">${it.link.label} →</a>`
+            : `<a class="btn" href="${it.link.href}" target="_blank" rel="noopener noreferrer">${it.link.label} ↗</a>`) : ''}
         </article>`;
     }
 
