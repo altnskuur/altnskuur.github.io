@@ -8,7 +8,7 @@ import { mediaOf } from './collection.js';
 
 export type Kind = 'book' | 'film' | 'music';
 export type ShelfItem = {
-  id: string; kind: Kind; title: string; by: string; progress: string;
+  id: string; kind: Kind; title: string; by: string; year: string; progress: string;
   date: string; added: string; link: string; cover: string; note: string;
 };
 
@@ -59,6 +59,7 @@ export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => st
     title: esc(e.title),
     props: [
       [SHELVES[e.kind].by, esc(e.by)],
+      ['year', esc(e.year)],
       ['status', esc(e.progress === 'now' ? SHELVES[e.kind].now : e.progress || 'finished')],
       ['date', esc(prettyDate(e.date))],
     ].filter(([, v]) => v),
@@ -75,6 +76,6 @@ export const tint = (title: string) => hash(title) % 6;
 // books are not all the same size: the title picks the height. Tapes are. A long title gets a thicker side (two lines)
 export function spine(kind: Kind, title: string) {
   const long = title.length > 16, h = hash(title);
-  if (kind === 'film') return `height:212px;width:${long ? 56 : 44}px`;
-  return `height:${206 + (Math.floor(h / 6) % 5) * 9}px;width:${long ? 54 : 38 + (Math.floor(h / 30) % 3) * 4}px`;
+  if (kind === 'film') return `height:224px;width:${long ? 56 : 44}px`;
+  return `height:${222 + (Math.floor(h / 6) % 5) * 9}px;width:${long ? 54 : 38 + (Math.floor(h / 30) % 3) * 4}px`;
 }

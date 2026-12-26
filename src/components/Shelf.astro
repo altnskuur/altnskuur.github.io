@@ -16,13 +16,14 @@ const groups = shelfGroups(kind);
       {g.items.map((e) => (
         <li>
           <button class="shelf-item" data-open={panelId(e)} aria-label={[e.title, e.by].filter(Boolean).join(', ')}>
-            <span class={`shelf-art tint-${tint(e.title)}`} style={kind === 'music' ? undefined : spine(kind, e.title)}>
+            <span class:list={['shelf-art', `tint-${tint(e.title)}`, { 'has-year': e.year }]} style={kind === 'music' ? undefined : spine(kind, e.title)}>
               {kind === 'music' && <span class="shelf-disc" />}
               <span class="shelf-face">
                 <span class="shelf-name">{e.title}</span>
                 {e.by && <span class="shelf-by">{e.by}</span>}
                 {e.cover && kind === 'music' && <img src={e.cover} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
               </span>
+              {kind !== 'music' && e.year && <span class="shelf-year">{e.year}</span>}
             </span>
             {kind === 'music' && <span class="shelf-cap"><b>{e.title}</b>{e.by && <em>{e.by}</em>}</span>}
           </button>

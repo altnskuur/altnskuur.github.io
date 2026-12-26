@@ -31,29 +31,35 @@
   background: repeating-linear-gradient(transparent 0 var(--room), var(--shelf-board) var(--room) calc(var(--room) + 7px), transparent calc(var(--room) + 7px) calc(var(--room) + 31px));
 }
 .shelf-side li { height: calc(var(--room) + 7px); padding-bottom: 7px; display: flex; align-items: flex-end; }
-.shelf-side .shelf-art { transition: transform .2s ease; }
-.shelf-side .shelf-item:hover .shelf-art, .shelf-side .shelf-item:focus-visible .shelf-art { transform: translateY(-8px); }
+.shelf-side .shelf-art { transition: transform .2s ease; transform-origin: bottom; }
+.shelf-side .shelf-item:hover .shelf-art, .shelf-side .shelf-item:focus-visible .shelf-art { transform: scale(1.035); }   /* grows from the board, never leaves it */
 .shelf-side .shelf-face { width: 100%; height: 100%; writing-mode: vertical-rl; flex-direction: row; align-items: center; gap: 10px; font-size: .82rem; }
 .shelf-side .shelf-name { display: block; flex: 1; min-height: 0; max-width: 2.6em; }
 .shelf-side .shelf-by { margin: 0; flex-shrink: 0; max-height: 50%; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .panel-cover { display: block; width: 130px; border-radius: 3px 6px 6px 3px; box-shadow: var(--shadow); margin-bottom: 1rem; }
 
-.shelf-book { --room: 250px; }
+/* the year: a small paper tag at the bottom, like in a library */
+.shelf-year { position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); padding: 3px 4px; border-radius: 2px; background: #f3ead8; color: #2b2b2e; font-size: .64rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.shelf-book { --room: 268px; }
 .shelf-book .shelf-face {
   padding: 16px 0 14px; border-radius: 3px 3px 0 0;
   background: linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(255, 255, 255, .1) 22%, transparent 50%, rgba(0, 0, 0, .22)), var(--tint);
 }
+.shelf-book .has-year .shelf-face { padding-bottom: 40px; }
 /* the two thin bands of a printed spine */
 .shelf-book .shelf-face::before { content: ""; position: absolute; inset: 7px 0; border: solid rgba(255, 255, 255, .35); border-width: 1px 0; pointer-events: none; }
 
-/* a tape: black plastic, a coloured label with the title, vhs printed under it */
-.shelf-film { --room: 220px; }
+/* a tape: black plastic, vhs printed on top, a coloured label with the title, the year under it */
+.shelf-film { --room: 234px; }
 .shelf-film .shelf-art {
-  padding: 12px 5px 30px; border-radius: 3px 3px 0 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13);
+  padding: 25px 5px 12px; border-radius: 3px 3px 0 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13);
   background: linear-gradient(90deg, #111113, #303036 25%, #1d1d20 60%, #111113);
 }
+.shelf-film .has-year { padding-bottom: 30px; }
+.shelf-film .shelf-year { bottom: 7px; }
 .shelf-film .shelf-face { padding: 9px 0; border-radius: 2px; }
-.shelf-film .shelf-art::after { content: "VHS"; position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: italic 700 .62rem/1 var(--font); letter-spacing: .06em; color: #d8d8dc; }
+.shelf-film .shelf-art::after { content: "VHS"; position: absolute; left: 0; right: 0; top: 8px; text-align: center; font: italic 700 .62rem/1 var(--font); letter-spacing: .06em; color: #d8d8dc; }
 
 /* plates: the record looks out of its sleeve and slides further on hover */
 .shelf-music { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.1rem; }
