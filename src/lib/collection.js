@@ -64,9 +64,16 @@ const yearTag = (e) => {
   return year ? `<span class="cover-year">${esc(year)}</span>` : '';
 };
 export function cover(e) {
-  if (e.cover) return `<img class="cover-img cover-img-${e.kind}" src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
-  const face = `<span class="cover-face"><span class="cover-name">${esc(e.title)}</span>${e.by ? `<span class="cover-by">${esc(e.by)}</span>` : ''}${e.kind === 'book' ? yearTag(e) : ''}</span>`;
-  return `<span class="cover cover-${e.kind} tint-${tint(e.title)}">${e.kind === 'music' ? '<span class="cover-disc"></span>' : ''}${face}${e.kind === 'film' ? `<span class="cover-reels"><i></i>${yearTag(e)}<i></i></span>` : ''}</span>`;
+  const ribbon = e.kind === 'book' ? '<span class="cover-ribbon"></span>' : '';
+  if (e.cover) return `<span class="cover cover-${e.kind} has-img tint-${tint(e.title)}">${ribbon}<img class="cover-img" src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
+  const name = `<span class="cover-name">${esc(e.title)}</span>`;
+  const by = e.by ? `<span class="cover-by">${esc(e.by)}</span>` : '';
+  const inside = {
+    book: `${name}<i class="cover-rule"></i><span class="cover-foot">${by}${yearTag(e)}</span>`,
+    film: name + yearTag(e),
+    music: name + by,
+  }[e.kind];
+  return `<span class="cover cover-${e.kind} tint-${tint(e.title)}">${ribbon}${e.kind === 'music' ? '<span class="cover-disc"></span>' : ''}<span class="cover-face">${inside}</span>${e.kind === 'film' ? '<span class="cover-reels"><i></i><i></i></span>' : ''}</span>`;
 }
 
 export function visible(list, filter) {

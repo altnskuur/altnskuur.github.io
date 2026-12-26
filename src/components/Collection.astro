@@ -33,7 +33,7 @@ const filters = ['all', 'photos', 'videos', 'notes', ...Object.keys(SHELF_FILTER
 <script type="application/json" id="col-data" set:html={JSON.stringify(entries).replace(/</g, '\\u003c')}></script>
 
 <script>
-  import { mediaOf, visible, grid, card, popup } from '../lib/collection.js';
+  import { mediaOf, visible, grid, card, popup, isShelf } from '../lib/collection.js';
 
   const g = document.getElementById('col-grid')!;
   const entries = JSON.parse(document.getElementById('col-data')!.textContent || '[]');
@@ -46,7 +46,8 @@ const filters = ['all', 'photos', 'videos', 'notes', ...Object.keys(SHELF_FILTER
     const shown = list();
     g.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
       const b = img.closest('.col-card') as HTMLElement; const e = shown[+b.dataset.col!];
-      b.outerHTML = card({ ...e, cover: '', media: { kind: 'note' } }, +b.dataset.col!);
+      if (isShelf(e)) e.cover = '';                       // the pop-up shows the drawn cover too
+      b.outerHTML = card({ ...e, media: { kind: 'note' } }, +b.dataset.col!);
     }, { once: true }));
   }
   function render() {
