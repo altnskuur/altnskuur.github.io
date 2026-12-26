@@ -1,5 +1,6 @@
 ---
 kind: film
+by: eric kripke
 progress: now
 added: 2026-12-26
 notion: 442945c9dc4381b19274c7a2e2c76654
