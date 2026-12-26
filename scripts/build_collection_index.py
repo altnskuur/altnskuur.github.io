@@ -2,7 +2,7 @@
 """
 Build two lists from the items in collection/:
   collection/index.json   moments                  (records → collection)
-  collection/shelf.json   books, films and music   (records → bookshelf / tapes / plates, src/lib/shelf.ts)
+  collection/shelf.json   books, films and music   (records → collection: books, tapes, plates, src/lib/shelf.ts)
 
 The items are written by scripts/notion_sync.py from the Notion Collection DB (Status = "Sended");
 don't add or edit files here by hand. Each file looks like:

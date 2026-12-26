@@ -5,7 +5,7 @@ Sync two Notion databases into this repo.
 1) Knowledge DB → knowledge/   (pages with Status = "Published")
 2) Feed DB      → til/         (pages with Status = "Sended"; "today i learned" notes)
 3) Collection DB → collection/ (pages with Status = "Sended"; records)
-     Kind = which tab: "moment" (or empty) → collection, "book" → bookshelf,
+     Kind = which filter in collection: "book" → books, "moment" (or empty) → photos, videos, notes,
             "film/series" → tapes, "music" → plates. Any other Kind is left out with a warning.
             Books, films and music also use By (author / director / artist) and
             Progress ("now" → also in "what i'm doing"; "finished"; "want to").
@@ -484,7 +484,7 @@ def sync_collection(n):
         created = (page.get("created_time") or "")[:10]
         fields = [("link", prop(page, "Link")), ("date", prop(page, "Date") or created),
                   ("type", prop(page, "Type")), ("cover", prop(page, "Cover")), ("notion", pid)]
-        if kind != "moment":                   # bookshelf / tapes / plates; moments keep their old format
+        if kind != "moment":                   # books / tapes / plates; moments keep their old format
             fields = [("kind", kind), ("by", " ".join((prop(page, "By") or "").split())), ("progress", prop(page, "Progress")),
                       ("link", prop(page, "Link")), ("date", prop(page, "Date")), ("added", created),
                       ("cover", prop(page, "Cover")), ("notion", pid)]
