@@ -53,7 +53,7 @@ export function mediaOf(e) {
   return { source: 'link', kind: 'note', open: link };                                    // başka bir link: not + "open ↗"
 }
 
-// books, films / series and music (Kind in Notion) are in the same grid, with a drawn cover while Cover is empty
+// books, films / series and music (Type in Notion) are in the same grid, with a drawn cover while Cover is empty
 export const SHELF_FILTERS = { books: 'book', tapes: 'film', plates: 'music' };
 export const isShelf = (e) => Object.values(SHELF_FILTERS).includes(e.kind);
 
