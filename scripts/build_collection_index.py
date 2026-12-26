@@ -20,9 +20,8 @@ don't add or edit files here by hand. Each file looks like:
 
 A file with "kind: book | film | music" goes to the shelf. Those also have
   by: …         ← By: author / director / artist
-  year: …       ← Year: when it came out
   progress: …   ← Progress: now / finished / want to
-  added: …      ← when the page was created (sorts the items without a Date)
+  added: …      ← when the page was created (used for sorting and the year tag when there is no Date)
 
 The deploy workflow runs this before every publish. Run locally:  python3 scripts/build_collection_index.py
 """
@@ -52,7 +51,6 @@ def main():
                 "kind": meta["kind"],
                 "title": header or m.group(2),
                 "by": meta.get("by", ""),
-                "year": meta.get("year", ""),
                 "progress": meta.get("progress", ""),
                 "date": meta.get("date", ""),
                 "added": meta.get("added", ""),

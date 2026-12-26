@@ -8,7 +8,7 @@ import { mediaOf } from './collection.js';
 
 export type Kind = 'book' | 'film' | 'music';
 export type ShelfItem = {
-  id: string; kind: Kind; title: string; by: string; year: string; progress: string;
+  id: string; kind: Kind; title: string; by: string; progress: string;
   date: string; added: string; link: string; cover: string; note: string;
 };
 
@@ -59,7 +59,6 @@ export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => st
     title: esc(e.title),
     props: [
       [SHELVES[e.kind].by, esc(e.by)],
-      ['year', esc(e.year)],
       ['status', esc(e.progress === 'now' ? SHELVES[e.kind].now : e.progress || 'finished')],
       ['date', esc(prettyDate(e.date))],
     ].filter(([, v]) => v),
@@ -68,6 +67,10 @@ export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => st
     ...(web(e.link) ? { link: { href: esc(e.link), label: /spotify\.com/.test(e.link) ? 'open in spotify' : /youtu/.test(e.link) ? 'open on youtube' : 'open link' } } : {}),
   }]));
 }
+
+// year tag on books and tapes: when i read / watched it (Date), or when it was added if Date is empty.
+// Something i only want to read or watch has no year yet.
+export const yearOf = (e: ShelfItem) => (e.date || (e.progress === 'want to' ? '' : e.added)).slice(0, 4);
 
 // drawn cover when there is no Cover link: the same title always gets the same colour
 const hash = (title: string) => [...title].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7);

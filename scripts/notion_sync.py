@@ -7,7 +7,7 @@ Sync two Notion databases into this repo.
 3) Collection DB → collection/ (pages with Status = "Sended"; records)
      Kind = which tab: "moment" (or empty) → collection, "book" → bookshelf,
             "film/series" → tapes, "music" → plates. Any other Kind is left out with a warning.
-            Books, films and music also use By (author / director / artist), Year (when it came out) and
+            Books, films and music also use By (author / director / artist) and
             Progress ("now" → also in "what i'm doing"; "finished"; "want to").
      Name = caption, Link = youtube / drive / instagram link (nothing is uploaded to the repo),
      Date = when it happened, Type = "video" for drive videos, Cover = optional thumbnail link,
@@ -312,8 +312,6 @@ def prop(page, name):
         return p["last_edited_time"]
     if t == "url":
         return p["url"] or None
-    if t == "number":
-        return None if p["number"] is None else f"{p['number']:g}"
     if t == "date":
         return (p["date"] or {}).get("start")
     if t == "multi_select":
@@ -487,7 +485,7 @@ def sync_collection(n):
         fields = [("link", prop(page, "Link")), ("date", prop(page, "Date") or created),
                   ("type", prop(page, "Type")), ("cover", prop(page, "Cover")), ("notion", pid)]
         if kind != "moment":                   # bookshelf / tapes / plates; moments keep their old format
-            fields = [("kind", kind), ("by", " ".join((prop(page, "By") or "").split())), ("year", prop(page, "Year")), ("progress", prop(page, "Progress")),
+            fields = [("kind", kind), ("by", " ".join((prop(page, "By") or "").split())), ("progress", prop(page, "Progress")),
                       ("link", prop(page, "Link")), ("date", prop(page, "Date")), ("added", created),
                       ("cover", prop(page, "Cover")), ("notion", pid)]
         head = ["---"]
