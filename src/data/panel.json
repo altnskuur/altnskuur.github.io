@@ -1,4 +1,40 @@
 {
+  "now-football": {
+    "kicker": "hello world! · creating",
+    "title": "alsancaklilarfc",
+    "tags": [
+      "football"
+    ],
+    "body": "<p>sometimes referee, sometimes player, always editor.</p>",
+    "link": {
+      "href": "https://www.instagram.com/alsancaklilarfc/",
+      "label": "open instagram"
+    }
+  },
+  "now-burgers": {
+    "kicker": "hello world! · creating",
+    "title": "06urger",
+    "tags": [
+      "burgers in ankara"
+    ],
+    "body": "<p>“bu burger nereden görünüyor?”<br>\ntasting burgers around ankara, on camera.</p>",
+    "link": {
+      "href": "https://www.instagram.com/06urger/",
+      "label": "open instagram"
+    }
+  },
+  "now-youtube": {
+    "kicker": "hello world! · creating",
+    "title": "life snapshots",
+    "tags": [
+      "@altnskuur"
+    ],
+    "body": "<p>i'm making videos about my life.</p>",
+    "link": {
+      "href": "https://www.youtube.com/@altnskuur",
+      "label": "open youtube"
+    }
+  },
   "now-2026": {
     "kicker": "hello world! · listening",
     "title": "2026",
