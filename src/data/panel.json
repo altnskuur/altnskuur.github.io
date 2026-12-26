@@ -23,6 +23,18 @@
       "label": "open instagram"
     }
   },
+  "now-youtube": {
+    "kicker": "hello world! · creating",
+    "title": "my life on youtube",
+    "tags": [
+      "@altnskuur"
+    ],
+    "body": "<p>i'm making videos about my life.</p>",
+    "link": {
+      "href": "https://www.youtube.com/@altnskuur",
+      "label": "open youtube"
+    }
+  },
   "now-2026": {
     "kicker": "hello world! · listening",
     "title": "2026",
