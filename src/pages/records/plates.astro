@@ -1,0 +1,13 @@
+---
+// altnskuur.com/records/plates  →  albümler, listeler, şarkılar (Notion Collection DB, Kind "music" → collection/)
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import Shelf from '../../components/Shelf.astro';
+import { loadShelf, shelfPanelItems } from '../../lib/shelf';
+const panelItems = shelfPanelItems(loadShelf('music'), () => 'bits of my life · plates');
+---
+<Base active="records" title="plates · Uğur Altınışık" description="bits of my life: music i listen to, with a few notes." panelItems={panelItems}>
+  <h1 class="handle">bits of my life</h1>
+  <Tabs page="records" current="plates" />
+  <Shelf kind="music" />
+</Base>

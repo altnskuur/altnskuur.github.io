@@ -144,6 +144,9 @@
                 },
                 records: {
                     collection: lazy(loadCollectionDir),
+                    bookshelf: lazy(() => loadShelfDir('book')),
+                    tapes: lazy(() => loadShelfDir('film')),
+                    plates: lazy(() => loadShelfDir('music')),
                     journal: lazy(() => loadKnowledgeDir(true)),
                     til: lazy(() => loadTilDir(e => e.personal !== false))
                 },
@@ -162,7 +165,7 @@
             const UI_OF = {
                 '': '/hello/brief', 'hello-world': '/hello/brief',
                 stl: '/stl/core', 'stl/core': '/stl/core', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
-                records: '/records/collection', 'records/collection': '/records/collection', 'records/journal': '/records/journal', 'records/til': '/records/til',
+                records: '/records/collection', 'records/collection': '/records/collection', 'records/bookshelf': '/records/bookshelf', 'records/tapes': '/records/tapes', 'records/plates': '/records/plates', 'records/journal': '/records/journal', 'records/til': '/records/til',
                 pickups: '/pickups/follow', cv: '/cv/short', 'say-hello': '/say-hello'
             };
             let cwd = '~';   // '~' or a folder path from FS, like 'stl/knowledge'
@@ -235,6 +238,16 @@
                     const link = /^https?:/.test(e.link || '') ? e.link : (e.link ? new URL('collection/' + e.link, document.baseURI).href : '');
                     dir[uniqueName(dir, e.n + '_' + slug(e.title) + '.md')] =
                         '# ' + e.title + (e.date ? '\n' + prettyWhen(e.date) : '') + (e.note ? '\n\n' + e.note : '') + (link ? '\n\n' + link : '');
+                });
+                return dir;
+            }
+
+            async function loadShelfDir(kind) {
+                const dir = {};
+                ((await getJson('collection/shelf.json')).entries || []).filter(e => e.kind === kind).forEach(e => {
+                    dir[uniqueName(dir, slug(e.title) + '.md')] =
+                        '# ' + e.title + '\n' + [e.by, e.progress || 'finished', prettyWhen(e.date)].filter(Boolean).join(' · ') +
+                        (e.note ? '\n\n' + e.note : '') + (/^https?:/.test(e.link || '') ? '\n\n' + e.link : '');
                 });
                 return dir;
             }

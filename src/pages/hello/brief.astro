@@ -4,16 +4,18 @@
 import Base from '../../layouts/Base.astro';
 import Tabs from '../../components/Tabs.astro';
 import NowList from '../../components/NowList.astro';
+import { nowList } from '../../lib/now';
 import { Content as Brief } from '../../data/brief.md';
 import { Content as Next } from '../../data/next.md';
+const { rows, extra } = nowList();
 ---
-<Base active="hello">
+<Base active="hello" panelItems={extra}>
   <h1 class="handle">selam, hello, hallo!</h1>
   <Tabs page="hello" current="brief" />
   <div class="brief">
     <Brief />
     <h2>what i'm doing</h2>
-    <NowList />
+    <NowList rows={rows} />
     <Next />
   </div>
 </Base>

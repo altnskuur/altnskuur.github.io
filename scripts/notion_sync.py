@@ -4,7 +4,11 @@ Sync two Notion databases into this repo.
 
 1) Knowledge DB → knowledge/   (pages with Status = "Published")
 2) Feed DB      → til/         (pages with Status = "Sended"; "today i learned" notes)
-3) Collection DB → collection/ (pages with Status = "Sended"; records → collection)
+3) Collection DB → collection/ (pages with Status = "Sended"; records)
+     Kind = which tab: "moment" (or empty) → collection, "book" → bookshelf,
+            "film/series" → tapes, "music" → plates. Any other Kind is left out with a warning.
+            Books, films and music also use By (author / director / artist) and
+            Progress ("now" → also in "what i'm doing"; "finished"; "want to").
      Name = caption, Link = youtube / drive / instagram link (nothing is uploaded to the repo),
      Date = when it happened, Type = "video" for drive videos, Cover = optional thumbnail link,
      page text = the note in the pop-up.
@@ -56,6 +60,8 @@ PUBLISH_STATUS = "Published"
 DEFAULT_TIL_DB = "34d945c9dc438057a118c1b88484e619"
 TIL_STATUS = "Sended"
 DEFAULT_COLLECTION_DB = "c331c08658414f94b9e05503c0f3501a"
+# Collection DB "Kind" → the word written into the file (scripts/build_collection_index.py reads it)
+COL_KINDS = {"moment": "moment", "book": "book", "film/series": "film", "music": "music"}
 TIL_TECHNICAL = {"Engineering"}
 TIL_PERSONAL = {"Log", "Cultural", "Life/Ops", "Social"}
 
@@ -459,6 +465,11 @@ def sync_til(n):
 def sync_collection(n):
     db = os.environ.get("NOTION_COLLECTION_DB", DEFAULT_COLLECTION_DB).replace("-", "")
     pages = n.query_published(db, TIL_STATUS)
+    unknown = [p for p in pages if (prop(p, "Kind") or "moment") not in COL_KINDS]
+    if unknown:                                # a new or renamed Kind: never guess a tab for it
+        print(f"::warning title=collection::{len(unknown)} sended item(s) have a Kind the site doesn't know and are left out: "
+              f"{', '.join(sorted({prop(p, 'Kind') for p in unknown}))[:200]}")
+        pages = [p for p in pages if p not in unknown]
     pages.sort(key=lambda p: (prop(p, "Date") or (p.get("created_time") or "")[:10], p.get("created_time") or ""))
     print(f"collection: {len(pages)} sended item(s)")
     COL_OUT.mkdir(exist_ok=True)
@@ -469,9 +480,16 @@ def sync_collection(n):
         name = f"{number}_{slugify(title, pid)}.md"
         # notes are short text; images in the page body are not used (the link is the media)
         body = tidy([l for l in Converter(n, pid, None, "").blocks(page["id"]) if not l.startswith("![")])
+        kind = COL_KINDS[prop(page, "Kind") or "moment"]
+        created = (page.get("created_time") or "")[:10]
+        fields = [("link", prop(page, "Link")), ("date", prop(page, "Date") or created),
+                  ("type", prop(page, "Type")), ("cover", prop(page, "Cover")), ("notion", pid)]
+        if kind != "moment":                   # bookshelf / tapes / plates; moments keep their old format
+            fields = [("kind", kind), ("by", " ".join((prop(page, "By") or "").split())), ("progress", prop(page, "Progress")),
+                      ("link", prop(page, "Link")), ("date", prop(page, "Date")), ("added", created),
+                      ("cover", prop(page, "Cover")), ("notion", pid)]
         head = ["---"]
-        for key, value in (("link", prop(page, "Link")), ("date", prop(page, "Date") or (page.get("created_time") or "")[:10]),
-                           ("type", prop(page, "Type")), ("cover", prop(page, "Cover")), ("notion", pid)):
+        for key, value in fields:
             if value:
                 head.append(f"{key}: {value}")
         head += ["---", f"# {title}", ""]

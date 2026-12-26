@@ -11,6 +11,14 @@
   padding-bottom: .65rem; margin-bottom: -1px; border-bottom: 1px solid transparent;
   transition: color .15s, border-color .15s;
 }
+.tabs a { white-space: nowrap; }
+/* dar ekranda sığmayan sekmeler üst menü gibi yana kayar */
+@media (max-width: 720px) {
+  .subnav { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .subnav::-webkit-scrollbar { display: none; }
+  .tabs { margin-left: auto; }
+  .tabs a { margin-bottom: 0; }
+}
 .tabs a:hover { color: var(--text-strong); }
 .tabs a[aria-current="page"] { color: var(--text-strong); border-bottom-color: var(--text-strong); }
 
@@ -39,3 +47,7 @@ a.kn-row { text-decoration: none; color: inherit; }
 .props > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .2rem 0; }
 .props dt { color: var(--muted); }
 .props dd { margin: 0; color: var(--text); }
+
+/* sağ panelde youtube: spotify oynatıcısının sabit yüksekliği yerine 16:9 */
+.embed-video { min-height: 0; aspect-ratio: 16 / 9; }
+.embed-video iframe { height: 100%; }

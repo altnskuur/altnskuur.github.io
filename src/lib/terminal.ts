@@ -7,8 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import template from '../terminal/index.html?raw';
-import site from '../data/site.json';
-import panel from '../data/panel.json';
+import { nowList } from './now';
 import domains from '../data/domains.json';
 
 const data = (name: string) => fs.readFileSync(path.join(process.cwd(), 'src/data', name), 'utf8');
@@ -16,12 +15,12 @@ const data = (name: string) => fs.readFileSync(path.join(process.cwd(), 'src/dat
 // terminal style: no empty line right after a heading
 const tidy = (md: string) => md.trim().replace(/^(#{1,6} .*)\n\n/gm, '$1\n');
 
-// "what i'm doing" = site.json now list, one line per verb
+// "what i'm doing" = the same list as the ui (src/lib/now.ts), one line per verb
 function nowLines() {
-  const items = panel as Record<string, { body?: string }>;
-  return (site.now as [string, [string, string][]][])
+  const { rows, items } = nowList();
+  return rows
     .map(([verb, words]) => `- ${verb}: ` + words
-      .map(([word, id]) => word + (/open\.spotify\.com/.test(items[id]?.body || '') ? ' (my spotify playlist)' : ''))
+      .map(([word, id]) => word + (/open\.spotify\.com/.test((id && items[id]?.body) || '') ? ' (my spotify playlist)' : ''))
       .join(', '))
     .join('\n');
 }

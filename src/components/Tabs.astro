@@ -12,3 +12,9 @@ const tabs = site.tabs[page] as [string, string, string][];
     ))}
   </div>
 </div>
+<script is:inline>
+  { // sekmeler dar ekrana sığmıyorsa açık olan sekme görünsün
+    const nav = document.querySelector('.subnav'), on = nav.querySelector('[aria-current]');
+    if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+  }
+</script>

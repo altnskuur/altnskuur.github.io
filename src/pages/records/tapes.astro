@@ -1,0 +1,13 @@
+---
+// altnskuur.com/records/tapes  →  filmler ve diziler (Notion Collection DB, Kind "film/series" → collection/)
+import Base from '../../layouts/Base.astro';
+import Tabs from '../../components/Tabs.astro';
+import Shelf from '../../components/Shelf.astro';
+import { loadShelf, shelfPanelItems } from '../../lib/shelf';
+const panelItems = shelfPanelItems(loadShelf('film'), () => 'bits of my life · tapes');
+---
+<Base active="records" title="tapes · Uğur Altınışık" description="bits of my life: films and series i watch, with a few notes." panelItems={panelItems}>
+  <h1 class="handle">bits of my life</h1>
+  <Tabs page="records" current="tapes" />
+  <Shelf kind="film" />
+</Base>
