@@ -4,39 +4,6 @@
     "title": "toefl ibt",
     "body": "<p>studying for the toefl ibt, to go next to my german telc a2 certificate.</p>"
   },
-  "now-cpp": {
-    "kicker": "hello world! · studying",
-    "title": "c++",
-    "tags": [
-      "modern c++",
-      "low-level",
-      "clean architecture"
-    ],
-    "body": "<p>going deeper into modern and low-level c++: data types, memory management and clean architecture.</p>\n<p>where i practice it: cpp-hashlib.</p>"
-  },
-  "now-hashlib": {
-    "kicker": "hello world! · building",
-    "title": "cpp-hashlib",
-    "tags": [
-      "c++",
-      "md5",
-      "cryptographic hashing"
-    ],
-    "body": "<p>a clean-architecture cryptographic hash library, built from scratch with modern and low-level c++.</p>\n<p>it starts with md5, documented step by step, plus engineering notes on why each choice was made: data types, memory management and modern c++ practices.</p>",
-    "link": {
-      "href": "https://github.com/altnskuur/cpp-hashlib",
-      "label": "view on github"
-    }
-  },
-  "now-site": {
-    "kicker": "hello world! · building",
-    "title": "altnskuur.com",
-    "body": "<p>turning a static cv into a cozy home on the internet. roadmap: notion sync for notes, videos, travel, then my own admin panel and a guestbook.</p>",
-    "link": {
-      "href": "https://github.com/altnskuur/altnskuur.github.io",
-      "label": "source on github"
-    }
-  },
   "now-2026": {
     "kicker": "hello world! · listening",
     "title": "2026",

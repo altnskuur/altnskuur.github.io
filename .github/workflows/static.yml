@@ -1,7 +1,7 @@
 # Builds the site with Astro and deploys it to GitHub Pages.
 # public/   → the old hand-written pages (terminal, portfolio.html), copied as they are
 # src/      → the new Astro pages (/hello, /stl, /records, /til/<slug>)
-# knowledge/, til/, collection/, core/ → content from the Notion sync, also served as files
+# knowledge/, til/, collection/, core/, projects/ → content from the Notion sync, also served as files
 #             (the terminal and portfolio.html still read them in the browser)
 name: Deploy static content to Pages
 
@@ -56,6 +56,7 @@ jobs:
         run: |
           cp -r knowledge til collection dist/
           if [ -d core ]; then cp -r core dist/; fi
+          if [ -d projects ]; then cp -r projects dist/; fi
 
       # GitHub Pages answers /cv with cv.html before cv/index.html, so a file in public/
       # named like a generated page would hide that page (issue #22). Stop instead.

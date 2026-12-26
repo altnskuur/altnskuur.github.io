@@ -51,6 +51,11 @@
         "/stl/core"
       ],
       [
+        "build",
+        "build",
+        "/stl/build"
+      ],
+      [
         "knowledge",
         "knowledge",
         "/stl/knowledge"
@@ -110,25 +115,12 @@
         [
           "toefl ibt",
           "now-toefl"
-        ],
-        [
-          "c++",
-          "now-cpp"
         ]
       ]
     ],
     [
       "building",
-      [
-        [
-          "altnskuur.com",
-          "now-site"
-        ],
-        [
-          "cpp-hashlib",
-          "now-hashlib"
-        ]
-      ]
+      []
     ],
     [
       "listening",
@@ -165,5 +157,8 @@
         ]
       ]
     ]
-  ]
+  ],
+  "coreNames": {
+    "understanding-designing-modern-storage-systems": "modern storage systems"
+  }
 }

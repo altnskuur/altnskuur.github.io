@@ -139,11 +139,15 @@
                     core: {
                         'core.md': "# core\n\nthe projects page is not in the terminal yet. coming soon.\nuntil then it lives in the ui: altnskuur.com/stl/core\n\n(type 'open' here)"
                     },
+                    build: lazy(loadBuildDir),
                     knowledge: lazy(() => loadKnowledgeDir(false)),
                     til: lazy(() => loadTilDir(e => e.technical))
                 },
                 records: {
                     collection: lazy(loadCollectionDir),
+                    bookshelf: lazy(() => loadShelfDir('book')),
+                    tapes: lazy(() => loadShelfDir('film')),
+                    plates: lazy(() => loadShelfDir('music')),
                     journal: lazy(() => loadKnowledgeDir(true)),
                     til: lazy(() => loadTilDir(e => e.personal !== false))
                 },
@@ -161,8 +165,8 @@
             // what 'open' shows in the ui for each folder
             const UI_OF = {
                 '': '/hello/brief', 'hello-world': '/hello/brief',
-                stl: '/stl/core', 'stl/core': '/stl/core', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
-                records: '/records/collection', 'records/collection': '/records/collection', 'records/journal': '/records/journal', 'records/til': '/records/til',
+                stl: '/stl/core', 'stl/core': '/stl/core', 'stl/build': '/stl/build', 'stl/knowledge': '/stl/knowledge', 'stl/til': '/stl/til',
+                records: '/records/collection', 'records/collection': '/records/collection', 'records/bookshelf': '/records/collection', 'records/tapes': '/records/collection', 'records/plates': '/records/collection', 'records/journal': '/records/journal', 'records/til': '/records/til',
                 pickups: '/pickups/follow', cv: '/cv/short', 'say-hello': '/say-hello'
             };
             let cwd = '~';   // '~' or a folder path from FS, like 'stl/knowledge'
@@ -235,6 +239,26 @@
                     const link = /^https?:/.test(e.link || '') ? e.link : (e.link ? new URL('collection/' + e.link, document.baseURI).href : '');
                     dir[uniqueName(dir, e.n + '_' + slug(e.title) + '.md')] =
                         '# ' + e.title + (e.date ? '\n' + prettyWhen(e.date) : '') + (e.note ? '\n\n' + e.note : '') + (link ? '\n\n' + link : '');
+                });
+                return dir;
+            }
+
+            async function loadBuildDir() {
+                const dir = {};
+                ((await getJson('projects/index.json')).projects || []).forEach(p => {
+                    dir[uniqueName(dir, slug(p.title) + '.md')] =
+                        '# ' + p.title + '\n' + [p.status, (p.stack || []).join(', ').toLowerCase(), prettyWhen(p.updated)].filter(Boolean).join(' · ') +
+                        (p.summary ? '\n\n' + p.summary : '') + (p.note ? '\n\n' + p.note : '') + '\n\n' + p.repo;
+                });
+                return dir;
+            }
+
+            async function loadShelfDir(kind) {
+                const dir = {};
+                ((await getJson('collection/shelf.json')).entries || []).filter(e => e.kind === kind).forEach(e => {
+                    dir[uniqueName(dir, slug(e.title) + '.md')] =
+                        '# ' + e.title + '\n' + [e.by, e.progress || 'finished', prettyWhen(e.date)].filter(Boolean).join(' · ') +
+                        (e.note ? '\n\n' + e.note : '') + (/^https?:/.test(e.link || '') ? '\n\n' + e.link : '');
                 });
                 return dir;
             }

@@ -1,0 +1,82 @@
+/* records → collection: drawn covers of books, tapes and plates (cover() in src/lib/collection.js) */
+.col-card.col-cover { overflow: visible; background: none; }
+.cover { display: block; position: relative; }
+.cover-face { position: relative; display: flex; flex-direction: column; overflow: hidden; color: #fff; background: var(--tint); }
+.cover-name { flex: none; font-weight: 600; font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.cover-by { font-size: .75rem; line-height: 1.35; opacity: .85; }
+.cover-year { font-size: .68rem; line-height: 1.3; letter-spacing: .14em; }
+.cover .cover-img { position: relative; display: block; width: 100%; height: auto; object-fit: cover; border-radius: 4px; }
+.col-cover:hover .cover-img { transform: none; }
+.col-cover:hover .cover-face { filter: brightness(1.1); }
+
+/* white and the gold print are readable on all six, in light and dark mode */
+.tint-0 { --tint: #7a3b2e; --ribbon: #d9b45b; }
+.tint-1 { --tint: #2f5d50; --ribbon: #b5443a; }
+.tint-2 { --tint: #34507a; --ribbon: #c9553f; }
+.tint-3 { --tint: #6b4a7a; --ribbon: #d9b45b; }
+.tint-4 { --tint: #7a5a1e; --ribbon: #8f2f2a; }
+.tint-5 { --tint: #45525c; --ribbon: #b5443a; }
+
+/* books: cloth cover with a hinge, a thin frame and gold print; the ribbon bookmark hangs out at the bottom */
+.cover-book { padding-bottom: 18px; }
+.cover-book .cover-face {
+  aspect-ratio: 2 / 3; padding: 17% 12% 11% 19%; align-items: center; text-align: center; color: #f3e3b8; border-radius: 2px 5px 5px 2px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .07) 4%, transparent 6.5%, rgba(0, 0, 0, .3) 8.5%, rgba(255, 255, 255, .1) 10.5%, transparent 13%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px),
+    var(--tint);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .28);
+}
+.cover-book .cover-face::before { content: ""; position: absolute; inset: 5% 6% 5% 14%; border: 1px solid currentColor; opacity: .5; }
+.cover-book .cover-name { font-size: 1.08rem; line-height: 1.25; }
+.cover-rule { width: 26px; margin: 10px 0; border-top: 1px solid; opacity: .7; }
+.cover-foot { margin-top: auto; display: flex; flex-direction: column; gap: 3px; }
+.cover-book .cover-by { font-style: italic; font-size: .8rem; opacity: 1; }
+.cover-book .cover-year { opacity: .8; }
+.cover-ribbon {
+  position: absolute; bottom: 0; left: 14%; width: 10px; height: 34px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .2), transparent 35% 65%, rgba(0, 0, 0, .2)), var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%);
+}
+.cover-book .cover-img { aspect-ratio: 2 / 3; }
+
+/* tapes: name and year are printed on the label */
+.cover-film:not(.has-img) { aspect-ratio: 16 / 10; padding: 7% 7% 0; background: #1d1d20; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.cover-film .cover-face { height: 60%; padding: 4px 10px; border-radius: 3px; justify-content: center; align-items: center; gap: 3px; text-align: center; }
+.cover-film .cover-name { font-size: .85rem; line-height: 1.25; -webkit-line-clamp: 2; line-clamp: 2; }
+.cover-film .cover-year { opacity: .75; }
+.cover-reels { position: absolute; left: 20%; right: 20%; bottom: 8%; height: 21%; border-radius: 4px; background: #34343a; display: flex; justify-content: space-between; align-items: center; padding: 0 8%; }
+.cover-reels i { height: 72%; aspect-ratio: 1; border-radius: 50%; border: 3px dotted #d8d8dc; background: #1d1d20; }
+
+/* plates: more than half of the record is out of its sleeve */
+.cover-music:not(.has-img) { padding-right: 34%; }
+.cover-music .cover-face { aspect-ratio: 1; padding: 12px; border-radius: 3px; box-shadow: 3px 0 7px rgba(0, 0, 0, .4); }
+.cover-music .cover-name { -webkit-line-clamp: 3; line-clamp: 3; }
+.cover-music .cover-by { margin-top: auto; padding-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover-music .cover-img { aspect-ratio: 1; }
+.cover-disc {
+  position: absolute; top: 3%; right: 1%; height: 94%; aspect-ratio: 1; border-radius: 50%; transition: transform .5s ease;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16);
+  background:
+    radial-gradient(circle closest-side, var(--bg) 0 5%, var(--tint) 6% 32%, transparent 33%),
+    conic-gradient(transparent 8%, rgba(255, 255, 255, .16) 14%, transparent 20% 58%, rgba(255, 255, 255, .16) 64%, transparent 70%),
+    repeating-radial-gradient(circle closest-side, #1d1d20 0 2px, #35353b 2px 4px);
+}
+.col-cover:hover .cover-disc { transform: rotate(60deg); }
+
+/* pop-up: cover on the left, text on the right */
+.pop-card.is-shelf { width: min(680px, 100%); }
+.pop-shelf { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px; padding: 22px 6px 10px 22px; align-items: start; }
+.pop-shelf .pop-body { padding-top: 0; }
+.pop-shelf .pop-body .pop-sub { margin-bottom: .9rem; font-size: .82rem; }
+.pop-shelf .pop-body p a { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .col-tools { gap: .6rem; }
+  .col-filter { gap: .28rem; font-size: .82rem; }
+  .col-shuffle span { display: none; }
+  .pop-shelf { grid-template-columns: minmax(0, 1fr); padding: 18px 0 4px; gap: 14px; }
+  .pop-cover { width: 150px; margin-left: 22px; }
+}

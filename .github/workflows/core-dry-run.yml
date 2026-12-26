@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "scripts/core_sync.py"
+      - "scripts/build_sync.py"
       - "scripts/notion_sync.py"
       - "src/**"
       - ".github/workflows/core-dry-run.yml"
@@ -41,6 +42,13 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: python3 scripts/core_sync.py --out "$RUNNER_TEMP/core" --check
+
+      # Build DB + GitHub, into this runner's own copy (nothing is committed); a warning if it can't be read
+      - name: Build sync
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build_sync.py || echo "::warning title=build sync::Build DB could not be read (see the line above)"
 
       # build the site with the real data (nothing is uploaded or deployed): a page that breaks
       # on real data shows here, not after the merge

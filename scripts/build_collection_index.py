@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Build collection/index.json from the items in collection/  (records → collection).
+Build two lists from the items in collection/:
+  collection/index.json   moments                  (records → collection)
+  collection/shelf.json   books, films and music   (records → collection: books, tapes, plates, src/lib/shelf.ts)
 
 The items are written by scripts/notion_sync.py from the Notion Collection DB (Status = "Sended");
 don't add or edit files here by hand. Each file looks like:
@@ -16,6 +18,11 @@ don't add or edit files here by hand. Each file looks like:
   # mug photo                                ← Name = caption
   from my application for …                  ← page text = note in the pop-up
 
+A file with "kind: book | film | music" goes to the shelf. Those also have
+  by: …         ← By: author / director / artist
+  progress: …   ← Progress: now / finished / want to
+  added: …      ← when the page was created (used for sorting and the year when there is no Date)
+
 The deploy workflow runs this before every publish. Run locally:  python3 scripts/build_collection_index.py
 """
 import json
@@ -30,7 +37,7 @@ NAME = re.compile(r"^(\d+)_(.*)\.md$")
 
 def main():
     COL.mkdir(exist_ok=True)
-    entries = []
+    entries, shelf = [], []
     for path in COL.glob("*.md"):
         m = NAME.match(path.name)
         if not m:
@@ -38,6 +45,20 @@ def main():
             continue
         meta, header, body = parse(path.read_text(encoding="utf-8"))
         body = re.sub(r"<!--.*?-->", "", body, flags=re.S).strip()
+        if meta.get("kind", "moment") != "moment":
+            shelf.append({
+                "id": (meta.get("notion") or m.group(2))[:32],
+                "kind": meta["kind"],
+                "title": header or m.group(2),
+                "by": meta.get("by", ""),
+                "progress": meta.get("progress", ""),
+                "date": meta.get("date", ""),
+                "added": meta.get("added", ""),
+                "link": meta.get("link", ""),
+                "cover": meta.get("cover", ""),
+                "note": body,
+            })
+            continue
         entries.append({
             "n": int(m.group(1)),
             "title": header or m.group(2) or path.stem,
@@ -50,7 +71,9 @@ def main():
         })
     entries.sort(key=lambda e: (e["date"], e["n"]), reverse=True)     # newest date first
     (COL / "index.json").write_text(json.dumps({"entries": entries}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"collection/index.json: {len(entries)} item(s)")
+    shelf.sort(key=lambda e: (e["date"] or e["added"], e["title"]), reverse=True)
+    (COL / "shelf.json").write_text(json.dumps({"entries": shelf}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"collection/index.json: {len(entries)} item(s), collection/shelf.json: {len(shelf)} item(s)")
 
 
 if __name__ == "__main__":
