@@ -58,10 +58,15 @@ export const SHELF_FILTERS = { books: 'book', tapes: 'film', plates: 'music' };
 export const isShelf = (e) => Object.values(SHELF_FILTERS).includes(e.kind);
 
 const tint = (s) => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7) % 6;
+// the year it was read or watched (Date, or the day it was added); something only wanted has no year yet
+const yearTag = (e) => {
+  const year = e.progress === 'want to' ? '' : (e.date || e.added || '').slice(0, 4);
+  return year ? `<span class="cover-year">${esc(year)}</span>` : '';
+};
 export function cover(e) {
   if (e.cover) return `<img class="cover-img cover-img-${e.kind}" src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
-  const face = `<span class="cover-face"><span class="cover-name">${esc(e.title)}</span>${e.by ? `<span class="cover-by">${esc(e.by)}</span>` : ''}</span>`;
-  return `<span class="cover cover-${e.kind} tint-${tint(e.title)}">${e.kind === 'music' ? '<span class="cover-disc"></span>' : ''}${face}${e.kind === 'film' ? '<span class="cover-reels"><i></i><i></i></span>' : ''}</span>`;
+  const face = `<span class="cover-face"><span class="cover-name">${esc(e.title)}</span>${e.by ? `<span class="cover-by">${esc(e.by)}</span>` : ''}${e.kind === 'book' ? yearTag(e) : ''}</span>`;
+  return `<span class="cover cover-${e.kind} tint-${tint(e.title)}">${e.kind === 'music' ? '<span class="cover-disc"></span>' : ''}${face}${e.kind === 'film' ? `<span class="cover-reels"><i></i>${yearTag(e)}<i></i></span>` : ''}</span>`;
 }
 
 export function visible(list, filter) {
