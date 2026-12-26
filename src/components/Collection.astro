@@ -1,17 +1,22 @@
 ---
-// records → collection: filtre (all · photos · videos · notes), shuffle, masonry grid, tam ekran pop-up.
+// records → collection: filtre (all · photos · videos · notes · books · tapes · plates), shuffle, masonry grid, tam ekran pop-up.
 // Liste collection/index.json'dan (deploy'da scripts/build_collection_index.py üretir) build sırasında okunur;
 // kartlar sayfayla birlikte gelir, filtre / shuffle / pop-up tarayıcıda çalışır.
 import fs from 'node:fs';
 import path from 'node:path';
-import { mediaOf, grid, SHUFFLE_ICON } from '../lib/collection.js';
+import { mediaOf, grid, SHUFFLE_ICON, SHELF_FILTERS } from '../lib/collection.js';
+import { shelfEntries } from '../lib/shelf';
+import '../styles/shelf.css';
 
 let entries: any[] = [];
 try {
   entries = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'collection/index.json'), 'utf8')).entries || [];
 } catch { entries = []; }
+// books, tapes and plates go between the moments, newest first (Date, or the day it was added)
+const dayOf = (e: any) => e.date || e.added || '';
+entries = [...entries, ...shelfEntries()].sort((a, b) => dayOf(b).localeCompare(dayOf(a)));
 const withMedia = entries.map((e) => ({ ...e, media: mediaOf(e) }));
-const filters = ['all', 'photos', 'videos', 'notes'];
+const filters = ['all', 'photos', 'videos', 'notes', ...Object.keys(SHELF_FILTERS)];
 ---
 <div class="col-tools">
   <div class="col-filter">
@@ -22,7 +27,7 @@ const filters = ['all', 'photos', 'videos', 'notes'];
       </>
     ))}
   </div>
-  <button id="col-shuffle" class="col-shuffle"><Fragment set:html={SHUFFLE_ICON} />shuffle</button>
+  <button id="col-shuffle" class="col-shuffle"><Fragment set:html={SHUFFLE_ICON} /><span>shuffle</span></button>
 </div>
 <div class="col-grid" id="col-grid" set:html={grid(withMedia)}></div>
 <script type="application/json" id="col-data" set:html={JSON.stringify(entries).replace(/</g, '\\u003c')}></script>
@@ -41,7 +46,7 @@ const filters = ['all', 'photos', 'videos', 'notes'];
     const shown = list();
     g.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
       const b = img.closest('.col-card') as HTMLElement; const e = shown[+b.dataset.col!];
-      b.outerHTML = card({ ...e, media: { kind: 'note' } }, +b.dataset.col!);
+      b.outerHTML = card({ ...e, cover: '', media: { kind: 'note' } }, +b.dataset.col!);
     }, { once: true }));
   }
   function render() {

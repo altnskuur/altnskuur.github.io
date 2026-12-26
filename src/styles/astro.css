@@ -51,3 +51,6 @@ a.kn-row { text-decoration: none; color: inherit; }
 /* sağ panelde youtube: spotify oynatıcısının sabit yüksekliği yerine 16:9 */
 .embed-video { min-height: 0; aspect-ratio: 16 / 9; }
 .embed-video iframe { height: 100%; }
+
+/* Cover of a book, tape or plate, above the note in the right panel */
+.panel-cover { display: block; width: 130px; border-radius: 6px; margin-bottom: 1rem; }

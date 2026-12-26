@@ -53,12 +53,27 @@ export function mediaOf(e) {
   return { source: 'link', kind: 'note', open: link };                                    // başka bir link: not + "open ↗"
 }
 
+// books, films / series and music (Kind in Notion) are in the same grid, with a drawn cover while Cover is empty
+export const SHELF_FILTERS = { books: 'book', tapes: 'film', plates: 'music' };
+export const isShelf = (e) => Object.values(SHELF_FILTERS).includes(e.kind);
+
+const tint = (s) => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7) % 6;
+export function cover(e) {
+  if (e.cover) return `<img class="cover-img cover-img-${e.kind}" src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  const face = `<span class="cover-face"><span class="cover-name">${esc(e.title)}</span>${e.by ? `<span class="cover-by">${esc(e.by)}</span>` : ''}</span>`;
+  return `<span class="cover cover-${e.kind} tint-${tint(e.title)}">${e.kind === 'music' ? '<span class="cover-disc"></span>' : ''}${face}${e.kind === 'film' ? '<span class="cover-reels"><i></i><i></i></span>' : ''}</span>`;
+}
+
 export function visible(list, filter) {
+  if (SHELF_FILTERS[filter]) return list.filter((e) => e.kind === SHELF_FILTERS[filter]);
   const want = { photos: 'photo', videos: 'video', notes: 'note' }[filter];
-  return want ? list.filter((e) => e.media.kind === want) : list;
+  return want ? list.filter((e) => !isShelf(e) && e.media.kind === want) : list;
 }
 
 export function card(e, i) {
+  if (isShelf(e)) {
+    return `<button class="col-card col-cover" data-col="${i}" aria-label="${esc([e.title, e.by].filter(Boolean).join(', '))}">${cover(e)}</button>`;
+  }
   const md = e.media;
   if (md.kind === 'note' || (!md.thumb && md.source !== 'instagram')) {
     return `<button class="col-card col-note" data-col="${i}">
@@ -79,6 +94,18 @@ export function grid(list) {
   return list.length ? list.map(card).join('') : '<p class="note">nothing here yet.</p>';
 }
 
+// status, by, date and html of a book, tape or plate are prepared at build (shelfEntries in shelf.ts)
+function shelfBody(e) {
+  return `<div class="pop-shelf"><div class="pop-cover">${cover(e)}</div>
+      <div class="pop-body">
+        <h2>${esc(e.title)}</h2>
+        <p class="pop-sub">${esc([e.by, e.status].filter(Boolean).join(' · '))}</p>
+        ${e.html}
+        <div class="pop-meta"><span>${esc(prettyDate(e.date))}</span>
+        ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(e.linkLabel)} ↗</a>` : ''}</div>
+      </div></div>`;
+}
+
 export function popup(e, many) {
   const md = e.media;
   let media = '';
@@ -93,13 +120,13 @@ export function popup(e, many) {
   return `
     <button class="pop-close" aria-label="close">${CLOSE_ICON}</button>
     ${many ? `<button class="pop-nav prev" data-step="-1" aria-label="previous">‹</button><button class="pop-nav next" data-step="1" aria-label="next">›</button>` : ''}
-    <article class="pop-card${md.kind === 'note' ? ' is-note' : ''}">
-      ${media}
+    <article class="pop-card${isShelf(e) ? ' is-shelf' : md.kind === 'note' ? ' is-note' : ''}">
+      ${isShelf(e) ? shelfBody(e) : `      ${media}
       <div class="pop-body">
         <h2>${esc(e.title)}</h2>
         ${e.note ? e.note.split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('') : ''}
         <div class="pop-meta"><span>${esc(src + prettyDate(e.date))}</span>
         ${md.open ? `<a href="${esc(md.open)}" target="_blank" rel="noopener noreferrer">${openLabel} ↗</a>` : ''}</div>
-      </div>
+      </div>`}
     </article>`;
 }

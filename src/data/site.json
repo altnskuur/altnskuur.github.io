@@ -68,21 +68,6 @@
         "/records/collection"
       ],
       [
-        "bookshelf",
-        "bookshelf",
-        "/records/bookshelf"
-      ],
-      [
-        "tapes",
-        "tapes",
-        "/records/tapes"
-      ],
-      [
-        "plates",
-        "plates",
-        "/records/plates"
-      ],
-      [
         "journal",
         "journal",
         "/records/journal"

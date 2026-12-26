@@ -1,12 +1,53 @@
-/* records → bookshelf · tapes · plates (src/components/Shelf.astro). Group heads come from core.css, rows from style.css (.item) */
-/* the tabs already draw a line above the first group */
-.shelf-group:first-of-type { border-top: 0; margin-top: -1.1rem; }
-.shelf-group > summary { list-style: none; cursor: pointer; }
-.shelf-group > summary::-webkit-details-marker { display: none; }
-.shelf-group > .list { margin-bottom: .6rem; }
-.shelf-group .item { width: 100%; text-align: left; }
-.shelf-group .item-title { overflow-wrap: anywhere; }
-.shelf-group .core-dot { margin-right: .4rem; vertical-align: 1px; }
+/* records → collection: drawn covers of books, tapes and plates (cover() in src/lib/collection.js) */
+.cover { display: block; position: relative; }
+.cover-face { position: relative; display: flex; flex-direction: column; overflow: hidden; color: #fff; background: var(--tint); }
+.cover-name { font-weight: 600; font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; flex: none; }
+.cover-by { margin-top: auto; padding-top: 6px; font-size: .75rem; line-height: 1.35; opacity: .85; }
+.cover-img { display: block; width: 100%; height: auto; object-fit: cover; }
+.cover-img-book { aspect-ratio: 2 / 3; }
+.cover-img-music { aspect-ratio: 1; }
 
-/* optional Cover link, shown above the note in the right panel */
-.panel-cover { display: block; width: 130px; border-radius: 6px; margin-bottom: 1rem; }
+/* white text is readable on all six, in light and dark mode */
+.tint-0 { --tint: #7a3b2e; }
+.tint-1 { --tint: #2f5d50; }
+.tint-2 { --tint: #34507a; }
+.tint-3 { --tint: #6b4a7a; }
+.tint-4 { --tint: #7a5a1e; }
+.tint-5 { --tint: #45525c; }
+
+.cover-book .cover-face { aspect-ratio: 2 / 3; padding: 16px 14px 14px 22px; }
+.cover-book .cover-face::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; background: linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(255, 255, 255, .14) 70%, rgba(0, 0, 0, .12)); }
+
+.cover-film { aspect-ratio: 16 / 10; padding: 7% 7% 0; background: #1d1d20; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.cover-film .cover-face { height: 58%; padding: 8px 10px; border-radius: 3px; }
+.cover-film .cover-name { font-size: .85rem; -webkit-line-clamp: 2; line-clamp: 2; }
+.cover-film .cover-by { display: none; }
+.cover-reels { position: absolute; left: 20%; right: 20%; bottom: 9%; height: 22%; border-radius: 4px; background: #34343a; display: flex; justify-content: space-between; align-items: center; padding: 0 8%; }
+.cover-reels i { height: 72%; aspect-ratio: 1; border-radius: 50%; border: 3px dotted #d8d8dc; background: #1d1d20; }
+
+.cover-music { padding-right: 16%; }
+.cover-music .cover-face { aspect-ratio: 1; padding: 14px; box-shadow: 2px 0 6px rgba(0, 0, 0, .25); }
+.cover-music .cover-name { -webkit-line-clamp: 3; line-clamp: 3; }
+.cover-music .cover-by { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover-disc {
+  position: absolute; top: 3%; right: 3%; height: 94%; aspect-ratio: 1; border-radius: 50%; transition: transform .35s ease;
+  background: radial-gradient(circle, var(--bg) 0 3%, var(--tint) 3.5% 17%, transparent 17.5%), repeating-radial-gradient(circle, #1d1d20 0 2px, #45454d 2px 4px);
+}
+.col-cover:hover .cover-face { filter: brightness(1.1); }
+.col-cover:hover .cover-disc { transform: translateX(2%) rotate(40deg); }
+
+/* pop-up: cover on the left, text on the right */
+.pop-card.is-shelf { width: min(680px, 100%); }
+.pop-shelf { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px; padding: 22px 6px 10px 22px; align-items: start; }
+.pop-cover { border-radius: 8px; overflow: hidden; }
+.pop-shelf .pop-body { padding-top: 0; }
+.pop-shelf .pop-body .pop-sub { margin-bottom: .9rem; font-size: .82rem; }
+.pop-shelf .pop-body p a { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .col-tools { gap: .6rem; }
+  .col-filter { gap: .28rem; font-size: .82rem; }
+  .col-shuffle span { display: none; }
+  .pop-shelf { grid-template-columns: minmax(0, 1fr); padding: 18px 0 4px; gap: 14px; }
+  .pop-cover { width: 150px; margin-left: 22px; }
+}

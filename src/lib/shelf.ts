@@ -1,11 +1,10 @@
-// records → bookshelf · tapes · plates: books, films / series and music from the Notion Collection DB.
+// records → collection (books · tapes · plates): books, films / series and music from the Notion Collection DB.
 // collection/shelf.json is made from collection/*.md by scripts/build_collection_index.py.
-// A click opens the item in the right panel; items with Progress "now" are also in "what i'm doing" (now.ts).
+// Items with Progress "now" are also in "what i'm doing" (now.ts).
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMarkdown, esc, prettyDate } from './knowledge';
 import { mediaOf } from './collection.js';
-import { todayIso } from './core-view.js';
 
 export type Kind = 'book' | 'film' | 'music';
 export type ShelfItem = {
@@ -13,11 +12,11 @@ export type ShelfItem = {
   date: string; added: string; link: string; cover: string; note: string;
 };
 
-// tab = address and name of the page, verb = its line in "what i'm doing"
-export const SHELVES: Record<Kind, { tab: string; verb: string; now: string; by: string }> = {
-  book: { tab: 'bookshelf', verb: 'reading', now: 'reading now', by: 'author' },
-  film: { tab: 'tapes', verb: 'watching', now: 'watching now', by: 'by' },
-  music: { tab: 'plates', verb: 'listening', now: 'on repeat', by: 'artist' },
+// verb = its line in "what i'm doing"
+export const SHELVES: Record<Kind, { verb: string; now: string; by: string }> = {
+  book: { verb: 'reading', now: 'reading now', by: 'author' },
+  film: { verb: 'watching', now: 'watching now', by: 'by' },
+  music: { verb: 'listening', now: 'on repeat', by: 'artist' },
 };
 
 const web = (url: string) => (/^https?:\/\//i.test(url || '') ? url : '');
@@ -33,23 +32,6 @@ export const panelId = (e: ShelfItem) => `shelf-${e.id}`;
 
 export const statusOf = (e: ShelfItem) => (e.progress === 'now' ? SHELVES[e.kind].now : e.progress || 'finished');
 
-// the year i read / watched it (Date), or the year it was added if Date is empty
-const yearOf = (e: ShelfItem) => (e.date || e.added).slice(0, 4);
-
-// one group per year, newest first, and in a year the current ones first.
-// Something i only want to read or watch has no year yet: those are the last group.
-export function shelfGroups(kind: Kind) {
-  const items = loadShelf(kind);
-  const wanted = items.filter((e) => e.progress === 'want to');
-  const rest = items.filter((e) => e.progress !== 'want to');
-  const thisYear = todayIso().slice(0, 4);
-  const groups = [...new Set(rest.map(yearOf))].sort().reverse().map((year) => {
-    const list = rest.filter((e) => yearOf(e) === year);
-    return { label: year, now: year === thisYear, items: [...list.filter((e) => e.progress === 'now'), ...list.filter((e) => e.progress !== 'now')] };
-  });
-  return wanted.length ? [...groups, { label: 'want to', now: false, items: wanted }] : groups;
-}
-
 // a spotify or youtube link plays inside the panel
 function player(e: ShelfItem) {
   const sp = e.link.match(/open\.spotify\.com\/(?:intl-\w+\/)?(playlist|album|track|artist)\/(\w+)/);
@@ -63,6 +45,13 @@ function player(e: ShelfItem) {
   return '';
 }
 
+const linkLabel = (link: string) => (/spotify\.com/.test(link) ? 'open in spotify' : /youtu/.test(link) ? 'open on youtube' : 'open link');
+
+// for the collection grid and its pop-up (collection.js)
+export const shelfEntries = () => loadShelf().map(({ note, link, ...e }) => ({
+  ...e, status: statusOf({ note, link, ...e }), html: renderMarkdown(note || '') + player({ note, link, ...e }), link: web(link), linkLabel: linkLabel(link),
+}));
+
 export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => string) {
   return Object.fromEntries(items.map((e) => [panelId(e), {
     kicker: esc(kicker(e)),
@@ -73,6 +62,6 @@ export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => st
       ['date', esc(prettyDate(e.date))],
     ].filter(([, v]) => v),
     body: (e.cover ? `<img class="panel-cover" src="${esc(e.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '') + renderMarkdown(e.note || '') + player(e),
-    ...(web(e.link) ? { link: { href: esc(e.link), label: /spotify\.com/.test(e.link) ? 'open in spotify' : /youtu/.test(e.link) ? 'open on youtube' : 'open link' } } : {}),
+    ...(web(e.link) ? { link: { href: esc(e.link), label: linkLabel(e.link) } } : {}),
   }]));
 }
