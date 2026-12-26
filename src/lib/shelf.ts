@@ -62,10 +62,19 @@ export function shelfPanelItems(items: ShelfItem[], kicker: (e: ShelfItem) => st
       ['status', esc(e.progress === 'now' ? SHELVES[e.kind].now : e.progress || 'finished')],
       ['date', esc(prettyDate(e.date))],
     ].filter(([, v]) => v),
-    body: renderMarkdown(e.note || '') + player(e),
+    // books and tapes only show their side on the shelf, so their cover is here
+    body: (e.kind !== 'music' && e.cover ? `<img class="panel-cover" src="${esc(e.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '') + renderMarkdown(e.note || '') + player(e),
     ...(web(e.link) ? { link: { href: esc(e.link), label: /spotify\.com/.test(e.link) ? 'open in spotify' : /youtu/.test(e.link) ? 'open on youtube' : 'open link' } } : {}),
   }]));
 }
 
 // drawn cover when there is no Cover link: the same title always gets the same colour
-export const tint = (title: string) => [...title].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7) % 6;
+const hash = (title: string) => [...title].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7);
+export const tint = (title: string) => hash(title) % 6;
+
+// books are not all the same size: the title picks the height. Tapes are. A long title gets a thicker side (two lines)
+export function spine(kind: Kind, title: string) {
+  const long = title.length > 16, h = hash(title);
+  if (kind === 'film') return `height:212px;width:${long ? 56 : 44}px`;
+  return `height:${206 + (Math.floor(h / 6) % 5) * 9}px;width:${long ? 54 : 38 + (Math.floor(h / 30) % 3) * 4}px`;
+}

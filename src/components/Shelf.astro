@@ -1,36 +1,33 @@
 ---
 // records → bookshelf · tapes · plates. One component, three looks (src/styles/shelf.css):
-// book covers on a shelf, vhs tapes, records half out of their sleeve.
+// books and vhs tapes standing on a shelf, seen from the side (their cover is in the panel),
+// and records half out of their sleeve.
 // A click opens the item in the right panel (Panel.astro, data-open).
 import '../styles/shelf.css';
-import { shelfGroups, panelId, tint, type Kind } from '../lib/shelf';
+import { shelfGroups, panelId, tint, spine, type Kind } from '../lib/shelf';
 interface Props { kind: Kind }
 const { kind } = Astro.props;
 const groups = shelfGroups(kind);
-// empty places so the shelf line runs to the end of a row (4 books on desktop, 2 on mobile)
-const pads = (n: number) => (kind === 'book' ? Array.from({ length: (4 - (n % 4)) % 4 }, (_, i) => i === 0 && n % 2 === 1) : []);
 ---
 {groups.length ? groups.map((g) => (
   <section class="shelf-group">
     <h2>{g.label} <span>{g.items.length}</span></h2>
-    <ul class={`shelf shelf-${kind}`}>
+    <ul class:list={['shelf', `shelf-${kind}`, { 'shelf-side': kind !== 'music' }]}>
       {g.items.map((e) => (
         <li>
           <button class="shelf-item" data-open={panelId(e)} aria-label={[e.title, e.by].filter(Boolean).join(', ')}>
-            <span class={`shelf-art tint-${tint(e.title)}`}>
+            <span class={`shelf-art tint-${tint(e.title)}`} style={kind === 'music' ? undefined : spine(kind, e.title)}>
               {kind === 'music' && <span class="shelf-disc" />}
               <span class="shelf-face">
                 <span class="shelf-name">{e.title}</span>
                 {e.by && <span class="shelf-by">{e.by}</span>}
-                {e.cover && <img src={e.cover} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
+                {e.cover && kind === 'music' && <img src={e.cover} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
               </span>
-              {kind === 'film' && <span class="shelf-reels"><i /><i /></span>}
             </span>
-            {kind !== 'book' && <span class="shelf-cap"><b>{e.title}</b>{e.by && <em>{e.by}</em>}</span>}
+            {kind === 'music' && <span class="shelf-cap"><b>{e.title}</b>{e.by && <em>{e.by}</em>}</span>}
           </button>
         </li>
       ))}
-      {pads(g.items.length).map((mobile) => <li class:list={['shelf-pad', { mobile }]} aria-hidden="true" />)}
     </ul>
   </section>
 )) : <p class="note">nothing here yet.</p>}
