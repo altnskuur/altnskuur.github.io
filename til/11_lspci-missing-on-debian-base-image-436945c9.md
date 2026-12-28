@@ -2,7 +2,7 @@
 technical: true
 personal: false
 date: 2026-12-14
-edited: 2026-12-14T08:45:00.000Z
+edited: 2026-12-28T13:04:00.000Z
 notion: 436945c9dc4380479bf3ea72ef099585
 source: "Bug"
 people: ["Uğur Altınışık", "Claude"]
@@ -17,7 +17,7 @@ people: ["Uğur Altınışık", "Claude"]
 
 - `lspci: command not found` on the board.
 - The SD card was prepared with `flex-installer -i auto -d /dev/sde -m ls1046ardb`, which downloaded and wrote `rootfs_lsdk2606_debian_base_arm64.tar.zst`.
-- Results looked inconsistent: on some boots `lspci` existed, on others it did not. Those boots were from the on-board eMMC (older image), not from the SD card.
+- Results looked inconsistent: on some boots `lspci` existed, on others it did not. 
 
 ## Root Cause
 
@@ -26,7 +26,7 @@ people: ["Uğur Altınışık", "Claude"]
 
 ## Solutions
 
-**1. Install the packages into the SD card's rootfs with chroot (what we did)**
+**Install the packages into the SD card's rootfs with chroot (what we did)**
 
 **Where to run:** inside the flexbuild Docker container (prompt `[root@fbdebian ...]$`), with the SD card in the PC's card reader. We chose the container for two reasons: `flex-installer` already ran there and the SD card shows up there (as `/dev/sde` in our case), and flexbuild has already set up qemu-aarch64 emulation there, which lets the x86 PC run the ARM64 programs on the SD card. Plain WSL works too, but only if `qemu-user-static` and binfmt support are installed there.
 
@@ -35,11 +35,15 @@ lsblk                                   # confirm the SD card device (here: sde,
 mkdir -p /mnt/rfs
 mount /dev/sde2 /mnt/rfs                # sde2 = rootfs, sde1 = boot
 
+mv /mnt/rfs/etc/resolv.conf /mnt/rfs/etc/resolv.conf.orig
 cp -L /etc/resolv.conf /mnt/rfs/etc/resolv.conf
 for m in proc sys dev dev/pts; do mount --bind /$m /mnt/rfs/$m; done
 
 chroot /mnt/rfs /bin/bash -c "apt update && apt install -y pciutils nvme-cli mdadm smartmontools"
 
+rm /mnt/rfs/usr/sbin/policy-rc.d                           # delete for services-health
+rm /mnt/rfs/etc/resolv.conf                                # delete temporary DNS settings
+mv /mnt/rfs/etc/resolv.conf.orig /mnt/rfs/etc/resolv.conf  # put back the original one
 for m in dev/pts dev sys proc; do umount /mnt/rfs/$m; done
 umount /mnt/rfs
 sync
@@ -131,31 +135,6 @@ chmod +x rfs-install.sh
 ```
 
 The `trap cleanup EXIT` line closes all mounts even if `apt` fails halfway, so the SD card can always be removed safely.
-
-**2. Verify on the board (boot from the SD card)**
-
-```bash
-cat /sys/block/mmcblk0/device/type    # SD = SD card, MMC = eMMC
-uname -r                              # SD: 6.12.49, eMMC: 6.12.20
-lsblk                                 # SD: mmcblk0 58.6G, p1+p2
-lspci
-```
-
-**3. Permanent: build the full board rootfs with flexbuild**
-
-- Build on the WSL ext4 disk (`~/flexbuild`), not under `/mnt/c`. On the Windows disk mmdebstrap fails with `fchmod ... Operation not permitted`.
-- `bld host-dep -m ls1046ardb`, then `bld -m ls1046ardb` produces `build_lsdk2606/images/rootfs_lsdk2606_debian_ls1046ardb.tar.zst` (~1.2 GB), which includes `lspci`.
-- Write it with `flex-installer -f firmware_ls1046ardb_sdboot.img -b boot_LS_arm64_lts_6.12.49.tar.zst -r rootfs_lsdk2606_debian_ls1046ardb.tar.zst -d /dev/sdX -m ls1046ardb`.
-
-> ⚠️ Rewriting the rootfs with `flex-installer -r ...` wipes anything installed with chroot. After we flashed the flexbuild image, `lspci` came from the flexbuild rootfs, not from the earlier chroot install.
-
-## How to Prevent Next Time?
-
-- Add debug tools (`pciutils`, `nvme-cli`, `mdadm`, `smartmontools`) to the flexbuild Debian package list under `configs/debian/` before building. Check where a package is listed with `grep -rn "pciutils" ~/flexbuild/configs/`.
-- Check the rootfs tarball before flashing: `tar -I zstd -tf rootfs_*.tar.zst | grep -E "bin/lspci$|sbin/mdadm$|sbin/nvme$"`.
-- After every boot, confirm the boot medium first (`cat /sys/block/mmcblk0/device/type`, `uname -r`) before drawing conclusions from a log.
-- Keep flexbuild on a Linux filesystem (WSL ext4), never under `/mnt/c`.
-- Run `lsblk` right before `mount` or `flex-installer`; device letters (`sde`, `sdf`) change between insertions.
 
 ## References
 
